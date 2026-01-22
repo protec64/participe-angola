@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 
@@ -9,6 +9,9 @@ const Roleta = () => {
   const [rotation, setRotation] = useState(0);
   const [showWinModal, setShowWinModal] = useState(false);
   const [activeLights, setActiveLights] = useState<number[]>([]);
+  const tickAudioRef = useRef<HTMLAudioElement | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const lastSegmentRef = useRef<number>(0);
 
   // Animated lights effect
   useEffect(() => {
@@ -58,15 +61,62 @@ const Roleta = () => {
     frame();
   };
 
+  // Play tick sound
+  const playTick = useCallback(() => {
+    const tick = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+    tick.volume = 0.15;
+    tick.currentTime = 0;
+    tick.play().catch(() => {});
+  }, []);
+
+  // Tick sound effect during spin
+  useEffect(() => {
+    if (!isSpinning) {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+      return;
+    }
+
+    const segmentAngle = 360 / 8;
+    const startTime = Date.now();
+    const duration = 6000;
+    const totalRotation = rotation;
+
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing function matching CSS cubic-bezier(0.17, 0.67, 0.08, 0.99)
+      const easeOut = 1 - Math.pow(1 - progress, 4);
+      const currentRotation = totalRotation * easeOut;
+      const normalizedRotation = currentRotation % 360;
+      const currentSegment = Math.floor(normalizedRotation / segmentAngle);
+
+      if (currentSegment !== lastSegmentRef.current) {
+        playTick();
+        lastSegmentRef.current = currentSegment;
+      }
+
+      if (progress < 1) {
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, [isSpinning, rotation, playTick]);
+
   const handleSpin = () => {
     if (isSpinning || hasSpun) return;
 
     setIsSpinning(true);
-
-    // Play spin sound
-    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3');
-    audio.volume = 0.3;
-    audio.play().catch(() => {});
+    lastSegmentRef.current = 0;
 
     const spins = 8;
     const targetSegment = 0; // "XIAOMI GRÁTIS"
