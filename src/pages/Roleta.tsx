@@ -9,6 +9,7 @@ const Roleta = () => {
   const [rotation, setRotation] = useState(0);
   const [showWinModal, setShowWinModal] = useState(false);
   const [showRetryModal, setShowRetryModal] = useState(false);
+  const [isShaking, setIsShaking] = useState(false);
   const [activeLights, setActiveLights] = useState<number[]>([]);
   const tickAudioRef = useRef<HTMLAudioElement | null>(null);
   const animationRef = useRef<number | null>(null);
@@ -135,15 +136,23 @@ const Roleta = () => {
       setSpinCount(prev => prev + 1);
 
       if (spinCount === 0) {
-        // First spin - show retry modal
+        // First spin - shake and show retry modal
+        setIsShaking(true);
+        
         // Play lose sound
         const loseAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
         loseAudio.volume = 0.4;
         loseAudio.play().catch(() => {});
+
+        // Vibrate for lose
+        if (navigator.vibrate) {
+          navigator.vibrate([100, 50, 100, 50, 100]);
+        }
         
         setTimeout(() => {
+          setIsShaking(false);
           setShowRetryModal(true);
-        }, 500);
+        }, 800);
       } else {
         // Second spin - winner!
         triggerConfetti();
@@ -223,7 +232,28 @@ const Roleta = () => {
       </h1>
 
       {/* Roulette Container */}
-      <div className="relative w-[340px] h-[340px] md:w-[420px] md:h-[420px] z-10">
+      <div 
+        className={`relative w-[340px] h-[340px] md:w-[420px] md:h-[420px] z-10 ${
+          isShaking ? 'animate-[shake_0.6s_ease-in-out]' : ''
+        }`}
+        style={{
+          animation: isShaking ? 'shake 0.6s ease-in-out' : 'none',
+        }}
+      >
+        <style>{`
+          @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            10% { transform: translateX(-10px) rotate(-2deg); }
+            20% { transform: translateX(10px) rotate(2deg); }
+            30% { transform: translateX(-10px) rotate(-2deg); }
+            40% { transform: translateX(10px) rotate(2deg); }
+            50% { transform: translateX(-8px) rotate(-1deg); }
+            60% { transform: translateX(8px) rotate(1deg); }
+            70% { transform: translateX(-6px) rotate(-1deg); }
+            80% { transform: translateX(6px) rotate(1deg); }
+            90% { transform: translateX(-4px) rotate(0); }
+          }
+        `}</style>
         {/* Animated lights */}
         <div className="absolute inset-0">
           {generateLights()}
