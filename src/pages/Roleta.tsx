@@ -135,11 +135,12 @@ const Roleta = () => {
       targetSegment = 0; // "XIAOMI GRÁTIS"
     }
     
-    // The pointer is at the top (12 o'clock position)
-    // Segment 0 starts at -90deg (top) in SVG, so to land on segment N,
-    // we need to rotate so that segment N is at the top
-    const targetAngle = targetSegment * segmentAngle + segmentAngle / 2;
-    const totalRotation = rotation + spins * 360 + (360 - targetAngle);
+    // Calculate the exact angle to land on the target segment's center
+    // The pointer is at the top (-90° in SVG), segment centers are at (index * 45 + 22.5) degrees from top
+    const desiredFinalAngle = 360 - (targetSegment * segmentAngle + segmentAngle / 2);
+    const currentAngle = rotation % 360;
+    const additionalRotation = (desiredFinalAngle - currentAngle + 360) % 360;
+    const totalRotation = rotation + spins * 360 + additionalRotation;
 
     setRotation(totalRotation);
 
