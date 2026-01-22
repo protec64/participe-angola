@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Gift, Sparkles, Star, CheckCircle2, Clock, ArrowRight, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
+import giftSmartphone from "@/assets/gift-smartphone.png";
 
 // Celebration sound using Web Audio API
 const playCelebrationSound = () => {
@@ -215,11 +216,15 @@ const QuizResult = () => {
               </div>
             </div>
 
-            {/* Product Image */}
-            <div className="bg-gradient-to-b from-muted/50 to-white p-6 flex justify-center">
+            {/* Product Image - Gift Opening */}
+            <div className="bg-gradient-to-b from-muted/50 to-white p-4 flex justify-center">
               <div className="relative">
                 <div className="absolute inset-0 bg-orange/20 rounded-full blur-3xl" />
-                <img src="https://i.ibb.co/Psc2G5V/xiaomi-redmi-note-13.png" alt="Xiaomi Smartphone" className="relative h-48 object-contain drop-shadow-2xl" />
+                <img 
+                  src={giftSmartphone} 
+                  alt="Presente com Smartphone" 
+                  className="relative h-56 object-contain drop-shadow-2xl animate-pulse" 
+                />
                 <div className="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                   GRÁTIS
                 </div>
