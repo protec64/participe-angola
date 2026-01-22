@@ -157,51 +157,14 @@ const VSL = () => {
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-        {/* Badge */}
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-orange-500/25">
-            <Zap className="w-4 h-4" />
-            PROMOÇÃO ESPECIAL XIAOMI 2025
-            <Zap className="w-4 h-4" />
-          </div>
-        </div>
-
-        {/* Title Section */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 mb-4 leading-tight">
-            Uma <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">Super Promoção</span> Xiaomi
-            <br />
-            <span className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-700">para nossos clientes especiais!</span>
-          </h1>
-          <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Assista ao vídeo abaixo, participe do nosso questionário exclusivo e concorra a um 
-            <strong className="text-orange-600"> smartphone Xiaomi GRÁTIS!</strong>
-          </p>
-        </div>
-
+      {/* Main Content - Centered Video */}
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 md:py-12 min-h-[calc(100vh-120px)]">
         {/* Video Section with Vturb Player */}
-        <div className="relative mb-8">
+        <div className="relative w-full max-w-4xl">
           {/* Glow Effect */}
           <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 rounded-2xl blur-lg opacity-30 animate-pulse"></div>
           
           <div className="relative bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
-            {/* Top Bar */}
-            <div className="bg-gradient-to-r from-slate-800 to-slate-900 px-4 py-2.5 flex items-center justify-between border-b border-slate-700">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-                </span>
-                <span className="text-white text-xs font-semibold tracking-wide">AO VIVO</span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-400 text-xs">
-                <Users className="w-3.5 h-3.5" />
-                <span>{activeViewers.toLocaleString()} assistindo</span>
-              </div>
-            </div>
-            
             {/* Video Player */}
             <div 
               dangerouslySetInnerHTML={{
@@ -210,65 +173,8 @@ const VSL = () => {
             />
           </div>
         </div>
-
-        {/* Benefits */}
-        <div className="grid grid-cols-3 gap-3 md:gap-4 mb-8">
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Gift className="w-5 h-5 text-green-600" />
-            </div>
-            <p className="text-xs md:text-sm font-semibold text-slate-800">100% Grátis</p>
-            <p className="text-xs text-slate-500 hidden md:block">Sem pegadinha</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Shield className="w-5 h-5 text-blue-600" />
-            </div>
-            <p className="text-xs md:text-sm font-semibold text-slate-800">Oficial Xiaomi</p>
-            <p className="text-xs text-slate-500 hidden md:block">Promoção garantida</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 text-center shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <TrendingUp className="w-5 h-5 text-orange-600" />
-            </div>
-            <p className="text-xs md:text-sm font-semibold text-slate-800">Última Chance</p>
-            <p className="text-xs text-slate-500 hidden md:block">Vagas limitadas</p>
-          </div>
-        </div>
-
-        {/* CTA Button */}
-        <div className="text-center mb-8">
-          <button
-            onClick={handleParticipate}
-            className="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg md:text-xl px-10 md:px-16 py-5 md:py-6 rounded-2xl shadow-xl shadow-green-500/30 transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 uppercase tracking-wide"
-          >
-            <span className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity"></span>
-            <Gift className="w-6 h-6 relative" />
-            <span className="relative">Participar Agora</span>
-          </button>
-          <p className="text-slate-500 text-sm mt-4 flex items-center justify-center gap-2">
-            <Shield className="w-4 h-4 text-green-500" />
-            Participação 100% gratuita e segura
-          </p>
-        </div>
-
-        {/* Social Proof Mini */}
-        <div className="flex items-center justify-center gap-2 text-sm text-slate-600 mb-4">
-          <div className="flex -space-x-2">
-            {reviews.slice(0, 4).map((review, i) => (
-              <img 
-                key={i}
-                src={review.image} 
-                alt="" 
-                className="w-8 h-8 rounded-full border-2 border-white shadow-sm"
-              />
-            ))}
-          </div>
-          <span className="ml-2">
-            <strong className="text-slate-800">+12.847</strong> pessoas já participaram
-          </span>
-        </div>
       </main>
+
 
       {/* Reviews Section */}
       <section className="bg-gradient-to-b from-slate-100 to-slate-200 py-12 md:py-16">
