@@ -4,17 +4,15 @@ import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Zap, Gift } fr
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { products, Product } from "@/data/products";
-
 const Loja = () => {
   const [cartCount] = useState(0);
   const navigate = useNavigate();
-
   const scrollToProducts = () => {
-    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth"
+    });
   };
-
-  return (
-    <div className="min-h-screen flex flex-col bg-white">
+  return <div className="min-h-screen flex flex-col bg-white">
       {/* Navbar */}
       <nav className="bg-white/80 backdrop-blur-md border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -46,11 +44,9 @@ const Loja = () => {
             </button>
             <button className="relative p-2 rounded-full text-muted-foreground hover:text-card-foreground hover:bg-muted/50 transition-all">
               <ShoppingCart className="w-5 h-5" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange text-white text-xs rounded-full flex items-center justify-center font-medium animate-scale-in">
+              {cartCount > 0 && <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange text-white text-xs rounded-full flex items-center justify-center font-medium animate-scale-in">
                   {cartCount}
-                </span>
-              )}
+                </span>}
             </button>
           </div>
         </div>
@@ -72,44 +68,35 @@ const Loja = () => {
           </div>
 
           {/* Title */}
-          <h1 className="text-4xl md:text-6xl font-bold text-card-foreground mb-2 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <h1 className="text-4xl md:text-6xl font-bold text-card-foreground mb-2 animate-fade-in" style={{
+          animationDelay: "0.1s"
+        }}>
             Mês do Cliente
           </h1>
-          <h2 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange to-orange-hover mb-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <h2 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange to-orange-hover mb-6 animate-fade-in" style={{
+          animationDelay: "0.2s"
+        }}>
             Xiaomi
           </h2>
 
           {/* Description */}
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8 animate-fade-in" style={{
+          animationDelay: "0.3s"
+        }}>
             Descubra a inovação que transforma seu dia a dia. Produtos premium com{" "}
             <span className="text-orange font-semibold">até 100% OFF</span> na taxa de resgate.
           </p>
 
           {/* CTA Button */}
-          <Button
-            onClick={scrollToProducts}
-            className="bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold px-8 py-6 rounded-full text-base inline-flex items-center gap-2 shadow-lg shadow-orange/30 hover:shadow-xl hover:shadow-orange/40 transition-all hover:-translate-y-0.5 animate-fade-in"
-            style={{ animationDelay: "0.4s" }}
-          >
+          <Button onClick={scrollToProducts} className="bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold px-8 py-6 rounded-full text-base inline-flex items-center gap-2 shadow-lg shadow-orange/30 hover:shadow-xl hover:shadow-orange/40 transition-all hover:-translate-y-0.5 animate-fade-in" style={{
+          animationDelay: "0.4s"
+        }}>
             Ver Produtos
             <ArrowRight className="w-4 h-4" />
           </Button>
 
           {/* Trust badges */}
-          <div className="flex flex-wrap items-center justify-center gap-6 mt-12 animate-fade-in" style={{ animationDelay: "0.5s" }}>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Zap className="w-4 h-4 text-orange" />
-              <span className="text-sm">Entrega Rápida</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Gift className="w-4 h-4 text-orange" />
-              <span className="text-sm">Frete Grátis</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Star className="w-4 h-4 text-orange fill-orange" />
-              <span className="text-sm">4.9/5 Avaliações</span>
-            </div>
-          </div>
+          
         </div>
       </section>
 
@@ -123,42 +110,34 @@ const Loja = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product, index) => (
-              <ProductCard 
-                key={product.id} 
-                product={product} 
-                onClick={() => navigate(`/produto/${product.id}`)} 
-                index={index}
-              />
-            ))}
+            {products.map((product, index) => <ProductCard key={product.id} product={product} onClick={() => navigate(`/produto/${product.id}`)} index={index} />)}
           </div>
         </div>
       </section>
 
       {/* Footer */}
       <Footer variant="store" />
-    </div>
-  );
+    </div>;
 };
-
-const ProductCard = ({ product, onClick, index }: { product: Product; onClick: () => void; index: number }) => {
+const ProductCard = ({
+  product,
+  onClick,
+  index
+}: {
+  product: Product;
+  onClick: () => void;
+  index: number;
+}) => {
   const [isHovered, setIsHovered] = useState(false);
-
   const formatPrice = (value: number) => {
     return value.toLocaleString("pt-BR", {
       style: "currency",
-      currency: "BRL",
+      currency: "BRL"
     });
   };
-
-  return (
-    <div 
-      onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-xl hover:shadow-orange/10 transition-all duration-300 group cursor-pointer hover:-translate-y-1 animate-fade-in"
-      style={{ animationDelay: `${index * 0.1}s` }}
-    >
+  return <div onClick={onClick} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-xl hover:shadow-orange/10 transition-all duration-300 group cursor-pointer hover:-translate-y-1 animate-fade-in" style={{
+    animationDelay: `${index * 0.1}s`
+  }}>
       {/* Image Container */}
       <div className="relative bg-gradient-to-br from-muted/30 to-muted/50 p-6 h-52 flex items-center justify-center overflow-hidden">
         {/* Discount Badge */}
@@ -167,19 +146,13 @@ const ProductCard = ({ product, onClick, index }: { product: Product; onClick: (
         </div>
 
         {/* Last Units Badge */}
-        {product.isLast && (
-          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-orange/20 text-orange text-xs font-semibold px-2.5 py-1.5 rounded-full flex items-center gap-1.5 z-10 animate-pulse">
+        {product.isLast && <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-orange/20 text-orange text-xs font-semibold px-2.5 py-1.5 rounded-full flex items-center gap-1.5 z-10 animate-pulse">
             <Clock className="w-3 h-3" />
             Últimas!
-          </div>
-        )}
+          </div>}
 
         {/* Product Image */}
-        <img
-          src={product.image}
-          alt={product.name}
-          className={`max-h-full max-w-full object-contain transition-transform duration-500 ${isHovered ? 'scale-110' : 'scale-100'}`}
-        />
+        <img src={product.image} alt={product.name} className={`max-h-full max-w-full object-contain transition-transform duration-500 ${isHovered ? 'scale-110' : 'scale-100'}`} />
 
         {/* Hover overlay */}
         <div className={`absolute inset-0 bg-gradient-to-t from-orange/10 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
@@ -189,12 +162,7 @@ const ProductCard = ({ product, onClick, index }: { product: Product; onClick: (
       <div className="p-5">
         {/* Rating */}
         <div className="flex items-center gap-1 mb-2">
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              className="w-3.5 h-3.5 fill-orange text-orange"
-            />
-          ))}
+          {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-orange text-orange" />)}
           <span className="text-muted-foreground text-xs ml-1 font-medium">({product.rating})</span>
         </div>
 
@@ -222,21 +190,16 @@ const ProductCard = ({ product, onClick, index }: { product: Product; onClick: (
 
         {/* Progress Bar */}
         <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden mb-4">
-          <div
-            className="h-full bg-gradient-to-r from-orange to-orange-hover rounded-full transition-all duration-1000"
-            style={{ width: `${Math.min(100, (product.stock / 30) * 100)}%` }}
-          />
+          <div className="h-full bg-gradient-to-r from-orange to-orange-hover rounded-full transition-all duration-1000" style={{
+          width: `${Math.min(100, product.stock / 30 * 100)}%`
+        }} />
         </div>
 
         {/* CTA Button */}
-        <Button
-          className="w-full bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold py-5 rounded-xl shadow-md shadow-orange/20 hover:shadow-lg hover:shadow-orange/30 transition-all"
-        >
+        <Button className="w-full bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold py-5 rounded-xl shadow-md shadow-orange/20 hover:shadow-lg hover:shadow-orange/30 transition-all">
           Resgatar Agora
         </Button>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Loja;
