@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, Lock } from "lucide-react";
+import { Shield, Lock, ArrowRight } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
 
 const Presell = () => {
   const navigate = useNavigate();
@@ -84,9 +85,21 @@ const Presell = () => {
           {/* Progress Bar */}
           <Progress value={progress} className="h-2 bg-slate-700 mb-4" />
 
-          <p className="text-center text-slate-400 animate-pulse">
-            Carregando...
-          </p>
+          {progress < 100 ? (
+            <p className="text-center text-slate-400 animate-pulse">
+              Carregando...
+            </p>
+          ) : (
+            <div className="flex justify-center animate-fade-in">
+              <Button 
+                onClick={() => navigate("/vsl")}
+                className="bg-orange hover:bg-orange/90 text-white px-8 py-3 text-lg font-semibold rounded-full shadow-lg shadow-orange/30 transition-all hover:scale-105"
+              >
+                Continuar
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 
