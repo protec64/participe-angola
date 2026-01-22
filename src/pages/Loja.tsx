@@ -105,8 +105,8 @@ const Loja = () => {
         <div className="container mx-auto px-4">
           {/* Section header */}
           <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-card-foreground mb-2">Produtos em Destaque</h2>
-            <p className="text-muted-foreground">Aproveite as melhores ofertas com desconto exclusivo</p>
+            
+            
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
