@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Gift, Sparkles, Star, CheckCircle2, Clock, ArrowRight, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
-import giftBox from "@/assets/gift-box.png";
+import pocoX7Pro from "@/assets/poco-x7-pro.webp";
 
 // Celebration sound using Web Audio API
 const playCelebrationSound = () => {
@@ -216,12 +216,12 @@ const QuizResult = () => {
               </div>
             </div>
 
-            {/* Gift Image */}
-            <div className="flex justify-center py-4">
+            {/* Product Image */}
+            <div className="flex justify-center py-4 bg-white">
               <img 
-                src={giftBox} 
-                alt="Presente" 
-                className="h-48 object-contain drop-shadow-lg" 
+                src={pocoX7Pro} 
+                alt="POCO X7 Pro" 
+                className="h-52 object-contain" 
               />
             </div>
 
