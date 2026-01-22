@@ -51,7 +51,7 @@ const VSL = () => {
   const navigate = useNavigate();
   const [onlineUsers, setOnlineUsers] = useState(1247);
   const handleParticipate = () => {
-    navigate("/quiz");
+    navigate("/roleta");
   };
 
   // Simulate online users fluctuation
