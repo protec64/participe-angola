@@ -18,10 +18,11 @@ const Loja = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => navigate("/loja")}>
-            <div className="w-9 h-9 bg-gradient-to-br from-orange to-orange-hover rounded-xl flex items-center justify-center shadow-lg shadow-orange/25 group-hover:shadow-orange/40 transition-shadow">
-              <span className="text-white font-bold text-sm">X</span>
-            </div>
-            <span className="text-xl font-bold text-card-foreground">Xiaomi</span>
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" 
+              alt="Xiaomi Logo" 
+              className="h-8 w-auto"
+            />
           </div>
 
           {/* Nav Links */}
