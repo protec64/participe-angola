@@ -192,7 +192,7 @@ const Roleta = () => {
   };
 
   const handleContinue = () => {
-    navigate("/loja");
+    navigate("/loja?premio=xiaomi");
   };
 
   // Generate lights around the wheel
