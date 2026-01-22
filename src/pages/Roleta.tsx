@@ -192,7 +192,7 @@ const Roleta = () => {
   };
 
   const handleContinue = () => {
-    navigate("/quiz");
+    navigate("/loja");
   };
 
   // Generate lights around the wheel
