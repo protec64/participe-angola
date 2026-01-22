@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Award, ThumbsUp, Zap, BadgeCheck, TrendingUp } from "lucide-react";
+import { useEffect } from "react";
+import { Search, Star, ChevronDown, Shield, CheckCircle } from "lucide-react";
 
 const reviews = [
   {
@@ -13,7 +13,6 @@ const reviews = [
     image: "https://randomuser.me/api/portraits/women/32.jpg",
     productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
     verified: true,
-    helpful: 847,
   },
   {
     id: 2,
@@ -25,7 +24,6 @@ const reviews = [
     image: "https://randomuser.me/api/portraits/men/45.jpg",
     productImage: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
     verified: true,
-    helpful: 632,
   },
   {
     id: 3,
@@ -37,7 +35,6 @@ const reviews = [
     image: "https://randomuser.me/api/portraits/women/44.jpg",
     productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
     verified: true,
-    helpful: 521,
   },
   {
     id: 4,
@@ -49,7 +46,6 @@ const reviews = [
     image: "https://randomuser.me/api/portraits/men/22.jpg",
     productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
     verified: true,
-    helpful: 398,
   },
   {
     id: 5,
@@ -61,14 +57,11 @@ const reviews = [
     image: "https://randomuser.me/api/portraits/women/28.jpg",
     productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
     verified: true,
-    helpful: 756,
   },
 ];
 
 const VSL = () => {
   const navigate = useNavigate();
-  const [activeViewers, setActiveViewers] = useState(2847);
-  const [recentWinners, setRecentWinners] = useState(47);
 
   const handleParticipate = () => {
     navigate("/quiz");
@@ -82,6 +75,7 @@ const VSL = () => {
     document.head.appendChild(script);
 
     return () => {
+      // Cleanup script on unmount
       const existingScript = document.querySelector(`script[src="${script.src}"]`);
       if (existingScript) {
         existingScript.remove();
@@ -89,26 +83,15 @@ const VSL = () => {
     };
   }, []);
 
-  // Simulate live viewers
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveViewers(prev => prev + Math.floor(Math.random() * 5) - 2);
-      if (Math.random() > 0.7) {
-        setRecentWinners(prev => prev + 1);
-      }
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-gray-100">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-200/50">
+      <header className="bg-white shadow-sm sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* Search */}
-          <div className="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">
+          <div className="flex items-center gap-2 text-gray-400">
             <Search className="w-5 h-5" />
-            <span className="text-sm hidden sm:inline">Buscar...</span>
+            <span className="text-sm hidden sm:inline">O que você está buscando?</span>
           </div>
           
           {/* Logo Xiaomi */}
@@ -116,56 +99,33 @@ const VSL = () => {
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
               alt="Xiaomi" 
-              className="h-7 md:h-8"
+              className="h-8"
             />
           </div>
           
           {/* Nav Links */}
-          <div className="flex items-center gap-3 md:gap-4 text-sm">
-            <span className="text-orange-500 font-semibold cursor-pointer hover:text-orange-600 transition-colors flex items-center gap-1">
-              <Gift className="w-4 h-4" />
-              <span className="hidden sm:inline">Exclusivo</span>
-            </span>
-            <span className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1.5 rounded-full text-xs font-bold animate-pulse">
-              PROMOÇÃO
-            </span>
+          <div className="flex items-center gap-4 text-sm">
+            <span className="text-orange-500 font-medium cursor-pointer">Exclusivo</span>
+            <span className="text-orange-500 font-medium cursor-pointer">Promoção</span>
           </div>
         </div>
       </header>
 
-      {/* Live Stats Bar */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-2.5 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex items-center justify-center gap-6 md:gap-12 text-xs md:text-sm">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <Users className="w-4 h-4 text-green-400" />
-              <span><strong className="text-green-400">{activeViewers.toLocaleString()}</strong> assistindo agora</span>
-            </div>
-            <div className="hidden sm:flex items-center gap-2">
-              <Award className="w-4 h-4 text-yellow-400" />
-              <span><strong className="text-yellow-400">{recentWinners}</strong> ganhadores hoje</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-orange-400" />
-              <span className="text-orange-400 font-semibold">Oferta por tempo limitado</span>
-            </div>
-          </div>
+      {/* Main Content */}
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* Title Section */}
+        <div className="text-center mb-8">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+            Uma super promoção Xiaomi, para nossos clientes!
+          </h1>
+          <p className="text-gray-600 text-base md:text-lg">
+            Assista ao vídeo abaixo, participe do nosso questionário e receba um brinde exclusivo para avaliadores da nossa marca!
+          </p>
         </div>
-      </div>
 
-      {/* Main Content - Centered Video */}
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 md:py-12 min-h-[calc(100vh-120px)]">
         {/* Video Section with Vturb Player */}
-        <div className="relative w-full max-w-4xl">
-          {/* Glow Effect */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 rounded-2xl blur-lg opacity-30 animate-pulse"></div>
-          
-          <div className="relative bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
-            {/* Video Player */}
+        <div className="relative mb-6">
+          <div className="rounded-xl overflow-hidden shadow-2xl">
             <div 
               dangerouslySetInnerHTML={{
                 __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
@@ -173,98 +133,77 @@ const VSL = () => {
             />
           </div>
         </div>
+
+        {/* CTA Button */}
+        <div className="text-center mb-12">
+          <button
+            onClick={handleParticipate}
+            className="bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-4 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 uppercase tracking-wide"
+          >
+            Participar Agora
+          </button>
+        </div>
       </main>
 
-
       {/* Reviews Section */}
-      <section className="bg-gradient-to-b from-slate-100 to-slate-200 py-12 md:py-16">
+      <section className="bg-gray-200 py-12">
         <div className="max-w-4xl mx-auto px-4">
-          {/* Section Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 bg-yellow-100 text-yellow-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-              <Star className="w-4 h-4 fill-yellow-500 text-yellow-500" />
-              Avaliações Verificadas
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900">O que nossos ganhadores dizem</h2>
-          </div>
-
-          {/* Reviews Header Card */}
-          <div className="bg-white rounded-t-2xl p-6 shadow-sm border border-slate-200 border-b-0">
+          {/* Reviews Header */}
+          <div className="bg-white rounded-t-xl p-6">
+            <h2 className="text-center text-xl font-semibold text-gray-800 mb-4">Avaliações</h2>
+            
             {/* Rating */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-              <div className="flex items-center gap-3">
-                <div className="text-5xl font-black text-slate-900">4.9</div>
-                <div>
-                  <div className="flex mb-1">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        className={`w-5 h-5 ${star <= 4 ? "text-yellow-400 fill-yellow-400" : "text-yellow-400 fill-yellow-200"}`}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-sm text-slate-500">Baseado em 7.632 avaliações</p>
-                </div>
-              </div>
-              
-              {/* Stats */}
-              <div className="flex items-center gap-4 text-sm">
-                <div className="flex items-center gap-1.5 text-green-600">
-                  <BadgeCheck className="w-5 h-5" />
-                  <span className="font-semibold">98% recomendam</span>
-                </div>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-4xl font-bold text-gray-800">4.9</span>
+              <div className="flex">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    className={`w-6 h-6 ${star <= 4 ? "text-yellow-400 fill-yellow-400" : "text-yellow-400 fill-yellow-100"}`}
+                  />
+                ))}
               </div>
             </div>
 
             {/* Filter Tabs */}
             <div className="flex flex-wrap gap-2">
-              <button className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm">
+              <button className="bg-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium">
                 Tudo (7,6mil)
               </button>
-              <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2.5 rounded-full text-sm font-medium transition-colors">
+              <button className="bg-white border border-gray-300 text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-50">
                 Com Mídia (3,17mil)
               </button>
-              <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1">
+              <button className="bg-white border border-gray-300 text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-50 flex items-center gap-1">
                 Estrela <ChevronDown className="w-4 h-4" />
               </button>
-              <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1">
+              <button className="bg-white border border-gray-300 text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-50 flex items-center gap-1">
                 Variação <ChevronDown className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {/* Reviews List */}
-          <div className="bg-white rounded-b-2xl divide-y divide-slate-100 shadow-sm border border-slate-200 border-t-0">
-            {reviews.map((review, index) => (
-              <div 
-                key={review.id} 
-                className={`p-6 hover:bg-slate-50/50 transition-colors ${index === 0 ? 'bg-gradient-to-r from-yellow-50/50 to-transparent' : ''}`}
-              >
+          <div className="bg-white rounded-b-xl divide-y divide-gray-100">
+            {reviews.map((review) => (
+              <div key={review.id} className="p-6">
                 {/* User Info */}
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="relative">
-                    <img
-                      src={review.image}
-                      alt={review.name}
-                      className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-100"
-                    />
-                    {review.verified && (
-                      <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center border-2 border-white">
-                        <CheckCircle className="w-3 h-3 text-white" />
-                      </div>
-                    )}
-                  </div>
+                <div className="flex items-start gap-3 mb-3">
+                  <img
+                    src={review.image}
+                    alt={review.name}
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="font-bold text-slate-900">{review.name}</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-gray-800">{review.name}</span>
                       {review.verified && (
-                        <span className="inline-flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2.5 py-1 rounded-full font-medium">
+                        <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
                           <CheckCircle className="w-3 h-3" />
                           Compra verificada
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
                       <span>{review.location}</span>
                       <span>•</span>
                       <span>{review.date}</span>
@@ -273,48 +212,35 @@ const VSL = () => {
                 </div>
 
                 {/* Stars */}
-                <div className="flex gap-0.5 mb-3">
+                <div className="flex mb-3">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star
                       key={star}
-                      className={`w-4 h-4 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-slate-200"}`}
+                      className={`w-4 h-4 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`}
                     />
                   ))}
                 </div>
 
                 {/* Review Text */}
-                <p className="text-slate-700 mb-4 leading-relaxed">{review.text}</p>
+                <p className="text-gray-700 mb-4">{review.text}</p>
 
                 {/* Product Image */}
                 {review.productImage && (
-                  <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-4 inline-flex items-center gap-3 border border-slate-200">
+                  <div className="bg-gray-50 rounded-lg p-4 inline-block">
                     <img
                       src={review.productImage}
                       alt="Produto ganho"
-                      className="h-20 object-contain"
+                      className="h-24 object-contain"
                     />
-                    <div className="hidden sm:block">
-                      <p className="text-xs text-slate-500">Produto recebido</p>
-                      <p className="text-sm font-semibold text-slate-800">Smartphone Xiaomi</p>
-                    </div>
                   </div>
                 )}
-
-                {/* Helpful */}
-                <div className="flex items-center gap-4 mt-4 pt-4 border-t border-slate-100">
-                  <button className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors">
-                    <ThumbsUp className="w-4 h-4" />
-                    <span>Útil ({review.helpful})</span>
-                  </button>
-                </div>
               </div>
             ))}
 
             {/* More Reviews */}
-            <div className="p-6 text-center bg-slate-50/50">
-              <button className="inline-flex items-center gap-2 text-orange-600 font-semibold hover:text-orange-700 transition-colors">
-                <span>Ver mais 7.632 avaliações</span>
-                <ChevronDown className="w-4 h-4" />
+            <div className="p-6 text-center">
+              <button className="text-orange-500 font-medium hover:underline">
+                +7.632 outras avaliações
               </button>
             </div>
           </div>
@@ -322,46 +248,58 @@ const VSL = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12">
+      <footer className="bg-white py-8">
         <div className="max-w-4xl mx-auto px-4">
           {/* Logo */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-6">
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
               alt="Xiaomi" 
-              className="h-10 brightness-0 invert"
+              className="h-10"
             />
           </div>
 
-          {/* Trust Badges */}
-          <div className="flex justify-center items-center gap-4 md:gap-6 flex-wrap mb-8">
-            <div className="flex items-center gap-2 bg-slate-800 px-4 py-2.5 rounded-lg">
-              <Shield className="w-5 h-5 text-green-400" />
-              <span className="text-sm font-medium">Norton Secured</span>
-            </div>
-            <div className="flex items-center gap-2 bg-slate-800 px-4 py-2.5 rounded-lg">
-              <Shield className="w-5 h-5 text-blue-400" />
-              <span className="text-sm font-medium">Google Safe</span>
-            </div>
-            <div className="flex items-center gap-2 bg-slate-800 px-4 py-2.5 rounded-lg">
-              <Star className="w-5 h-5 text-green-400 fill-green-400" />
-              <span className="text-sm font-medium">Reclame Aqui RA1000</span>
-            </div>
+          {/* Customer Service */}
+          <div className="text-center mb-6">
+            <h3 className="font-semibold text-gray-800 mb-1">Atendimento ao cliente</h3>
+            <p className="text-gray-600 text-sm">Atendimento: seg. a sáb. 8h às 18h</p>
           </div>
 
-          {/* Info */}
-          <div className="text-center mb-8">
-            <p className="text-slate-400 text-sm mb-2">Atendimento: seg. a sáb. 8h às 18h</p>
-            <p className="text-slate-500 text-xs">
-              Promoção oficial Xiaomi Brasil - Todos os direitos reservados
+          {/* Newsletter */}
+          <div className="text-center mb-6">
+            <h3 className="font-semibold text-gray-800 mb-2">Newsletter</h3>
+            <p className="text-gray-600 text-sm mb-3">
+              Receba emails sobre nossas novidades e ofertas em primeira mão!
             </p>
+            <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors">
+              Receber emails
+            </button>
+          </div>
+
+          {/* Trust Badges */}
+          <div className="text-center mb-6">
+            <p className="text-gray-600 text-sm mb-3">Loja certificada</p>
+            <div className="flex justify-center items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-1 bg-gray-100 px-3 py-2 rounded">
+                <Shield className="w-5 h-5 text-green-600" />
+                <span className="text-xs text-gray-600">Norton Secured</span>
+              </div>
+              <div className="flex items-center gap-1 bg-gray-100 px-3 py-2 rounded">
+                <Shield className="w-5 h-5 text-blue-600" />
+                <span className="text-xs text-gray-600">Google Safe</span>
+              </div>
+              <div className="flex items-center gap-1 bg-gray-100 px-3 py-2 rounded">
+                <Star className="w-5 h-5 text-green-600 fill-green-600" />
+                <span className="text-xs text-gray-600">Reclame Aqui</span>
+              </div>
+            </div>
           </div>
 
           {/* Copyright */}
-          <div className="text-center text-xs text-slate-600 border-t border-slate-800 pt-6">
+          <div className="text-center text-xs text-gray-500 border-t pt-6">
             <p>
-              © 2010 - 2025 Xiaomi Communications Co., Ltd. | CNPJ: 35.527.587/0001-12 | 
-              Avenida Brigadeiro Faria Lima, 3477 - São Paulo, SP
+              © 2010 - 2024 Xiaomi Communications Co., Ltd. | CNPJ: 35.527.587/0001-12 | 
+              Sede localizada na Avenida Brigadeiro Faria Lima, 3477 - São Paulo, SP
             </p>
           </div>
         </div>
