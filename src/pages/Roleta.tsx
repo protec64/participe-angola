@@ -115,7 +115,7 @@ const Roleta = () => {
   }, [isSpinning, rotation, playTick]);
 
   const handleSpin = () => {
-    if (isSpinning || spinCount >= 2) return;
+    if (isSpinning || spinCount >= 3) return;
 
     setIsSpinning(true);
     lastSegmentRef.current = 0;
@@ -124,8 +124,17 @@ const Roleta = () => {
     const segmentAngle = 360 / 8;
     
     // First spin: land on "TENTE NOVAMENTE" (segment 3 - green)
-    // Second spin: land on "XIAOMI GRÁTIS" (segment 0)
-    const targetSegment = spinCount === 0 ? 3 : 0;
+    // Second spin: land on "TENTE NOVAMENTE" (segment 5 - pink)
+    // Third spin: land on "XIAOMI GRÁTIS" (segment 0)
+    let targetSegment = 0;
+    if (spinCount === 0) {
+      targetSegment = 3; // Green "TENTE NOVAMENTE"
+    } else if (spinCount === 1) {
+      targetSegment = 5; // Pink "TENTE NOVAMENTE"
+    } else {
+      targetSegment = 0; // "XIAOMI GRÁTIS"
+    }
+    
     const targetAngle = 360 - (targetSegment * segmentAngle + segmentAngle / 2);
     const totalRotation = rotation + spins * 360 + targetAngle;
 
@@ -135,8 +144,8 @@ const Roleta = () => {
       setIsSpinning(false);
       setSpinCount(prev => prev + 1);
 
-      if (spinCount === 0) {
-        // First spin - shake and show retry modal
+      if (spinCount < 2) {
+        // First or second spin - shake and show retry modal
         setIsShaking(true);
         
         // Play lose sound
@@ -154,7 +163,7 @@ const Roleta = () => {
           setShowRetryModal(true);
         }, 800);
       } else {
-        // Second spin - winner!
+        // Third spin - winner!
         triggerConfetti();
         
         // Play win sound
@@ -366,9 +375,9 @@ const Roleta = () => {
       {/* Spin Button */}
       <button
         onClick={handleSpin}
-        disabled={isSpinning || spinCount >= 2}
+        disabled={isSpinning || spinCount >= 3}
         className={`relative z-10 mt-10 px-16 py-5 text-xl font-bold text-white rounded-full transition-all shadow-2xl transform ${
-          isSpinning || spinCount >= 2
+          isSpinning || spinCount >= 3
             ? "bg-gray-600 cursor-not-allowed scale-95"
             : "bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(249,115,22,0.5)]"
         }`}
@@ -381,10 +390,10 @@ const Roleta = () => {
             </svg>
             GIRANDO...
           </span>
-        ) : spinCount >= 2 ? (
+        ) : spinCount >= 3 ? (
           "🎉 VOCÊ GANHOU!"
-        ) : spinCount === 1 ? (
-          "🍀 TENTAR NOVAMENTE"
+        ) : spinCount >= 1 ? (
+          `🍀 TENTAR NOVAMENTE (${3 - spinCount}ª chance)`
         ) : (
           "GIRAR AGORA"
         )}
