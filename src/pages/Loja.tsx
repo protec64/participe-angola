@@ -70,7 +70,8 @@ const Loja = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => navigate("/loja")}>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" className="h-8 w-auto" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" className="h-6 w-auto" />
+            <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
           </div>
 
           {/* Nav Links */}
