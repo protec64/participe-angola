@@ -7,7 +7,7 @@ const reviews = [{
   location: "São Paulo, SP",
   date: "há 2 horas",
   rating: 5,
-  text: "Não acreditei quando girei a roleta e ganhei um Redmi Note 13! Achei que era golpe, mas chegou em 5 dias. Muito feliz! 📱✨",
+  text: "Gente, eu GIREI A ROLETA e caiu no smartphone!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, lacrado na caixa! Só paguei o frete de R$47,90. Melhor sorte da minha vida!",
   image: "https://randomuser.me/api/portraits/women/32.jpg",
   productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
   verified: true
@@ -17,7 +17,7 @@ const reviews = [{
   location: "Rio de Janeiro, RJ",
   date: "há 5 horas",
   rating: 5,
-  text: "Girei a roleta só por curiosidade e caiu no POCO X7 Pro GRÁTIS! Produto original, com nota fiscal e tudo. Recomendo demais! 🎉",
+  text: "Fiz o quiz, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exatamente no celular! Produto 100% original com nota fiscal. Minha esposa achou que era golpe, agora ela quer girar também kkk",
   image: "https://randomuser.me/api/portraits/men/45.jpg",
   productImage: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
   verified: true
@@ -27,7 +27,7 @@ const reviews = [{
   location: "Belo Horizonte, MG",
   date: "há 8 horas",
   rating: 5,
-  text: "Minha mãe não acreditou que eu ganhei um celular Xiaomi só girando uma roleta! Produto top, bateria dura o dia todo 🔋",
+  text: "Respondi o quiz da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no SMARTPHONE! 😱🎰 Chorei de emoção! Meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
   image: "https://randomuser.me/api/portraits/women/44.jpg",
   productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
   verified: true
@@ -37,7 +37,7 @@ const reviews = [{
   location: "Curitiba, PR",
   date: "há 12 horas",
   rating: 5,
-  text: "Participei da promoção da Xiaomi e ganhei o Redmi 15C! Já chegou, celular incrível. Valeu muito a pena responder o quiz! 🙌",
+  text: "Tentei a sorte na roleta depois do quiz... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio lacrado, original, com garantia de 1 ano. Ainda não acredito que só paguei o frete!",
   image: "https://randomuser.me/api/portraits/men/22.jpg",
   productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
   verified: true
@@ -47,7 +47,7 @@ const reviews = [{
   location: "Salvador, BA",
   date: "há 1 dia",
   rating: 5,
-  text: "Girei a roleta e ganhei!!! 🎰 Smartphone Xiaomi original, veio na caixa lacrada. Melhor promoção que já participei na vida!",
+  text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÊMIO MÁXIMO! 🏆🎰 Smartphone Xiaomi original na minha mão! Já indiquei pra toda família girar também!",
   image: "https://randomuser.me/api/portraits/women/28.jpg",
   productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
   verified: true
