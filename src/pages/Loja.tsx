@@ -53,22 +53,17 @@ const Loja = () => {
   return <div className="min-h-screen flex flex-col bg-white">
       {/* Prize Banner */}
       {showPrizeBanner && (
-        <div className="bg-gradient-to-r from-orange via-orange-hover to-orange text-white py-3 px-4 relative overflow-hidden animate-fade-in">
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute -top-10 -left-10 w-20 h-20 bg-white/10 rounded-full blur-xl" />
-            <div className="absolute -bottom-10 -right-10 w-20 h-20 bg-white/10 rounded-full blur-xl" />
-          </div>
-          <div className="container mx-auto flex items-center justify-center gap-3 relative">
-            <PartyPopper className="w-5 h-5 animate-bounce" />
-            <p className="text-sm md:text-base font-semibold text-center">
-              🎉 Parabéns! Você ganhou um <span className="font-bold underline">Xiaomi GRÁTIS</span> na roleta! Resgate agora!
+        <div className="bg-gradient-to-r from-orange via-orange-hover to-orange text-white py-2 px-3 relative overflow-hidden animate-fade-in">
+          <div className="container mx-auto flex items-center justify-center gap-2 relative">
+            <PartyPopper className="w-4 h-4" />
+            <p className="text-xs md:text-sm font-medium text-center">
+              🎉 Você ganhou um <span className="font-bold">Xiaomi GRÁTIS</span>! Resgate agora!
             </p>
-            <PartyPopper className="w-5 h-5 animate-bounce" />
             <button 
               onClick={() => setShowPrizeBanner(false)}
-              className="absolute right-4 p-1 hover:bg-white/20 rounded-full transition-colors"
+              className="absolute right-2 p-0.5 hover:bg-white/20 rounded-full transition-colors"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3 h-3" />
             </button>
           </div>
         </div>
