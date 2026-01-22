@@ -6,7 +6,6 @@ import confetti from "canvas-confetti";
 import redmiNote13 from "@/assets/redmi-note-13-nobg.png";
 import TestimonialsSection from "@/components/TestimonialsSection";
 
-// Celebration sound using Web Audio API
 const playCelebrationSound = () => {
   try {
     const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
@@ -52,7 +51,7 @@ const triggerVibration = () => {
   }
 };
 
-const QuizResult = () => {
+const QuizResultView = () => {
   const navigate = useNavigate();
   const [showContent, setShowContent] = useState(false);
   const [countdown, setCountdown] = useState({
@@ -121,7 +120,7 @@ const QuizResult = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden relative">
+    <div className="flex-1 flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden relative">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl animate-pulse" />
@@ -129,7 +128,7 @@ const QuizResult = () => {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-orange/10 to-transparent rounded-full blur-3xl" />
       </div>
 
-      <main className="flex-1 flex flex-col items-center justify-start px-4 py-6 relative z-10">
+      <main className="flex-1 flex flex-col items-center justify-start px-4 py-6 relative z-10 overflow-y-auto">
         {/* Winner Badge - Compact */}
         <div className={`transition-all duration-700 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-3">
@@ -151,7 +150,6 @@ const QuizResult = () => {
         {/* Prize Card */}
         <div className={`w-full max-w-md transition-all duration-700 delay-300 ${showContent ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
           <div className="relative">
-            {/* Card glow effect */}
             <div className="absolute -inset-1 bg-gradient-to-r from-orange via-yellow-500 to-orange rounded-3xl blur opacity-30" />
             
             <div className="relative bg-white rounded-3xl shadow-2xl overflow-hidden">
@@ -277,7 +275,6 @@ const QuizResult = () => {
               Avaliação <span className="text-white font-semibold">4.9/5</span> • Mais de <span className="text-white font-semibold">50.000</span> ganhadores
             </p>
             
-            {/* Social proof avatars */}
             <div className="flex items-center gap-3 mt-2">
               <div className="flex -space-x-2">
                 {['M', 'J', 'A', 'P'].map((letter, i) => (
@@ -301,4 +298,4 @@ const QuizResult = () => {
   );
 };
 
-export default QuizResult;
+export default QuizResultView;

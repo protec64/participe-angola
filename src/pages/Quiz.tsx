@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useCallback } from "react";
 import { Sparkles } from "lucide-react";
 import Footer from "@/components/Footer";
 import QuizCard from "@/components/QuizCard";
 import ProgressDots from "@/components/ProgressDots";
+import QuizAnalyzingView from "@/components/QuizAnalyzingView";
+import QuizResultView from "@/components/QuizResultView";
 
 const questions = [
   {
@@ -68,10 +69,12 @@ const questions = [
   },
 ];
 
+type QuizPhase = 'questions' | 'analyzing' | 'result';
+
 const Quiz = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const navigate = useNavigate();
+  const [phase, setPhase] = useState<QuizPhase>('questions');
 
   const handleSelect = (option: string) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion]: option }));
@@ -80,13 +83,36 @@ const Quiz = () => {
       if (currentQuestion < questions.length - 1) {
         setCurrentQuestion((prev) => prev + 1);
       } else {
-        navigate("/analisando");
+        setPhase('analyzing');
       }
     }, 300);
   };
 
+  const handleAnalyzingComplete = useCallback(() => {
+    setPhase('result');
+  }, []);
+
   const progress = ((currentQuestion + 1) / questions.length) * 100;
 
+  // Render analyzing phase
+  if (phase === 'analyzing') {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <QuizAnalyzingView onComplete={handleAnalyzingComplete} />
+      </div>
+    );
+  }
+
+  // Render result phase
+  if (phase === 'result') {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <QuizResultView />
+      </div>
+    );
+  }
+
+  // Render questions phase
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* Header Badge */}
