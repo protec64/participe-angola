@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown } from "lucide-react";
-
 const reviews = [{
   id: 1,
   name: "Maria Silva",
@@ -48,11 +47,9 @@ const reviews = [{
   image: "https://randomuser.me/api/portraits/women/28.jpg",
   verified: true
 }];
-
 const VSL = () => {
   const navigate = useNavigate();
   const [onlineUsers, setOnlineUsers] = useState(1247);
-  
   const handleParticipate = () => {
     navigate("/quiz");
   };
@@ -78,9 +75,7 @@ const VSL = () => {
       }
     };
   }, []);
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+  return <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
       {/* Ambient background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
@@ -90,34 +85,7 @@ const VSL = () => {
 
       {/* Header */}
       <header className="relative bg-slate-900/80 backdrop-blur-xl sticky top-0 z-50 border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          {/* Search */}
-          <div className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors cursor-pointer group">
-            <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span className="text-sm hidden sm:inline font-light">Buscar...</span>
-          </div>
-          
-          {/* Logo Xiaomi */}
-          <div className="flex items-center">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
-              alt="Xiaomi" 
-              className="h-8 brightness-0 invert hover:opacity-80 transition-opacity" 
-            />
-          </div>
-          
-          {/* Nav Links */}
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:flex items-center gap-1 text-amber-400 font-medium text-sm cursor-pointer hover:text-amber-300 transition-colors">
-              <Crown className="w-4 h-4" />
-              Exclusivo
-            </span>
-            <span className="relative bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg shadow-orange-500/30">
-              <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full animate-pulse opacity-50" />
-              <span className="relative">PROMOÇÃO</span>
-            </span>
-          </div>
-        </div>
+        
       </header>
 
       {/* Live Counter Bar */}
@@ -164,11 +132,9 @@ const VSL = () => {
           {/* Premium border frame */}
           <div className="relative p-[3px] rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500">
             <div className="bg-slate-950 rounded-2xl overflow-hidden">
-              <div 
-                dangerouslySetInnerHTML={{
-                  __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
-                }} 
-              />
+              <div dangerouslySetInnerHTML={{
+              __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
+            }} />
             </div>
           </div>
           
@@ -188,10 +154,7 @@ const VSL = () => {
             {/* Pulse ring */}
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-500 rounded-xl animate-ping opacity-30" />
             
-            <button 
-              onClick={handleParticipate} 
-              className="relative bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-lg md:text-xl px-14 md:px-20 py-6 rounded-xl shadow-2xl shadow-green-500/40 transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 uppercase tracking-widest flex items-center gap-4"
-            >
+            <button onClick={handleParticipate} className="relative bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-lg md:text-xl px-14 md:px-20 py-6 rounded-xl shadow-2xl shadow-green-500/40 transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 uppercase tracking-widest flex items-center gap-4">
               <Trophy className="w-6 h-6" />
               <span>Participar Agora</span>
               <Sparkles className="w-6 h-6" />
@@ -233,12 +196,7 @@ const VSL = () => {
                     <span className="text-2xl text-slate-500">/5</span>
                   </div>
                   <div className="flex mt-2 justify-center gap-1">
-                    {[1, 2, 3, 4, 5].map(star => (
-                      <Star 
-                        key={star} 
-                        className={`w-7 h-7 ${star <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"} drop-shadow-lg`} 
-                      />
-                    ))}
+                    {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-7 h-7 ${star <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"} drop-shadow-lg`} />)}
                   </div>
                   <p className="text-sm text-slate-400 mt-2 font-light">7.632 avaliações verificadas</p>
                 </div>
@@ -261,12 +219,9 @@ const VSL = () => {
 
           {/* Reviews List */}
           <div className="space-y-5">
-            {reviews.map((review, index) => (
-              <div 
-                key={review.id} 
-                className="group relative bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/5"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
+            {reviews.map((review, index) => <div key={review.id} className="group relative bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/5" style={{
+            animationDelay: `${index * 100}ms`
+          }}>
                 {/* Hover glow */}
                 <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 
@@ -274,21 +229,15 @@ const VSL = () => {
                 <div className="relative flex items-start gap-4 mb-4">
                   <div className="relative">
                     <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full opacity-50 blur" />
-                    <img 
-                      src={review.image} 
-                      alt={review.name} 
-                      className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" 
-                    />
+                    <img src={review.image} alt={review.name} className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-3 flex-wrap">
                       <span className="font-bold text-white text-lg">{review.name}</span>
-                      {review.verified && (
-                        <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
+                      {review.verified && <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
                           <CheckCircle className="w-3.5 h-3.5" />
                           Verificado
-                        </span>
-                      )}
+                        </span>}
                     </div>
                     <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
                       <span>{review.location}</span>
@@ -300,18 +249,12 @@ const VSL = () => {
 
                 {/* Stars */}
                 <div className="flex gap-1 mb-4">
-                  {[1, 2, 3, 4, 5].map(star => (
-                    <Star 
-                      key={star} 
-                      className={`w-5 h-5 ${star <= review.rating ? "text-amber-400 fill-amber-400" : "text-slate-700"}`} 
-                    />
-                  ))}
+                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-5 h-5 ${star <= review.rating ? "text-amber-400 fill-amber-400" : "text-slate-700"}`} />)}
                 </div>
 
                 {/* Review Text */}
                 <p className="text-slate-300 leading-relaxed text-base">{review.text}</p>
-              </div>
-            ))}
+              </div>)}
 
             {/* More Reviews Button */}
             <div className="text-center pt-6">
@@ -329,11 +272,7 @@ const VSL = () => {
         <div className="max-w-4xl mx-auto px-4">
           {/* Logo */}
           <div className="flex justify-center mb-10">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
-              alt="Xiaomi" 
-              className="h-12 brightness-0 invert opacity-60 hover:opacity-100 transition-opacity" 
-            />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-12 brightness-0 invert opacity-60 hover:opacity-100 transition-opacity" />
           </div>
 
           {/* Customer Service */}
@@ -384,8 +323,6 @@ const VSL = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default VSL;
