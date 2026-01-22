@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Gift, Star, CheckCircle2, Clock, ArrowRight, Trophy, Shield, Truck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
-import redmiNote13 from "@/assets/redmi-note-13.webp";
+import redmiNote13 from "@/assets/redmi-note-13-nobg.png";
 import TestimonialsSection from "@/components/TestimonialsSection";
 
 // Celebration sound using Web Audio API
