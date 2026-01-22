@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 
-const SPIN_DURATION = 3500; // Fast spin for mobile
+const SPIN_DURATION = 2500; // Ultra fast spin
 
 const Roleta = () => {
   const navigate = useNavigate();
