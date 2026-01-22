@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { Search, Star, ChevronDown, Shield, CheckCircle } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Search, Star, ChevronDown, Shield, CheckCircle, Play, Pause, Volume2, VolumeX, Maximize, RotateCcw } from "lucide-react";
 
 const reviews = [
   {
@@ -61,10 +62,117 @@ const reviews = [
 
 const VSL = () => {
   const navigate = useNavigate();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [showControls, setShowControls] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
 
   const handleParticipate = () => {
     navigate("/quiz");
   };
+
+  // Format time as MM:SS
+  const formatTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
+
+  // Play/Pause toggle
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+        setHasStarted(true);
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  // Mute/Unmute toggle
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  // Fullscreen toggle
+  const toggleFullscreen = () => {
+    if (videoRef.current) {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        videoRef.current.requestFullscreen();
+      }
+    }
+  };
+
+  // Restart video
+  const restartVideo = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play();
+      setIsPlaying(true);
+      setHasStarted(true);
+    }
+  };
+
+  // Handle progress bar click
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (videoRef.current && progressRef.current) {
+      const rect = progressRef.current.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const percentage = clickX / rect.width;
+      videoRef.current.currentTime = percentage * duration;
+    }
+  };
+
+  // Update progress
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleTimeUpdate = () => {
+      setCurrentTime(video.currentTime);
+      setProgress((video.currentTime / video.duration) * 100);
+    };
+
+    const handleLoadedMetadata = () => {
+      setDuration(video.duration);
+    };
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+    };
+
+    video.addEventListener('timeupdate', handleTimeUpdate);
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
+    video.addEventListener('ended', handleEnded);
+
+    return () => {
+      video.removeEventListener('timeupdate', handleTimeUpdate);
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      video.removeEventListener('ended', handleEnded);
+    };
+  }, []);
+
+  // Auto-hide controls
+  useEffect(() => {
+    let timeout: NodeJS.Timeout;
+    if (isPlaying && hasStarted) {
+      timeout = setTimeout(() => setShowControls(false), 3000);
+    }
+    return () => clearTimeout(timeout);
+  }, [isPlaying, hasStarted, showControls]);
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -106,17 +214,122 @@ const VSL = () => {
           </p>
         </div>
 
-        {/* Video Section */}
-        <div className="relative mb-6">
-          <div className="aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
-            <iframe
-              src="https://player-vz-7b6cf9e4-8bf.tv.pandavideo.com.br/embed/?v=b6cf9e4e-3d5a-4c5f-9b8a-2e4f6a8c0d2e"
-              className="w-full h-full"
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              title="Promoção Xiaomi"
-            />
+        {/* Video Section with Custom Player */}
+        <div 
+          className="relative mb-6 group"
+          onMouseEnter={() => setShowControls(true)}
+          onMouseMove={() => setShowControls(true)}
+        >
+          <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl relative">
+            {/* Video Element */}
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover cursor-pointer"
+              poster="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1280&h=720&fit=crop"
+              muted={isMuted}
+              playsInline
+              onClick={togglePlay}
+            >
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeos.
+            </video>
+
+            {/* Play Button Overlay (when not started) */}
+            {!hasStarted && (
+              <div 
+                className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer"
+                onClick={togglePlay}
+              >
+                <div className="w-20 h-20 md:w-24 md:h-24 bg-orange-500 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform animate-pulse">
+                  <Play className="w-10 h-10 md:w-12 md:h-12 text-white ml-1" fill="white" />
+                </div>
+              </div>
+            )}
+
+            {/* Custom Controls */}
+            <div 
+              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 transition-opacity duration-300 ${
+                showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              {/* Progress Bar */}
+              <div 
+                ref={progressRef}
+                className="h-1.5 bg-white/30 rounded-full mb-3 cursor-pointer group/progress"
+                onClick={handleProgressClick}
+              >
+                <div 
+                  className="h-full bg-orange-500 rounded-full relative transition-all"
+                  style={{ width: `${progress}%` }}
+                >
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover/progress:opacity-100 transition-opacity" />
+                </div>
+              </div>
+
+              {/* Controls Row */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {/* Play/Pause */}
+                  <button 
+                    onClick={togglePlay}
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  >
+                    {isPlaying ? (
+                      <Pause className="w-5 h-5 text-white" fill="white" />
+                    ) : (
+                      <Play className="w-5 h-5 text-white ml-0.5" fill="white" />
+                    )}
+                  </button>
+
+                  {/* Restart */}
+                  <button 
+                    onClick={restartVideo}
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  >
+                    <RotateCcw className="w-4 h-4 text-white" />
+                  </button>
+
+                  {/* Mute/Unmute */}
+                  <button 
+                    onClick={toggleMute}
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-5 h-5 text-white" />
+                    ) : (
+                      <Volume2 className="w-5 h-5 text-white" />
+                    )}
+                  </button>
+
+                  {/* Time Display */}
+                  <span className="text-white text-sm font-medium">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  {/* Fullscreen */}
+                  <button 
+                    onClick={toggleFullscreen}
+                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  >
+                    <Maximize className="w-5 h-5 text-white" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* Sound Prompt */}
+          {hasStarted && isMuted && (
+            <div 
+              className="absolute top-4 right-4 bg-black/80 text-white text-sm px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer animate-pulse"
+              onClick={toggleMute}
+            >
+              <VolumeX className="w-4 h-4" />
+              Clique para ativar o som
+            </div>
+          )}
         </div>
 
         {/* CTA Button */}
