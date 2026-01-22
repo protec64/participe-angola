@@ -102,7 +102,7 @@ const Loja = () => {
       </section>
 
       {/* Footer */}
-      <Footer />
+      <Footer variant="store" />
     </div>
   );
 };
