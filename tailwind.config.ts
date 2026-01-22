@@ -62,6 +62,10 @@ export default {
           DEFAULT: "hsl(var(--orange))",
           hover: "hsl(var(--orange-hover))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          light: "hsl(var(--success-light))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
