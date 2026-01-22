@@ -1,7 +1,11 @@
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const SurveyCard = () => {
+interface SurveyCardProps {
+  onParticipate?: () => void;
+}
+
+const SurveyCard = ({ onParticipate }: SurveyCardProps) => {
   return (
     <div className="w-full max-w-md mx-auto">
       {/* Badge */}
@@ -32,6 +36,7 @@ const SurveyCard = () => {
         
         {/* CTA Button */}
         <Button 
+          onClick={onParticipate}
           className="w-full bg-orange hover:bg-orange-hover text-white font-medium py-6 text-base rounded-lg transition-colors"
         >
           PARTICIPAR
