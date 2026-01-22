@@ -196,7 +196,13 @@ const ProductCard = ({
         </div>
 
         {/* CTA Button */}
-        <Button className="w-full bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold py-5 rounded-xl shadow-md shadow-orange/20 hover:shadow-lg hover:shadow-orange/30 transition-all">
+        <Button 
+          onClick={(e) => {
+            e.stopPropagation();
+            window.location.href = product.checkoutUrl;
+          }}
+          className="w-full bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold py-5 rounded-xl shadow-md shadow-orange/20 hover:shadow-lg hover:shadow-orange/30 transition-all"
+        >
           Resgatar Agora
         </Button>
       </div>
