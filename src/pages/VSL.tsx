@@ -243,10 +243,6 @@ const VSL = () => {
                 {/* Review Text */}
                 <p className="text-gray-700 leading-relaxed mb-4">{review.text}</p>
 
-                {/* Product Image */}
-                {review.productImage && <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 inline-block border border-gray-100">
-                    <img src={review.productImage} alt="Produto ganho" className="h-28 object-contain drop-shadow-lg" />
-                  </div>}
               </div>)}
 
             {/* More Reviews Button */}
