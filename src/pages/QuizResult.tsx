@@ -8,25 +8,20 @@ import confetti from "canvas-confetti";
 const playCelebrationSound = () => {
   try {
     const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-    
+
     // Create a sequence of celebration notes
     const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
     const duration = 0.15;
-    
     notes.forEach((freq, index) => {
       const oscillator = audioContext.createOscillator();
       const gainNode = audioContext.createGain();
-      
       oscillator.connect(gainNode);
       gainNode.connect(audioContext.destination);
-      
       oscillator.frequency.value = freq;
       oscillator.type = 'sine';
-      
-      const startTime = audioContext.currentTime + (index * duration);
+      const startTime = audioContext.currentTime + index * duration;
       gainNode.gain.setValueAtTime(0.3, startTime);
       gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
-      
       oscillator.start(startTime);
       oscillator.stop(startTime + duration);
     });
@@ -59,12 +54,13 @@ const triggerVibration = () => {
     navigator.vibrate([100, 50, 100, 50, 200]);
   }
 };
-
 const QuizResult = () => {
   const navigate = useNavigate();
   const [showContent, setShowContent] = useState(false);
-  const [countdown, setCountdown] = useState({ minutes: 14, seconds: 59 });
-
+  const [countdown, setCountdown] = useState({
+    minutes: 14,
+    seconds: 59
+  });
   useEffect(() => {
     // Trigger celebration effects
     playCelebrationSound();
@@ -73,23 +69,25 @@ const QuizResult = () => {
     // Trigger confetti on mount
     const duration = 3000;
     const end = Date.now() + duration;
-
     const frame = () => {
       confetti({
         particleCount: 3,
         angle: 60,
         spread: 55,
-        origin: { x: 0 },
+        origin: {
+          x: 0
+        },
         colors: ['#FF8C00', '#FFD700', '#FFFFFF']
       });
       confetti({
         particleCount: 3,
         angle: 120,
         spread: 55,
-        origin: { x: 1 },
+        origin: {
+          x: 1
+        },
         colors: ['#FF8C00', '#FFD700', '#FFFFFF']
       });
-
       if (Date.now() < end) {
         requestAnimationFrame(frame);
       }
@@ -103,19 +101,22 @@ const QuizResult = () => {
     const timer = setInterval(() => {
       setCountdown(prev => {
         if (prev.seconds > 0) {
-          return { ...prev, seconds: prev.seconds - 1 };
+          return {
+            ...prev,
+            seconds: prev.seconds - 1
+          };
         } else if (prev.minutes > 0) {
-          return { minutes: prev.minutes - 1, seconds: 59 };
+          return {
+            minutes: prev.minutes - 1,
+            seconds: 59
+          };
         }
         return prev;
       });
     }, 1000);
-
     return () => clearInterval(timer);
   }, []);
-
-  return (
-    <div className="min-h-screen flex flex-col bg-background overflow-hidden">
+  return <div className="min-h-screen flex flex-col bg-background overflow-hidden">
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         {/* Celebration Header */}
         <div className={`text-center mb-6 transition-all duration-700 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
@@ -138,7 +139,10 @@ const QuizResult = () => {
           <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
             {/* Card Header */}
             <div className="bg-gradient-to-r from-orange to-orange-hover p-4 text-center relative overflow-hidden">
-              <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+              <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
+              backgroundSize: '20px 20px'
+            }} />
               <div className="relative">
                 <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-3 py-1 mb-2">
                   <Gift className="w-4 h-4 text-white" />
@@ -153,11 +157,7 @@ const QuizResult = () => {
             <div className="bg-gradient-to-b from-muted/50 to-white p-6 flex justify-center">
               <div className="relative">
                 <div className="absolute inset-0 bg-orange/20 rounded-full blur-3xl" />
-                <img 
-                  src="https://i.ibb.co/Psc2G5V/xiaomi-redmi-note-13.png" 
-                  alt="Xiaomi Smartphone" 
-                  className="relative h-48 object-contain drop-shadow-2xl"
-                />
+                <img src="https://i.ibb.co/Psc2G5V/xiaomi-redmi-note-13.png" alt="Xiaomi Smartphone" className="relative h-48 object-contain drop-shadow-2xl" />
                 <div className="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                   GRÁTIS
                 </div>
@@ -170,10 +170,7 @@ const QuizResult = () => {
                 <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
                 <span className="text-card-foreground">Smartphone Novinho em Folha</span>
               </div>
-              <div className="flex items-center gap-3 text-sm">
-                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
-                <span className="text-card-foreground">Entrega Grátis para Todo Brasil</span>
-              </div>
+              
               <div className="flex items-center gap-3 text-sm">
                 <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
                 <span className="text-card-foreground">Garantia de 1 Ano Inclusa</span>
@@ -197,10 +194,7 @@ const QuizResult = () => {
 
             {/* CTA */}
             <div className="p-6 pt-2">
-              <Button 
-                onClick={() => navigate("/loja")}
-                className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-6 rounded-xl text-lg shadow-lg shadow-green-500/30 hover:shadow-xl transition-all group"
-              >
+              <Button onClick={() => navigate("/loja")} className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-6 rounded-xl text-lg shadow-lg shadow-green-500/30 hover:shadow-xl transition-all group">
                 Resgatar Meu Prêmio
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
@@ -214,15 +208,11 @@ const QuizResult = () => {
         {/* Trust Elements */}
         <div className={`mt-6 flex items-center gap-4 transition-all duration-700 delay-500 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
           <div className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-            ))}
+            {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
           </div>
           <span className="text-white/80 text-sm">4.9 de 5 - Mais de 50.000 ganhadores</span>
         </div>
       </main>
-    </div>
-  );
+    </div>;
 };
-
 export default QuizResult;
