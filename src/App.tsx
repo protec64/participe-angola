@@ -12,6 +12,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Loja from "./pages/Loja";
 import ProductDetails from "./pages/ProductDetails";
+import Presell from "./pages/Presell";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,7 +24,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<Presell />} />
           <Route path="/vsl" element={<VSL />} />
           <Route path="/roleta" element={<Roleta />} />
           <Route path="/quiz" element={<Quiz />} />
