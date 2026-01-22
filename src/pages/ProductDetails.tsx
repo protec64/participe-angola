@@ -218,7 +218,7 @@ const ProductDetails = () => {
         </div>
       </main>
 
-      <Footer />
+      <Footer variant="store" />
     </div>
   );
 };
