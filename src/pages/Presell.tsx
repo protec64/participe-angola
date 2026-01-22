@@ -37,9 +37,6 @@ const Presell = () => {
 
       {/* Content */}
       <div className="text-center mb-8 relative z-10">
-        <h2 className="text-orange text-xl font-semibold tracking-wider mb-2">
-          Xiaomi®
-        </h2>
         <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
           OFERTA ESPECIAL
         </h1>
