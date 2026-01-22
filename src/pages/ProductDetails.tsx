@@ -36,10 +36,12 @@ const ProductDetails = () => {
       <nav className="bg-white border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/loja" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-orange rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">X</span>
-            </div>
-            <span className="text-xl font-bold text-card-foreground">Xiaomi</span>
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" 
+              alt="Xiaomi Logo" 
+              className="h-6 w-auto" 
+            />
+            <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
           </Link>
 
           <button
