@@ -5,9 +5,10 @@ import confetti from "canvas-confetti";
 const Roleta = () => {
   const navigate = useNavigate();
   const [isSpinning, setIsSpinning] = useState(false);
-  const [hasSpun, setHasSpun] = useState(false);
+  const [spinCount, setSpinCount] = useState(0); // Track number of spins
   const [rotation, setRotation] = useState(0);
   const [showWinModal, setShowWinModal] = useState(false);
+  const [showRetryModal, setShowRetryModal] = useState(false);
   const [activeLights, setActiveLights] = useState<number[]>([]);
   const tickAudioRef = useRef<HTMLAudioElement | null>(null);
   const animationRef = useRef<number | null>(null);
@@ -113,38 +114,59 @@ const Roleta = () => {
   }, [isSpinning, rotation, playTick]);
 
   const handleSpin = () => {
-    if (isSpinning || hasSpun) return;
+    if (isSpinning || spinCount >= 2) return;
 
     setIsSpinning(true);
     lastSegmentRef.current = 0;
 
     const spins = 8;
-    const targetSegment = 0; // "XIAOMI GRÁTIS"
     const segmentAngle = 360 / 8;
+    
+    // First spin: land on "TENTE NOVAMENTE" (segment 3 - green)
+    // Second spin: land on "XIAOMI GRÁTIS" (segment 0)
+    const targetSegment = spinCount === 0 ? 3 : 0;
     const targetAngle = 360 - (targetSegment * segmentAngle + segmentAngle / 2);
-    const totalRotation = spins * 360 + targetAngle;
+    const totalRotation = rotation + spins * 360 + targetAngle;
 
     setRotation(totalRotation);
 
     setTimeout(() => {
       setIsSpinning(false);
-      setHasSpun(true);
-      triggerConfetti();
-      
-      // Play win sound
-      const winAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3');
-      winAudio.volume = 0.5;
-      winAudio.play().catch(() => {});
+      setSpinCount(prev => prev + 1);
 
-      // Vibrate if supported
-      if (navigator.vibrate) {
-        navigator.vibrate([200, 100, 200, 100, 400]);
+      if (spinCount === 0) {
+        // First spin - show retry modal
+        // Play lose sound
+        const loseAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
+        loseAudio.volume = 0.4;
+        loseAudio.play().catch(() => {});
+        
+        setTimeout(() => {
+          setShowRetryModal(true);
+        }, 500);
+      } else {
+        // Second spin - winner!
+        triggerConfetti();
+        
+        // Play win sound
+        const winAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3');
+        winAudio.volume = 0.5;
+        winAudio.play().catch(() => {});
+
+        // Vibrate if supported
+        if (navigator.vibrate) {
+          navigator.vibrate([200, 100, 200, 100, 400]);
+        }
+
+        setTimeout(() => {
+          setShowWinModal(true);
+        }, 1000);
       }
-
-      setTimeout(() => {
-        setShowWinModal(true);
-      }, 1000);
     }, 6000);
+  };
+
+  const handleRetry = () => {
+    setShowRetryModal(false);
   };
 
   const handleContinue = () => {
@@ -314,9 +336,9 @@ const Roleta = () => {
       {/* Spin Button */}
       <button
         onClick={handleSpin}
-        disabled={isSpinning || hasSpun}
+        disabled={isSpinning || spinCount >= 2}
         className={`relative z-10 mt-10 px-16 py-5 text-xl font-bold text-white rounded-full transition-all shadow-2xl transform ${
-          isSpinning || hasSpun
+          isSpinning || spinCount >= 2
             ? "bg-gray-600 cursor-not-allowed scale-95"
             : "bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(249,115,22,0.5)]"
         }`}
@@ -329,8 +351,10 @@ const Roleta = () => {
             </svg>
             GIRANDO...
           </span>
-        ) : hasSpun ? (
+        ) : spinCount >= 2 ? (
           "🎉 VOCÊ GANHOU!"
+        ) : spinCount === 1 ? (
+          "🍀 TENTAR NOVAMENTE"
         ) : (
           "GIRAR AGORA"
         )}
@@ -340,6 +364,33 @@ const Roleta = () => {
       <p className="relative z-10 mt-6 text-gray-500 text-xs text-center max-w-sm">
         Promoção válida por tempo limitado. Ao girar, você concorda com os termos da promoção.
       </p>
+
+      {/* Retry Modal */}
+      {showRetryModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-gradient-to-b from-gray-800 to-gray-900 rounded-3xl p-8 max-w-md w-full border border-green-500/30 shadow-[0_0_50px_rgba(34,197,94,0.2)] animate-scale-in">
+            <div className="text-center">
+              <div className="text-6xl mb-4">😢</div>
+              <h2 className="text-3xl font-bold text-white mb-2">QUE PENA!</h2>
+              <p className="text-green-400 text-xl font-semibold mb-4">Você caiu em "Tente Novamente"</p>
+              <div className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl p-4 mb-6 border border-green-500/30">
+                <p className="text-gray-300 text-sm">
+                  Mas não desista! Você tem direito a <span className="text-yellow-400 font-bold">mais uma chance</span> de ganhar seu smartphone Xiaomi!
+                </p>
+              </div>
+              <button
+                onClick={handleRetry}
+                className="w-full py-4 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold text-lg rounded-xl hover:from-green-600 hover:to-green-700 transition-all shadow-lg hover:shadow-green-500/30"
+              >
+                🍀 GIRAR NOVAMENTE
+              </button>
+              <p className="mt-4 text-gray-500 text-xs">
+                ⚠️ Última chance disponível
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Win Modal */}
       {showWinModal && (
