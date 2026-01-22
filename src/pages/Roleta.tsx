@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 
-const SPIN_DURATION = 4500; // Reduced from 6000ms for faster experience
+const SPIN_DURATION = 3500; // Fast spin for mobile
 
 const Roleta = () => {
   const navigate = useNavigate();
@@ -34,11 +34,11 @@ const Roleta = () => {
     loseAudioRef.current.load();
   }, []);
 
-  // Optimized lights - just toggle phase instead of random array
+  // Optimized lights - slower interval to reduce re-renders
   useEffect(() => {
     const interval = setInterval(() => {
       setLightPhase(prev => (prev + 1) % 2);
-    }, 300);
+    }, 500);
     return () => clearInterval(interval);
   }, []);
 
@@ -54,30 +54,31 @@ const Roleta = () => {
   ], []);
 
   const triggerConfetti = useCallback(() => {
-    const duration = 2500;
-    const end = Date.now() + duration;
-
-    const frame = () => {
+    // Single burst instead of continuous animation - much lighter
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#FFD700', '#FF6B00', '#FFFFFF']
+    });
+    
+    // Second burst after a small delay
+    setTimeout(() => {
       confetti({
-        particleCount: 3,
+        particleCount: 50,
         angle: 60,
         spread: 55,
-        origin: { x: 0, y: 0.8 },
+        origin: { x: 0 },
         colors: ['#FFD700', '#FF6B00', '#FFFFFF']
       });
       confetti({
-        particleCount: 3,
+        particleCount: 50,
         angle: 120,
         spread: 55,
-        origin: { x: 1, y: 0.8 },
+        origin: { x: 1 },
         colors: ['#FFD700', '#FF6B00', '#FFFFFF']
       });
-
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
-    };
-    frame();
+    }, 200);
   }, []);
 
   // Play tick sound - reuse preloaded audio
@@ -183,7 +184,7 @@ const Roleta = () => {
           setShowRetryModal(true);
         }, 600);
       } else {
-        // Third spin - winner!
+        // Third spin - winner! Show modal immediately
         triggerConfetti();
         
         // Play preloaded win sound
@@ -194,12 +195,11 @@ const Roleta = () => {
 
         // Vibrate if supported
         if (navigator.vibrate) {
-          navigator.vibrate([200, 100, 200, 100, 400]);
+          navigator.vibrate([200, 100, 200]);
         }
 
-        setTimeout(() => {
-          setShowWinModal(true);
-        }, 800);
+        // Show modal immediately - no delay!
+        setShowWinModal(true);
       }
     }, SPIN_DURATION);
   };
