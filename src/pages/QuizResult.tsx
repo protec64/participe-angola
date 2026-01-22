@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Gift, Sparkles, Star, CheckCircle2, Clock, ArrowRight, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
-import giftSmartphone from "@/assets/gift-smartphone.png";
+import giftSmartphone from "@/assets/gift-opening-smartphone.png";
 
 // Celebration sound using Web Audio API
 const playCelebrationSound = () => {
