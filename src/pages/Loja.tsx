@@ -94,20 +94,12 @@ const Loja = () => {
             Ver Produtos
             <ArrowRight className="w-4 h-4" />
           </Button>
-
-          {/* Trust badges */}
-          
         </div>
       </section>
 
       {/* Products Section */}
-      <section id="products" className="py-16 bg-gradient-to-b from-white to-muted/30">
+      <section id="products" className="py-12 bg-gradient-to-b from-white to-muted/30">
         <div className="container mx-auto px-4">
-          {/* Section header */}
-          <div className="text-center mb-10">
-            
-            
-          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((product, index) => <ProductCard key={product.id} product={product} onClick={() => navigate(`/produto/${product.id}`)} index={index} />)}
