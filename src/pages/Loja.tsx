@@ -5,38 +5,40 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { products, Product } from "@/data/products";
 import confetti from "canvas-confetti";
-
 const Loja = () => {
   const [cartCount] = useState(0);
   const [showPrizeBanner, setShowPrizeBanner] = useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-
   useEffect(() => {
     const premio = searchParams.get("premio");
     if (premio === "xiaomi") {
       setShowPrizeBanner(true);
-      
+
       // Trigger confetti celebration
       const duration = 3000;
       const end = Date.now() + duration;
-
       const frame = () => {
         confetti({
           particleCount: 4,
           angle: 60,
           spread: 55,
-          origin: { x: 0, y: 0 },
+          origin: {
+            x: 0,
+            y: 0
+          },
           colors: ['#FF6B00', '#FFD700', '#FFFFFF']
         });
         confetti({
           particleCount: 4,
           angle: 120,
           spread: 55,
-          origin: { x: 1, y: 0 },
+          origin: {
+            x: 1,
+            y: 0
+          },
           colors: ['#FF6B00', '#FFD700', '#FFFFFF']
         });
-
         if (Date.now() < end) {
           requestAnimationFrame(frame);
         }
@@ -44,7 +46,6 @@ const Loja = () => {
       frame();
     }
   }, [searchParams]);
-
   const scrollToProducts = () => {
     document.getElementById("products")?.scrollIntoView({
       behavior: "smooth"
@@ -52,33 +53,24 @@ const Loja = () => {
   };
   return <div className="min-h-screen flex flex-col bg-white">
       {/* Prize Banner */}
-      {showPrizeBanner && (
-        <div className="bg-gradient-to-r from-orange via-orange-hover to-orange text-white py-2 px-3 relative overflow-hidden animate-fade-in">
+      {showPrizeBanner && <div className="bg-gradient-to-r from-orange via-orange-hover to-orange text-white py-2 px-3 relative overflow-hidden animate-fade-in">
           <div className="container mx-auto flex items-center justify-center gap-2 relative">
             <PartyPopper className="w-4 h-4" />
             <p className="text-xs md:text-sm font-medium text-center">
               🎉 Você ganhou um <span className="font-bold">Xiaomi GRÁTIS</span>! Resgate agora!
             </p>
-            <button 
-              onClick={() => setShowPrizeBanner(false)}
-              className="absolute right-2 p-0.5 hover:bg-white/20 rounded-full transition-colors"
-            >
+            <button onClick={() => setShowPrizeBanner(false)} className="absolute right-2 p-0.5 hover:bg-white/20 rounded-full transition-colors">
               <X className="w-3 h-3" />
             </button>
           </div>
-        </div>
-      )}
+        </div>}
 
       {/* Navbar */}
       <nav className="bg-white/80 backdrop-blur-md border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => navigate("/loja")}>
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" 
-              alt="Xiaomi Logo" 
-              className="h-8 w-auto"
-            />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" className="h-8 w-auto" />
           </div>
 
           {/* Nav Links */}
@@ -110,49 +102,7 @@ const Loja = () => {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-orange/10 via-orange/5 to-white py-16 md:py-24 overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-40 h-40 bg-orange/5 rounded-full blur-2xl" />
-          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-orange/5 rounded-full blur-2xl" />
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-orange/20 rounded-full px-5 py-2.5 mb-6 shadow-sm animate-fade-in">
-            <Sparkles className="w-4 h-4 text-orange" />
-            <span className="text-orange text-sm font-semibold">Promoção Especial</span>
-          </div>
-
-          {/* Title */}
-          <h1 className="text-4xl md:text-6xl font-bold text-card-foreground mb-2 animate-fade-in" style={{
-          animationDelay: "0.1s"
-        }}>
-            Mês do Cliente
-          </h1>
-          <h2 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange to-orange-hover mb-6 animate-fade-in" style={{
-          animationDelay: "0.2s"
-        }}>
-            Xiaomi
-          </h2>
-
-          {/* Description */}
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8 animate-fade-in" style={{
-          animationDelay: "0.3s"
-        }}>
-            Descubra a inovação que transforma seu dia a dia. Produtos premium com{" "}
-            <span className="text-orange font-semibold">até 100% OFF</span> na taxa de resgate.
-          </p>
-
-          {/* CTA Button */}
-          <Button onClick={scrollToProducts} className="bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold px-8 py-6 rounded-full text-base inline-flex items-center gap-2 shadow-lg shadow-orange/30 hover:shadow-xl hover:shadow-orange/40 transition-all hover:-translate-y-0.5 animate-fade-in" style={{
-          animationDelay: "0.4s"
-        }}>
-            Ver Produtos
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </div>
-      </section>
+      
 
       {/* Products Section */}
       <section id="products" className="py-12 bg-gradient-to-b from-white to-muted/30">
