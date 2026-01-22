@@ -4,6 +4,7 @@ import { Gift, Star, CheckCircle2, Clock, ArrowRight, Trophy, Shield, Truck, Zap
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
 import pocoX7Pro from "@/assets/poco-x7-pro.webp";
+import TestimonialsSection from "@/components/TestimonialsSection";
 
 // Celebration sound using Web Audio API
 const playCelebrationSound = () => {
@@ -296,6 +297,9 @@ const QuizResult = () => {
             </div>
           </div>
         </div>
+
+        {/* Testimonials Section */}
+        <TestimonialsSection show={showContent} />
       </main>
     </div>
   );
