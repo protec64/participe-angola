@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Sparkles, TrendingUp, Award } from "lucide-react";
+import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown } from "lucide-react";
+
 const reviews = [{
   id: 1,
   name: "Maria Silva",
@@ -9,7 +10,6 @@ const reviews = [{
   rating: 5,
   text: "Gente, eu GIREI A ROLETA e caiu no smartphone!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, lacrado na caixa! Só paguei o frete de R$47,90. Melhor sorte da minha vida!",
   image: "https://randomuser.me/api/portraits/women/32.jpg",
-  productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
   verified: true
 }, {
   id: 2,
@@ -19,7 +19,6 @@ const reviews = [{
   rating: 5,
   text: "Fiz o quiz, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exatamente no celular! Produto 100% original com nota fiscal. Minha esposa achou que era golpe, agora ela quer girar também kkk",
   image: "https://randomuser.me/api/portraits/men/45.jpg",
-  productImage: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
   verified: true
 }, {
   id: 3,
@@ -29,7 +28,6 @@ const reviews = [{
   rating: 5,
   text: "Respondi o quiz da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no SMARTPHONE! 😱🎰 Chorei de emoção! Meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
   image: "https://randomuser.me/api/portraits/women/44.jpg",
-  productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
   verified: true
 }, {
   id: 4,
@@ -39,7 +37,6 @@ const reviews = [{
   rating: 5,
   text: "Tentei a sorte na roleta depois do quiz... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio lacrado, original, com garantia de 1 ano. Ainda não acredito que só paguei o frete!",
   image: "https://randomuser.me/api/portraits/men/22.jpg",
-  productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
   verified: true
 }, {
   id: 5,
@@ -49,12 +46,13 @@ const reviews = [{
   rating: 5,
   text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÊMIO MÁXIMO! 🏆🎰 Smartphone Xiaomi original na minha mão! Já indiquei pra toda família girar também!",
   image: "https://randomuser.me/api/portraits/women/28.jpg",
-  productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
   verified: true
 }];
+
 const VSL = () => {
   const navigate = useNavigate();
   const [onlineUsers, setOnlineUsers] = useState(1247);
+  
   const handleParticipate = () => {
     navigate("/quiz");
   };
@@ -80,176 +78,246 @@ const VSL = () => {
       }
     };
   }, []);
-  return <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+      {/* Ambient background effects */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/5 rounded-full blur-3xl" />
+      </div>
+
       {/* Header */}
-      <header className="bg-white shadow-md sticky top-0 z-50 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <header className="relative bg-slate-900/80 backdrop-blur-xl sticky top-0 z-50 border-b border-white/5">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           {/* Search */}
-          <div className="flex items-center gap-2 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
-            <Search className="w-5 h-5" />
-            <span className="text-sm hidden sm:inline">Buscar...</span>
+          <div className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors cursor-pointer group">
+            <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            <span className="text-sm hidden sm:inline font-light">Buscar...</span>
           </div>
           
           {/* Logo Xiaomi */}
           <div className="flex items-center">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-8 hover:opacity-80 transition-opacity" />
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
+              alt="Xiaomi" 
+              className="h-8 brightness-0 invert hover:opacity-80 transition-opacity" 
+            />
           </div>
           
           {/* Nav Links */}
-          <div className="flex items-center gap-4 text-sm">
-            <span className="text-orange-500 font-semibold cursor-pointer hover:text-orange-600 transition-colors flex items-center gap-1">
-              <Sparkles className="w-4 h-4" />
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:flex items-center gap-1 text-amber-400 font-medium text-sm cursor-pointer hover:text-amber-300 transition-colors">
+              <Crown className="w-4 h-4" />
               Exclusivo
             </span>
-            <span className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse">
-              PROMOÇÃO
+            <span className="relative bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg shadow-orange-500/30">
+              <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full animate-pulse opacity-50" />
+              <span className="relative">PROMOÇÃO</span>
             </span>
           </div>
         </div>
       </header>
 
       {/* Live Counter Bar */}
-      <div className="bg-gradient-to-r from-orange-500 via-orange-600 to-red-500 text-white py-2 px-4">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-6 text-sm">
+      <div className="relative bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600 py-3 px-4 shadow-lg shadow-orange-500/20">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.1)_50%,transparent_100%)] animate-pulse" />
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-8 text-sm relative">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+            <div className="relative">
+              <div className="w-2.5 h-2.5 bg-white rounded-full animate-ping absolute" />
+              <div className="w-2.5 h-2.5 bg-white rounded-full relative" />
+            </div>
             <Users className="w-4 h-4" />
-            <span className="font-medium">{onlineUsers.toLocaleString()} pessoas online</span>
+            <span className="font-semibold text-white">{onlineUsers.toLocaleString()} pessoas online</span>
           </div>
-          <div className="hidden sm:flex items-center gap-2">
-            <Clock className="w-4 h-4" />
-            <span>Promoção por tempo limitado</span>
+          <div className="hidden sm:flex items-center gap-2 text-white/90">
+            <Zap className="w-4 h-4" />
+            <span className="font-medium">Promoção por tempo limitado</span>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-        {/* Badge */}
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-medium border border-orange-200">
-            <Gift className="w-4 h-4" />
-            Promoção Oficial Xiaomi Brasil
-            <Award className="w-4 h-4" />
+      <main className="relative max-w-4xl mx-auto px-4 py-10 md:py-16">
+        {/* Premium Badge */}
+        <div className="flex justify-center mb-8">
+          <div className="group relative">
+            <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity" />
+            <div className="relative inline-flex items-center gap-3 bg-slate-900/90 backdrop-blur-sm text-white px-6 py-3 rounded-full text-sm font-medium border border-orange-500/30">
+              <Gift className="w-5 h-5 text-orange-400" />
+              <span className="bg-gradient-to-r from-orange-300 via-amber-200 to-orange-300 bg-clip-text text-transparent font-semibold">
+                Promoção Oficial Xiaomi Brasil
+              </span>
+              <Award className="w-5 h-5 text-amber-400" />
+            </div>
           </div>
         </div>
 
-        {/* Title Section */}
-        <div className="text-center mb-8">
+        {/* Video Section with Premium Frame */}
+        <div className="relative mb-10">
+          {/* Glow effects */}
+          <div className="absolute -inset-8 bg-gradient-to-r from-orange-500/20 via-amber-500/30 to-orange-500/20 rounded-3xl blur-2xl animate-pulse" />
+          <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/30 via-amber-500/40 to-orange-500/30 rounded-2xl blur-xl" />
           
-          
-        </div>
-
-        {/* Video Section with Vturb Player */}
-        <div className="relative mb-8">
-          {/* Decorative elements */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 via-red-500/20 to-orange-500/20 rounded-2xl blur-xl" />
-          <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 rounded-2xl opacity-75" />
-          
-          <div className="relative rounded-xl overflow-hidden shadow-2xl bg-black">
-            <div dangerouslySetInnerHTML={{
-            __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
-          }} />
+          {/* Premium border frame */}
+          <div className="relative p-[3px] rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500">
+            <div className="bg-slate-950 rounded-2xl overflow-hidden">
+              <div 
+                dangerouslySetInnerHTML={{
+                  __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
+                }} 
+              />
+            </div>
           </div>
+          
+          {/* Decorative corners */}
+          <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-orange-400/60 rounded-tl-lg" />
+          <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-orange-400/60 rounded-tr-lg" />
+          <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-orange-400/60 rounded-bl-lg" />
+          <div className="absolute -bottom-2 -right-2 w-8 h-8 border-b-2 border-r-2 border-orange-400/60 rounded-br-lg" />
         </div>
-
-        {/* Trust indicators */}
-        
 
         {/* CTA Button */}
-        <div className="text-center mb-12">
-          <div className="relative inline-block">
-            {/* Pulse rings */}
-            <div className="absolute inset-0 bg-green-500/30 rounded-lg animate-ping" />
-            <div className="absolute -inset-2 bg-green-500/20 rounded-xl animate-pulse" />
+        <div className="text-center mb-16">
+          <div className="relative inline-block group">
+            {/* Outer glow */}
+            <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/40 via-green-500/50 to-emerald-500/40 rounded-2xl blur-xl opacity-60 group-hover:opacity-100 transition-opacity" />
             
-            <button onClick={handleParticipate} className="relative bg-gradient-to-r from-green-500 via-green-600 to-green-500 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-black text-lg md:text-xl px-12 md:px-16 py-5 rounded-lg shadow-2xl shadow-green-500/40 transform hover:scale-105 transition-all duration-300 uppercase tracking-wider flex items-center gap-3">
-              <Gift className="w-6 h-6" />
-              Participar Agora
+            {/* Pulse ring */}
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-500 rounded-xl animate-ping opacity-30" />
+            
+            <button 
+              onClick={handleParticipate} 
+              className="relative bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-lg md:text-xl px-14 md:px-20 py-6 rounded-xl shadow-2xl shadow-green-500/40 transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 uppercase tracking-widest flex items-center gap-4"
+            >
+              <Trophy className="w-6 h-6" />
+              <span>Participar Agora</span>
               <Sparkles className="w-6 h-6" />
             </button>
           </div>
-          <p className="mt-4 text-gray-500 text-sm flex items-center justify-center gap-2">
-            <Clock className="w-4 h-4" />
+          
+          <p className="mt-6 text-slate-400 text-sm flex items-center justify-center gap-2 font-light">
+            <Clock className="w-4 h-4 text-orange-400" />
             Promoção válida por tempo limitado
           </p>
         </div>
       </main>
 
       {/* Reviews Section */}
-      <section className="bg-white py-12 md:py-16 border-t border-gray-100">
+      <section className="relative bg-gradient-to-b from-slate-900/50 to-slate-950 py-16 md:py-20 border-t border-white/5">
         <div className="max-w-4xl mx-auto px-4">
           {/* Reviews Header */}
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
-              O que nossos ganhadores dizem
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 text-orange-400 text-sm font-medium mb-4 tracking-wider uppercase">
+              <Sparkles className="w-4 h-4" />
+              Depoimentos Reais
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+              O que nossos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">ganhadores</span> dizem
             </h2>
-            <p className="text-gray-600">Confira os depoimentos reais de quem já ganhou</p>
+            <p className="text-slate-400 font-light">Confira os depoimentos de quem já ganhou na roleta</p>
           </div>
 
-          <div className="bg-gray-50 rounded-2xl p-6 mb-6">
-            {/* Rating */}
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="text-center">
-                <span className="text-5xl font-black text-gray-800">4.9</span>
-                <div className="flex mt-1">
-                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-6 h-6 ${star <= 4 ? "text-yellow-400 fill-yellow-400" : "text-yellow-400 fill-yellow-200"}`} />)}
+          {/* Rating Card */}
+          <div className="relative mb-10">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 rounded-3xl blur-xl" />
+            <div className="relative bg-slate-900/80 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+              {/* Rating */}
+              <div className="flex items-center justify-center gap-6 mb-8">
+                <div className="text-center">
+                  <div className="flex items-baseline justify-center gap-1">
+                    <span className="text-6xl font-black bg-gradient-to-b from-white to-slate-300 bg-clip-text text-transparent">4.9</span>
+                    <span className="text-2xl text-slate-500">/5</span>
+                  </div>
+                  <div className="flex mt-2 justify-center gap-1">
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <Star 
+                        key={star} 
+                        className={`w-7 h-7 ${star <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"} drop-shadow-lg`} 
+                      />
+                    ))}
+                  </div>
+                  <p className="text-sm text-slate-400 mt-2 font-light">7.632 avaliações verificadas</p>
                 </div>
-                <p className="text-sm text-gray-500 mt-1">7.632 avaliações</p>
               </div>
-            </div>
 
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap justify-center gap-2">
-              <button className="bg-orange-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-shadow">
-                Tudo (7,6mil)
-              </button>
-              <button className="bg-white border border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition-all">
-                Com Mídia (3,17mil)
-              </button>
-              <button className="bg-white border border-gray-200 text-gray-600 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition-all flex items-center gap-1">
-                Estrela <ChevronDown className="w-4 h-4" />
-              </button>
+              {/* Filter Tabs */}
+              <div className="flex flex-wrap justify-center gap-3">
+                <button className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all hover:scale-105">
+                  Tudo (7,6mil)
+                </button>
+                <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all">
+                  Com Mídia (3,17mil)
+                </button>
+                <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all flex items-center gap-2">
+                  Estrela <ChevronDown className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Reviews List */}
-          <div className="space-y-4">
-            {reviews.map(review => <div key={review.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all">
+          <div className="space-y-5">
+            {reviews.map((review, index) => (
+              <div 
+                key={review.id} 
+                className="group relative bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/5"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                {/* Hover glow */}
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                
                 {/* User Info */}
-                <div className="flex items-start gap-4 mb-4">
-                  <img src={review.image} alt={review.name} className="w-12 h-12 rounded-full object-cover ring-2 ring-orange-100" />
+                <div className="relative flex items-start gap-4 mb-4">
+                  <div className="relative">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full opacity-50 blur" />
+                    <img 
+                      src={review.image} 
+                      alt={review.name} 
+                      className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" 
+                    />
+                  </div>
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-gray-800">{review.name}</span>
-                      {review.verified && <span className="flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2.5 py-1 rounded-full font-medium">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="font-bold text-white text-lg">{review.name}</span>
+                      {review.verified && (
+                        <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
                           <CheckCircle className="w-3.5 h-3.5" />
-                          Compra verificada
-                        </span>}
+                          Verificado
+                        </span>
+                      )}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500 mt-0.5">
+                    <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
                       <span>{review.location}</span>
-                      <span>•</span>
+                      <span className="text-slate-700">•</span>
                       <span>{review.date}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Stars */}
-                <div className="flex mb-3">
-                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-5 h-5 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-200"}`} />)}
+                <div className="flex gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map(star => (
+                    <Star 
+                      key={star} 
+                      className={`w-5 h-5 ${star <= review.rating ? "text-amber-400 fill-amber-400" : "text-slate-700"}`} 
+                    />
+                  ))}
                 </div>
 
                 {/* Review Text */}
-                <p className="text-gray-700 leading-relaxed mb-4">{review.text}</p>
-
-              </div>)}
+                <p className="text-slate-300 leading-relaxed text-base">{review.text}</p>
+              </div>
+            ))}
 
             {/* More Reviews Button */}
-            <div className="text-center pt-4">
-              <button className="text-orange-600 font-semibold hover:text-orange-700 transition-colors flex items-center gap-2 mx-auto">
+            <div className="text-center pt-6">
+              <button className="group inline-flex items-center gap-2 text-orange-400 font-semibold hover:text-orange-300 transition-colors">
                 <span>+7.632 outras avaliações</span>
-                <ChevronDown className="w-5 h-5" />
+                <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
               </button>
             </div>
           </div>
@@ -257,51 +325,58 @@ const VSL = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-b from-gray-900 to-gray-950 text-white py-12">
+      <footer className="relative bg-slate-950 text-white py-16 border-t border-white/5">
         <div className="max-w-4xl mx-auto px-4">
           {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-10 brightness-0 invert opacity-80" />
+          <div className="flex justify-center mb-10">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
+              alt="Xiaomi" 
+              className="h-12 brightness-0 invert opacity-60 hover:opacity-100 transition-opacity" 
+            />
           </div>
 
           {/* Customer Service */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-10">
             <h3 className="font-semibold text-white text-lg mb-2">Atendimento ao cliente</h3>
-            <p className="text-gray-400">Atendimento: seg. a sáb. 8h às 18h</p>
+            <p className="text-slate-500 font-light">Atendimento: seg. a sáb. 8h às 18h</p>
           </div>
 
           {/* Newsletter */}
-          <div className="text-center mb-8 bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-            <h3 className="font-semibold text-white text-lg mb-2">Newsletter</h3>
-            <p className="text-gray-400 mb-4">
-              Receba emails sobre nossas novidades e ofertas em primeira mão!
-            </p>
-            <button className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50">
-              Receber emails
-            </button>
+          <div className="relative mb-10">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-2xl blur-xl" />
+            <div className="relative text-center bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10">
+              <h3 className="font-semibold text-white text-lg mb-2">Newsletter</h3>
+              <p className="text-slate-400 mb-6 font-light">
+                Receba emails sobre nossas novidades e ofertas em primeira mão!
+              </p>
+              <button className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white px-10 py-4 rounded-xl font-semibold transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105">
+                Receber emails
+              </button>
+            </div>
           </div>
 
           {/* Trust Badges */}
-          <div className="text-center mb-8">
-            <p className="text-gray-400 text-sm mb-4">Loja certificada</p>
+          <div className="text-center mb-10">
+            <p className="text-slate-500 text-sm mb-5 font-light tracking-wide uppercase">Loja certificada</p>
             <div className="flex justify-center items-center gap-4 flex-wrap">
-              <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-lg backdrop-blur-sm">
-                <Shield className="w-5 h-5 text-green-400" />
-                <span className="text-sm text-gray-300 font-medium">Norton Secured</span>
+              <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
+                <Shield className="w-5 h-5 text-emerald-400" />
+                <span className="text-sm text-slate-300 font-medium">Norton Secured</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-lg backdrop-blur-sm">
+              <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
                 <Shield className="w-5 h-5 text-blue-400" />
-                <span className="text-sm text-gray-300 font-medium">Google Safe</span>
+                <span className="text-sm text-slate-300 font-medium">Google Safe</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-lg backdrop-blur-sm">
-                <Star className="w-5 h-5 text-green-400 fill-green-400" />
-                <span className="text-sm text-gray-300 font-medium">Reclame Aqui</span>
+              <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
+                <Star className="w-5 h-5 text-emerald-400 fill-emerald-400" />
+                <span className="text-sm text-slate-300 font-medium">Reclame Aqui</span>
               </div>
             </div>
           </div>
 
           {/* Copyright */}
-          <div className="text-center text-sm text-gray-500 border-t border-white/10 pt-8">
+          <div className="text-center text-sm text-slate-600 border-t border-white/5 pt-8">
             <p>
               © 2010 - 2024 Xiaomi Communications Co., Ltd. | CNPJ: 35.527.587/0001-12 | 
               Sede localizada na Avenida Brigadeiro Faria Lima, 3477 - São Paulo, SP
@@ -309,6 +384,8 @@ const VSL = () => {
           </div>
         </div>
       </footer>
-    </div>;
+    </div>
+  );
 };
+
 export default VSL;
