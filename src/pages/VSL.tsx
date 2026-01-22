@@ -1,69 +1,60 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Sparkles, TrendingUp, Award } from "lucide-react";
-
-const reviews = [
-  {
-    id: 1,
-    name: "Maria Silva",
-    location: "São Paulo, SP",
-    date: "há 2 horas",
-    rating: 5,
-    text: "Não acreditei quando girei a roleta e ganhei um Redmi Note 13! Achei que era golpe, mas chegou em 5 dias. Muito feliz! 📱✨",
-    image: "https://randomuser.me/api/portraits/women/32.jpg",
-    productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-    verified: true,
-  },
-  {
-    id: 2,
-    name: "Carlos Eduardo",
-    location: "Rio de Janeiro, RJ",
-    date: "há 5 horas",
-    rating: 5,
-    text: "Girei a roleta só por curiosidade e caiu no POCO X7 Pro GRÁTIS! Produto original, com nota fiscal e tudo. Recomendo demais! 🎉",
-    image: "https://randomuser.me/api/portraits/men/45.jpg",
-    productImage: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-    verified: true,
-  },
-  {
-    id: 3,
-    name: "Ana Beatriz",
-    location: "Belo Horizonte, MG",
-    date: "há 8 horas",
-    rating: 5,
-    text: "Minha mãe não acreditou que eu ganhei um celular Xiaomi só girando uma roleta! Produto top, bateria dura o dia todo 🔋",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
-    productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-    verified: true,
-  },
-  {
-    id: 4,
-    name: "Pedro Henrique",
-    location: "Curitiba, PR",
-    date: "há 12 horas",
-    rating: 5,
-    text: "Participei da promoção da Xiaomi e ganhei o Redmi 15C! Já chegou, celular incrível. Valeu muito a pena responder o quiz! 🙌",
-    image: "https://randomuser.me/api/portraits/men/22.jpg",
-    productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-    verified: true,
-  },
-  {
-    id: 5,
-    name: "Juliana Costa",
-    location: "Salvador, BA",
-    date: "há 1 dia",
-    rating: 5,
-    text: "Girei a roleta e ganhei!!! 🎰 Smartphone Xiaomi original, veio na caixa lacrada. Melhor promoção que já participei na vida!",
-    image: "https://randomuser.me/api/portraits/women/28.jpg",
-    productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-    verified: true,
-  },
-];
-
+const reviews = [{
+  id: 1,
+  name: "Maria Silva",
+  location: "São Paulo, SP",
+  date: "há 2 horas",
+  rating: 5,
+  text: "Não acreditei quando girei a roleta e ganhei um Redmi Note 13! Achei que era golpe, mas chegou em 5 dias. Muito feliz! 📱✨",
+  image: "https://randomuser.me/api/portraits/women/32.jpg",
+  productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
+  verified: true
+}, {
+  id: 2,
+  name: "Carlos Eduardo",
+  location: "Rio de Janeiro, RJ",
+  date: "há 5 horas",
+  rating: 5,
+  text: "Girei a roleta só por curiosidade e caiu no POCO X7 Pro GRÁTIS! Produto original, com nota fiscal e tudo. Recomendo demais! 🎉",
+  image: "https://randomuser.me/api/portraits/men/45.jpg",
+  productImage: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
+  verified: true
+}, {
+  id: 3,
+  name: "Ana Beatriz",
+  location: "Belo Horizonte, MG",
+  date: "há 8 horas",
+  rating: 5,
+  text: "Minha mãe não acreditou que eu ganhei um celular Xiaomi só girando uma roleta! Produto top, bateria dura o dia todo 🔋",
+  image: "https://randomuser.me/api/portraits/women/44.jpg",
+  productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
+  verified: true
+}, {
+  id: 4,
+  name: "Pedro Henrique",
+  location: "Curitiba, PR",
+  date: "há 12 horas",
+  rating: 5,
+  text: "Participei da promoção da Xiaomi e ganhei o Redmi 15C! Já chegou, celular incrível. Valeu muito a pena responder o quiz! 🙌",
+  image: "https://randomuser.me/api/portraits/men/22.jpg",
+  productImage: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
+  verified: true
+}, {
+  id: 5,
+  name: "Juliana Costa",
+  location: "Salvador, BA",
+  date: "há 1 dia",
+  rating: 5,
+  text: "Girei a roleta e ganhei!!! 🎰 Smartphone Xiaomi original, veio na caixa lacrada. Melhor promoção que já participei na vida!",
+  image: "https://randomuser.me/api/portraits/women/28.jpg",
+  productImage: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
+  verified: true
+}];
 const VSL = () => {
   const navigate = useNavigate();
   const [onlineUsers, setOnlineUsers] = useState(1247);
-
   const handleParticipate = () => {
     navigate("/quiz");
   };
@@ -82,7 +73,6 @@ const VSL = () => {
     script.src = "https://scripts.converteai.net/f3ed0bc5-1481-4ed5-9287-6fd7423d7f7f/players/6971d70c521058214caf27d8/v4/player.js";
     script.async = true;
     document.head.appendChild(script);
-
     return () => {
       const existingScript = document.querySelector(`script[src="${script.src}"]`);
       if (existingScript) {
@@ -90,9 +80,7 @@ const VSL = () => {
       }
     };
   }, []);
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+  return <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Header */}
       <header className="bg-white shadow-md sticky top-0 z-50 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -104,11 +92,7 @@ const VSL = () => {
           
           {/* Logo Xiaomi */}
           <div className="flex items-center">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
-              alt="Xiaomi" 
-              className="h-8 hover:opacity-80 transition-opacity"
-            />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-8 hover:opacity-80 transition-opacity" />
           </div>
           
           {/* Nav Links */}
@@ -152,15 +136,8 @@ const VSL = () => {
 
         {/* Title Section */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4 leading-tight">
-            Uma <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">Super Promoção</span> Xiaomi
-            <br />
-            <span className="text-2xl md:text-3xl lg:text-4xl">para nossos clientes especiais!</span>
-          </h1>
-          <p className="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Assista ao vídeo abaixo, participe do nosso questionário e receba um 
-            <span className="font-bold text-orange-600"> brinde exclusivo</span> para avaliadores da nossa marca!
-          </p>
+          
+          
         </div>
 
         {/* Video Section with Vturb Player */}
@@ -170,29 +147,14 @@ const VSL = () => {
           <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 rounded-2xl opacity-75" />
           
           <div className="relative rounded-xl overflow-hidden shadow-2xl bg-black">
-            <div 
-              dangerouslySetInnerHTML={{
-                __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
-              }}
-            />
+            <div dangerouslySetInnerHTML={{
+            __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
+          }} />
           </div>
         </div>
 
         {/* Trust indicators */}
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
-          <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
-            <Shield className="w-5 h-5 text-green-600" />
-            <span className="text-sm text-gray-700 font-medium">100% Seguro</span>
-          </div>
-          <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
-            <CheckCircle className="w-5 h-5 text-blue-600" />
-            <span className="text-sm text-gray-700 font-medium">Promoção Verificada</span>
-          </div>
-          <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
-            <TrendingUp className="w-5 h-5 text-orange-500" />
-            <span className="text-sm text-gray-700 font-medium">+15.000 ganhadores</span>
-          </div>
-        </div>
+        
 
         {/* CTA Button */}
         <div className="text-center mb-12">
@@ -201,10 +163,7 @@ const VSL = () => {
             <div className="absolute inset-0 bg-green-500/30 rounded-lg animate-ping" />
             <div className="absolute -inset-2 bg-green-500/20 rounded-xl animate-pulse" />
             
-            <button
-              onClick={handleParticipate}
-              className="relative bg-gradient-to-r from-green-500 via-green-600 to-green-500 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-black text-lg md:text-xl px-12 md:px-16 py-5 rounded-lg shadow-2xl shadow-green-500/40 transform hover:scale-105 transition-all duration-300 uppercase tracking-wider flex items-center gap-3"
-            >
+            <button onClick={handleParticipate} className="relative bg-gradient-to-r from-green-500 via-green-600 to-green-500 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-black text-lg md:text-xl px-12 md:px-16 py-5 rounded-lg shadow-2xl shadow-green-500/40 transform hover:scale-105 transition-all duration-300 uppercase tracking-wider flex items-center gap-3">
               <Gift className="w-6 h-6" />
               Participar Agora
               <Sparkles className="w-6 h-6" />
@@ -234,12 +193,7 @@ const VSL = () => {
               <div className="text-center">
                 <span className="text-5xl font-black text-gray-800">4.9</span>
                 <div className="flex mt-1">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      className={`w-6 h-6 ${star <= 4 ? "text-yellow-400 fill-yellow-400" : "text-yellow-400 fill-yellow-200"}`}
-                    />
-                  ))}
+                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-6 h-6 ${star <= 4 ? "text-yellow-400 fill-yellow-400" : "text-yellow-400 fill-yellow-200"}`} />)}
                 </div>
                 <p className="text-sm text-gray-500 mt-1">7.632 avaliações</p>
               </div>
@@ -261,24 +215,17 @@ const VSL = () => {
 
           {/* Reviews List */}
           <div className="space-y-4">
-            {reviews.map((review) => (
-              <div key={review.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all">
+            {reviews.map(review => <div key={review.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all">
                 {/* User Info */}
                 <div className="flex items-start gap-4 mb-4">
-                  <img
-                    src={review.image}
-                    alt={review.name}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-orange-100"
-                  />
+                  <img src={review.image} alt={review.name} className="w-12 h-12 rounded-full object-cover ring-2 ring-orange-100" />
                   <div className="flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-gray-800">{review.name}</span>
-                      {review.verified && (
-                        <span className="flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2.5 py-1 rounded-full font-medium">
+                      {review.verified && <span className="flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2.5 py-1 rounded-full font-medium">
                           <CheckCircle className="w-3.5 h-3.5" />
                           Compra verificada
-                        </span>
-                      )}
+                        </span>}
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-500 mt-0.5">
                       <span>{review.location}</span>
@@ -290,29 +237,17 @@ const VSL = () => {
 
                 {/* Stars */}
                 <div className="flex mb-3">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      className={`w-5 h-5 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-200"}`}
-                    />
-                  ))}
+                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-5 h-5 ${star <= review.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-200"}`} />)}
                 </div>
 
                 {/* Review Text */}
                 <p className="text-gray-700 leading-relaxed mb-4">{review.text}</p>
 
                 {/* Product Image */}
-                {review.productImage && (
-                  <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 inline-block border border-gray-100">
-                    <img
-                      src={review.productImage}
-                      alt="Produto ganho"
-                      className="h-28 object-contain drop-shadow-lg"
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
+                {review.productImage && <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-4 inline-block border border-gray-100">
+                    <img src={review.productImage} alt="Produto ganho" className="h-28 object-contain drop-shadow-lg" />
+                  </div>}
+              </div>)}
 
             {/* More Reviews Button */}
             <div className="text-center pt-4">
@@ -330,11 +265,7 @@ const VSL = () => {
         <div className="max-w-4xl mx-auto px-4">
           {/* Logo */}
           <div className="flex justify-center mb-8">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" 
-              alt="Xiaomi" 
-              className="h-10 brightness-0 invert opacity-80"
-            />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-10 brightness-0 invert opacity-80" />
           </div>
 
           {/* Customer Service */}
@@ -382,8 +313,6 @@ const VSL = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default VSL;
