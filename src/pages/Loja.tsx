@@ -113,8 +113,8 @@ const Loja = () => {
       <section className="relative bg-gradient-to-b from-orange/10 via-orange/5 to-white py-16 md:py-24 overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-orange/5 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-orange/5 rounded-full blur-3xl" />
+          <div className="absolute -top-20 -right-20 w-40 h-40 bg-orange/5 rounded-full blur-2xl" />
+          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-orange/5 rounded-full blur-2xl" />
         </div>
 
         <div className="container mx-auto px-4 text-center relative">
