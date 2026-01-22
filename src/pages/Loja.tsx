@@ -1,68 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Search, ShoppingCart, Star, ArrowRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
-
-const products = [
-  {
-    id: 1,
-    name: "Smartphone Xiaomi Redmi 15C 256GB 8GB RAM - Preto",
-    image: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-    originalPrice: 927.00,
-    price: 0.00,
-    discount: 100,
-    rating: 5.0,
-    stock: 15,
-    isLast: true,
-  },
-  {
-    id: 2,
-    name: "Smartphone Xiaomi Redmi Note 13 Pro 5G 256GB 8GB RAM Global - Azul",
-    image: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-    originalPrice: 1878.00,
-    price: 0.00,
-    discount: 100,
-    rating: 5.0,
-    stock: 8,
-    isLast: true,
-  },
-  {
-    id: 3,
-    name: "Smartphone POCO X7 Pro 256GB 8GB RAM - Preto",
-    image: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-    originalPrice: 927.00,
-    price: 97.90,
-    discount: 90,
-    rating: 5.0,
-    stock: 12,
-    isLast: true,
-  },
-  {
-    id: 4,
-    name: "Tablet Xiaomi Pad 6 - Preto",
-    image: "https://natalina-pro.online/assets/xiaomi-pad-6-transparent-CiFJfrUB.png",
-    originalPrice: 2899.90,
-    price: 126.90,
-    discount: 90,
-    rating: 5.0,
-    stock: 22,
-    isLast: false,
-  },
-  {
-    id: 5,
-    name: "Smartphone M6 Pro 512GB 12GB Ram Versão Global - Preto",
-    image: "https://natalina-pro.online/assets/poco-m6-pro-transparent-uhgyY64E.png",
-    originalPrice: 1757.57,
-    price: 180.00,
-    discount: 90,
-    rating: 5.0,
-    stock: 25,
-    isLast: false,
-  },
-];
+import { products, Product } from "@/data/products";
 
 const Loja = () => {
   const [cartCount] = useState(0);
+  const navigate = useNavigate();
 
   const scrollToProducts = () => {
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
@@ -150,7 +95,7 @@ const Loja = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} onClick={() => navigate(`/produto/${product.id}`)} />
             ))}
           </div>
         </div>
@@ -162,19 +107,7 @@ const Loja = () => {
   );
 };
 
-interface Product {
-  id: number;
-  name: string;
-  image: string;
-  originalPrice: number;
-  price: number;
-  discount: number;
-  rating: number;
-  stock: number;
-  isLast: boolean;
-}
-
-const ProductCard = ({ product }: { product: Product }) => {
+const ProductCard = ({ product, onClick }: { product: Product; onClick: () => void }) => {
   const formatPrice = (value: number) => {
     return value.toLocaleString("pt-BR", {
       style: "currency",
@@ -183,7 +116,10 @@ const ProductCard = ({ product }: { product: Product }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-lg transition-shadow group">
+    <div 
+      onClick={onClick}
+      className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer"
+    >
       {/* Image Container */}
       <div className="relative bg-muted/30 p-6 h-48 flex items-center justify-center">
         {/* Discount Badge */}
