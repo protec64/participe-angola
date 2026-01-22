@@ -359,9 +359,18 @@ const Roleta = () => {
             isSpinning || spinCount >= 3 ? 'cursor-not-allowed opacity-70' : 'cursor-pointer hover:scale-110 transition-transform'
           }`}
         >
-          <div className="w-full h-full rounded-full bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-600 p-1 shadow-xl">
+          {/* Pulse ring animation */}
+          {!isSpinning && spinCount < 3 && (
+            <>
+              <div className="absolute inset-0 rounded-full bg-orange-500/40 animate-ping" />
+              <div className="absolute -inset-2 rounded-full bg-orange-500/20 animate-pulse" />
+            </>
+          )}
+          <div className="relative w-full h-full rounded-full bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-600 p-1 shadow-xl">
             <div className="w-full h-full rounded-full bg-gradient-to-b from-gray-800 to-gray-900 flex items-center justify-center border-2 border-yellow-500/50">
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-inner">
+              <div className={`w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-inner ${
+                !isSpinning && spinCount < 3 ? 'animate-pulse' : ''
+              }`}>
                 <span className="text-white font-bold text-sm md:text-base tracking-wider">GIRE</span>
               </div>
             </div>
