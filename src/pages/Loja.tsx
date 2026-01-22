@@ -1,18 +1,52 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Zap, Gift } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Gift, X, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { products, Product } from "@/data/products";
+
 const Loja = () => {
   const [cartCount] = useState(0);
+  const [showPrizeBanner, setShowPrizeBanner] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    const premio = searchParams.get("premio");
+    if (premio === "xiaomi") {
+      setShowPrizeBanner(true);
+    }
+  }, [searchParams]);
+
   const scrollToProducts = () => {
     document.getElementById("products")?.scrollIntoView({
       behavior: "smooth"
     });
   };
   return <div className="min-h-screen flex flex-col bg-white">
+      {/* Prize Banner */}
+      {showPrizeBanner && (
+        <div className="bg-gradient-to-r from-orange via-orange-hover to-orange text-white py-3 px-4 relative overflow-hidden animate-fade-in">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-10 -left-10 w-20 h-20 bg-white/10 rounded-full blur-xl" />
+            <div className="absolute -bottom-10 -right-10 w-20 h-20 bg-white/10 rounded-full blur-xl" />
+          </div>
+          <div className="container mx-auto flex items-center justify-center gap-3 relative">
+            <PartyPopper className="w-5 h-5 animate-bounce" />
+            <p className="text-sm md:text-base font-semibold text-center">
+              🎉 Parabéns! Você ganhou um <span className="font-bold underline">Xiaomi GRÁTIS</span> na roleta! Resgate agora!
+            </p>
+            <PartyPopper className="w-5 h-5 animate-bounce" />
+            <button 
+              onClick={() => setShowPrizeBanner(false)}
+              className="absolute right-4 p-1 hover:bg-white/20 rounded-full transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Navbar */}
       <nav className="bg-white/80 backdrop-blur-md border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
