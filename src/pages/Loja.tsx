@@ -4,6 +4,7 @@ import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Gift, X, Party
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { products, Product } from "@/data/products";
+import confetti from "canvas-confetti";
 
 const Loja = () => {
   const [cartCount] = useState(0);
@@ -15,6 +16,32 @@ const Loja = () => {
     const premio = searchParams.get("premio");
     if (premio === "xiaomi") {
       setShowPrizeBanner(true);
+      
+      // Trigger confetti celebration
+      const duration = 3000;
+      const end = Date.now() + duration;
+
+      const frame = () => {
+        confetti({
+          particleCount: 4,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0 },
+          colors: ['#FF6B00', '#FFD700', '#FFFFFF']
+        });
+        confetti({
+          particleCount: 4,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0 },
+          colors: ['#FF6B00', '#FFD700', '#FFFFFF']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      };
+      frame();
     }
   }, [searchParams]);
 
