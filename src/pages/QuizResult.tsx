@@ -66,33 +66,95 @@ const QuizResult = () => {
     playCelebrationSound();
     triggerVibration();
 
-    // Trigger confetti on mount
-    const duration = 3000;
-    const end = Date.now() + duration;
-    const frame = () => {
+    // Color palettes for variety
+    const colorPalettes = [
+      ['#FF8C00', '#FFD700', '#FFFFFF'],
+      ['#FF6B6B', '#4ECDC4', '#45B7D1'],
+      ['#F72585', '#B5179E', '#7209B7'],
+      ['#06D6A0', '#118AB2', '#073B4C'],
+      ['#FFD60A', '#FF6D00', '#FF0054']
+    ];
+
+    // Initial burst explosion
+    const burstConfetti = () => {
+      const colors = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
       confetti({
-        particleCount: 3,
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors
+      });
+    };
+    burstConfetti();
+    setTimeout(burstConfetti, 300);
+
+    // Star-shaped confetti burst
+    const starBurst = () => {
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+      const colors = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+      
+      confetti({ ...defaults, particleCount: 30, origin: { x: 0.5, y: 0.5 }, colors });
+      confetti({ ...defaults, particleCount: 20, origin: { x: 0.3, y: 0.4 }, colors });
+      confetti({ ...defaults, particleCount: 20, origin: { x: 0.7, y: 0.4 }, colors });
+    };
+    setTimeout(starBurst, 600);
+
+    // Continuous side cannons
+    const duration = 4000;
+    const end = Date.now() + duration;
+    
+    const frame = () => {
+      const colors = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+      
+      // Left cannon
+      confetti({
+        particleCount: 4,
         angle: 60,
         spread: 55,
-        origin: {
-          x: 0
-        },
-        colors: ['#FF8C00', '#FFD700', '#FFFFFF']
+        origin: { x: 0, y: 0.7 },
+        colors,
+        shapes: ['circle', 'square'],
+        scalar: 1.2
       });
+      
+      // Right cannon
       confetti({
-        particleCount: 3,
+        particleCount: 4,
         angle: 120,
         spread: 55,
-        origin: {
-          x: 1
-        },
-        colors: ['#FF8C00', '#FFD700', '#FFFFFF']
+        origin: { x: 1, y: 0.7 },
+        colors,
+        shapes: ['circle', 'square'],
+        scalar: 1.2
       });
+
       if (Date.now() < end) {
         requestAnimationFrame(frame);
       }
     };
     frame();
+
+    // Firework bursts at intervals
+    const fireworkInterval = setInterval(() => {
+      const colors = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+      const x = 0.2 + Math.random() * 0.6;
+      const y = 0.2 + Math.random() * 0.3;
+      
+      confetti({
+        particleCount: 50,
+        startVelocity: 25,
+        spread: 360,
+        origin: { x, y },
+        colors,
+        ticks: 50,
+        gravity: 0.8,
+        decay: 0.94,
+        shapes: ['circle']
+      });
+    }, 800);
+
+    // Cleanup firework interval
+    setTimeout(() => clearInterval(fireworkInterval), 4000);
 
     // Show content with delay
     setTimeout(() => setShowContent(true), 500);
