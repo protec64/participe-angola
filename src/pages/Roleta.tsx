@@ -1,31 +1,38 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
+
+const SPIN_DURATION = 4500; // Reduced from 6000ms for faster experience
 
 const Roleta = () => {
   const navigate = useNavigate();
   const [isSpinning, setIsSpinning] = useState(false);
-  const [spinCount, setSpinCount] = useState(0); // Track number of spins
+  const [spinCount, setSpinCount] = useState(0);
   const [rotation, setRotation] = useState(0);
   const [showWinModal, setShowWinModal] = useState(false);
   const [showRetryModal, setShowRetryModal] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  const [activeLights, setActiveLights] = useState<number[]>([]);
-  const tickAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [lightPhase, setLightPhase] = useState(0);
   const animationRef = useRef<number | null>(null);
   const lastSegmentRef = useRef<number>(0);
+  const tickAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Animated lights effect
+  // Preload tick sound once
+  useEffect(() => {
+    tickAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
+    tickAudioRef.current.volume = 0.15;
+    tickAudioRef.current.load();
+  }, []);
+
+  // Optimized lights - just toggle phase instead of random array
   useEffect(() => {
     const interval = setInterval(() => {
-      const lights = Array.from({ length: 24 }, (_, i) => i)
-        .filter(() => Math.random() > 0.5);
-      setActiveLights(lights);
-    }, 200);
+      setLightPhase(prev => (prev + 1) % 2);
+    }, 300);
     return () => clearInterval(interval);
   }, []);
 
-  const segments = [
+  const segments = useMemo(() => [
     { text: "XIAOMI", subtext: "GRÁTIS", color: "#FFD700", gradient: "from-yellow-400 to-amber-500" },
     { text: "75%", subtext: "DESCONTO", color: "#9B59B6", gradient: "from-purple-500 to-purple-700" },
     { text: "50%", subtext: "DESCONTO", color: "#E74C3C", gradient: "from-red-500 to-red-700" },
@@ -34,10 +41,10 @@ const Roleta = () => {
     { text: "TENTE", subtext: "NOVAMENTE", color: "#E91E63", gradient: "from-pink-500 to-pink-700", isRetry: true },
     { text: "5%", subtext: "DESCONTO", color: "#00BCD4", gradient: "from-cyan-400 to-cyan-600" },
     { text: "TENTE", subtext: "NOVAMENTE", color: "#FF9800", gradient: "from-orange-400 to-orange-600", isRetry: true },
-  ];
+  ], []);
 
-  const triggerConfetti = () => {
-    const duration = 3000;
+  const triggerConfetti = useCallback(() => {
+    const duration = 2500;
     const end = Date.now() + duration;
 
     const frame = () => {
@@ -61,14 +68,14 @@ const Roleta = () => {
       }
     };
     frame();
-  };
+  }, []);
 
-  // Play tick sound
+  // Play tick sound - reuse preloaded audio
   const playTick = useCallback(() => {
-    const tick = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
-    tick.volume = 0.15;
-    tick.currentTime = 0;
-    tick.play().catch(() => {});
+    if (tickAudioRef.current) {
+      tickAudioRef.current.currentTime = 0;
+      tickAudioRef.current.play().catch(() => {});
+    }
   }, []);
 
   // Tick sound effect during spin
@@ -82,14 +89,12 @@ const Roleta = () => {
 
     const segmentAngle = 360 / 8;
     const startTime = Date.now();
-    const duration = 6000;
     const totalRotation = rotation;
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress = Math.min(elapsed / SPIN_DURATION, 1);
       
-      // Easing function matching CSS cubic-bezier(0.17, 0.67, 0.08, 0.99)
       const easeOut = 1 - Math.pow(1 - progress, 4);
       const currentRotation = totalRotation * easeOut;
       const normalizedRotation = currentRotation % 360;
@@ -165,7 +170,7 @@ const Roleta = () => {
         setTimeout(() => {
           setIsShaking(false);
           setShowRetryModal(true);
-        }, 800);
+        }, 600);
       } else {
         // Third spin - winner!
         triggerConfetti();
@@ -182,9 +187,9 @@ const Roleta = () => {
 
         setTimeout(() => {
           setShowWinModal(true);
-        }, 1000);
+        }, 800);
       }
-    }, 6000);
+    }, SPIN_DURATION);
   };
 
   const handleRetry = () => {
@@ -195,17 +200,25 @@ const Roleta = () => {
     navigate("/loja?premio=xiaomi");
   };
 
-  // Generate lights around the wheel
-  const generateLights = () => {
-    const lights = [];
+  // Generate lights around the wheel - optimized with useMemo pattern
+  const lights = useMemo(() => {
+    const result = [];
     const numLights = 24;
     for (let i = 0; i < numLights; i++) {
       const angle = (i * 360) / numLights;
-      const isActive = activeLights.includes(i);
-      lights.push(
+      result.push({ angle, index: i });
+    }
+    return result;
+  }, []);
+
+  const generateLights = () => {
+    return lights.map(({ angle, index }) => {
+      // Alternate pattern based on phase
+      const isActive = (index % 2 === lightPhase);
+      return (
         <div
-          key={i}
-          className={`absolute w-3 h-3 md:w-4 md:h-4 rounded-full transition-all duration-100 ${
+          key={index}
+          className={`absolute w-3 h-3 md:w-4 md:h-4 rounded-full ${
             isActive 
               ? 'bg-yellow-300 shadow-[0_0_10px_4px_rgba(253,224,71,0.8)]' 
               : 'bg-yellow-600/50'
@@ -217,8 +230,7 @@ const Roleta = () => {
           }}
         />
       );
-    }
-    return lights;
+    });
   };
 
   return (
@@ -282,7 +294,7 @@ const Roleta = () => {
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: isSpinning 
-                    ? 'transform 6s cubic-bezier(0.17, 0.67, 0.08, 0.99)' 
+                    ? `transform ${SPIN_DURATION / 1000}s cubic-bezier(0.17, 0.67, 0.08, 0.99)` 
                     : 'none',
                 }}
               >
