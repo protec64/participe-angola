@@ -26,7 +26,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Presell />} />
           <Route path="/vsl" element={<VSL />} />
-          <Route path="/roleta" element={<Roleta />} />
+          <Route path="/sd" element={<Roleta />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/obrigado" element={<ThankYou />} />
           <Route path="/privacidade" element={<Privacy />} />

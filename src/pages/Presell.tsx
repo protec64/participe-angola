@@ -96,7 +96,7 @@ const Presell = () => {
   }, [showVSL]);
 
   const handleParticipate = () => {
-    navigate("/roleta");
+    navigate("/sd");
   };
 
   // Calcula o stroke-dashoffset para o círculo (perímetro = 2 * PI * raio)
