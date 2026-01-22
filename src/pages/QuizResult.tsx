@@ -1,8 +1,64 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Gift, Sparkles, Star, CheckCircle2, Clock, ArrowRight, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
+
+// Celebration sound using Web Audio API
+const playCelebrationSound = () => {
+  try {
+    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+    
+    // Create a sequence of celebration notes
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    const duration = 0.15;
+    
+    notes.forEach((freq, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = freq;
+      oscillator.type = 'sine';
+      
+      const startTime = audioContext.currentTime + (index * duration);
+      gainNode.gain.setValueAtTime(0.3, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+      
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration);
+    });
+
+    // Add a final "win" chord
+    setTimeout(() => {
+      const chordFreqs = [523.25, 659.25, 783.99];
+      chordFreqs.forEach(freq => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = freq;
+        osc.type = 'triangle';
+        gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.5);
+      });
+    }, notes.length * duration * 1000);
+  } catch (error) {
+    console.log('Audio not supported');
+  }
+};
+
+// Vibration pattern for celebration
+const triggerVibration = () => {
+  if ('vibrate' in navigator) {
+    // Pattern: vibrate 100ms, pause 50ms, vibrate 100ms, pause 50ms, vibrate 200ms
+    navigator.vibrate([100, 50, 100, 50, 200]);
+  }
+};
 
 const QuizResult = () => {
   const navigate = useNavigate();
@@ -10,6 +66,10 @@ const QuizResult = () => {
   const [countdown, setCountdown] = useState({ minutes: 14, seconds: 59 });
 
   useEffect(() => {
+    // Trigger celebration effects
+    playCelebrationSound();
+    triggerVibration();
+
     // Trigger confetti on mount
     const duration = 3000;
     const end = Date.now() + duration;
