@@ -12,10 +12,6 @@ const Presell = () => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          // Redireciona para a VSL quando chegar a 100%
-          setTimeout(() => {
-            navigate("/vsl");
-          }, 500);
           return 100;
         }
         return prev + 1;
@@ -23,7 +19,7 @@ const Presell = () => {
     }, 80);
 
     return () => clearInterval(interval);
-  }, [navigate]);
+  }, []);
 
   // Calcula o stroke-dashoffset para o círculo (perímetro = 2 * PI * raio)
   const radius = 56;
