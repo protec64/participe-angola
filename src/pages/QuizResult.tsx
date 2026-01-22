@@ -129,26 +129,22 @@ const QuizResult = () => {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-orange/10 to-transparent rounded-full blur-3xl" />
       </div>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 relative z-10">
-        {/* Winner Badge */}
+      <main className="flex-1 flex flex-col items-center justify-start px-4 py-6 relative z-10">
+        {/* Winner Badge - Compact */}
         <div className={`transition-all duration-700 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
-          <div className="flex items-center justify-center mb-4">
+          <div className="flex items-center justify-center gap-3 mb-3">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange rounded-full blur-lg opacity-60 animate-pulse" />
-              <div className="relative bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange p-4 rounded-full">
-                <Trophy className="w-8 h-8 text-white" />
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange rounded-full blur-md opacity-60 animate-pulse" />
+              <div className="relative bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange p-2.5 rounded-full">
+                <Trophy className="w-5 h-5 text-white" />
               </div>
             </div>
-          </div>
-          
-          <div className="text-center mb-6">
-            <p className="text-orange font-bold text-sm uppercase tracking-widest mb-2">🎉 Parabéns! 🎉</p>
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-              Você Foi <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange">Selecionado!</span>
-            </h1>
-            <p className="text-slate-400 text-base max-w-sm mx-auto">
-              Suas respostas te qualificaram para receber um prêmio exclusivo
-            </p>
+            <div className="text-left">
+              <p className="text-orange font-bold text-xs uppercase tracking-widest">🎉 Parabéns!</p>
+              <h1 className="text-xl md:text-2xl font-bold text-white">
+                Você Foi <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange">Selecionado!</span>
+              </h1>
+            </div>
           </div>
         </div>
 
