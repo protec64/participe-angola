@@ -16,12 +16,22 @@ const Roleta = () => {
   const animationRef = useRef<number | null>(null);
   const lastSegmentRef = useRef<number>(0);
   const tickAudioRef = useRef<HTMLAudioElement | null>(null);
+  const winAudioRef = useRef<HTMLAudioElement | null>(null);
+  const loseAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Preload tick sound once
+  // Preload all sounds once
   useEffect(() => {
     tickAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3');
     tickAudioRef.current.volume = 0.15;
     tickAudioRef.current.load();
+
+    winAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3');
+    winAudioRef.current.volume = 0.5;
+    winAudioRef.current.load();
+
+    loseAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
+    loseAudioRef.current.volume = 0.4;
+    loseAudioRef.current.load();
   }, []);
 
   // Optimized lights - just toggle phase instead of random array
@@ -157,10 +167,11 @@ const Roleta = () => {
         // First or second spin - shake and show retry modal
         setIsShaking(true);
         
-        // Play lose sound
-        const loseAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
-        loseAudio.volume = 0.4;
-        loseAudio.play().catch(() => {});
+        // Play preloaded lose sound
+        if (loseAudioRef.current) {
+          loseAudioRef.current.currentTime = 0;
+          loseAudioRef.current.play().catch(() => {});
+        }
 
         // Vibrate for lose
         if (navigator.vibrate) {
@@ -175,10 +186,11 @@ const Roleta = () => {
         // Third spin - winner!
         triggerConfetti();
         
-        // Play win sound
-        const winAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3');
-        winAudio.volume = 0.5;
-        winAudio.play().catch(() => {});
+        // Play preloaded win sound
+        if (winAudioRef.current) {
+          winAudioRef.current.currentTime = 0;
+          winAudioRef.current.play().catch(() => {});
+        }
 
         // Vibrate if supported
         if (navigator.vibrate) {
