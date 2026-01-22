@@ -1,5 +1,61 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Loader2, CheckCircle2, Sparkles, Shield, Cpu, BarChart3, Award } from "lucide-react";
+
+// Subtle sound effects using Web Audio API
+const createAudioContext = () => {
+  return new (window.AudioContext || (window as any).webkitAudioContext)();
+};
+
+const playStepCompleteSound = (audioContext: AudioContext, stepIndex: number) => {
+  try {
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    // Different frequencies for each step (ascending)
+    const frequencies = [440, 523.25, 659.25, 783.99]; // A4, C5, E5, G5
+    oscillator.frequency.value = frequencies[stepIndex] || 440;
+    oscillator.type = 'sine';
+    
+    // Very subtle volume
+    gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+    
+    oscillator.start(audioContext.currentTime);
+    oscillator.stop(audioContext.currentTime + 0.2);
+  } catch (error) {
+    console.log('Audio feedback not supported');
+  }
+};
+
+const playFinalSuccessSound = (audioContext: AudioContext) => {
+  try {
+    // Play a pleasant chord
+    const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 (C major chord)
+    
+    notes.forEach((freq, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = freq;
+      oscillator.type = 'triangle';
+      
+      const startTime = audioContext.currentTime + index * 0.05;
+      gainNode.gain.setValueAtTime(0.12, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
+      
+      oscillator.start(startTime);
+      oscillator.stop(startTime + 0.4);
+    });
+  } catch (error) {
+    console.log('Audio feedback not supported');
+  }
+};
 
 const analyzingSteps = [
   { 
@@ -36,8 +92,12 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [showContent, setShowContent] = useState(false);
+  const audioContextRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
+    // Initialize audio context
+    audioContextRef.current = createAudioContext();
+    
     setTimeout(() => setShowContent(true), 100);
     
     const totalDuration = analyzingSteps.reduce((acc, step) => acc + step.duration, 0);
@@ -45,6 +105,15 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
     let elapsed = 0;
     analyzingSteps.forEach((step, index) => {
       setTimeout(() => {
+        // Play sound feedback when step completes
+        if (audioContextRef.current) {
+          if (index === analyzingSteps.length - 1) {
+            playFinalSuccessSound(audioContextRef.current);
+          } else {
+            playStepCompleteSound(audioContextRef.current, index);
+          }
+        }
+        
         setCompletedSteps(prev => [...prev, index]);
         if (index < analyzingSteps.length - 1) {
           setCurrentStep(index + 1);
@@ -58,7 +127,12 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
       onComplete();
     }, totalDuration + 800);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+      }
+    };
   }, [onComplete]);
 
   const progress = ((completedSteps.length) / analyzingSteps.length) * 100;
