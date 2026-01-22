@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Gift, Star, CheckCircle2, Clock, ArrowRight, Trophy, Shield, Truck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
-import pocoX7Pro from "@/assets/poco-x7-pro.webp";
+import redmiNote13 from "@/assets/redmi-note-13.webp";
 import TestimonialsSection from "@/components/TestimonialsSection";
 
 // Celebration sound using Web Audio API
@@ -166,8 +166,8 @@ const QuizResult = () => {
                     <Gift className="w-4 h-4 text-white" />
                     <span className="text-white text-xs font-bold uppercase tracking-wider">Prêmio Exclusivo</span>
                   </div>
-                  <h2 className="text-white text-2xl font-bold">POCO X7 Pro 5G</h2>
-                  <p className="text-white/90 text-sm mt-1">256GB • 8GB RAM • Câmera 50MP</p>
+                  <h2 className="text-white text-2xl font-bold">Redmi Note 13 5G</h2>
+                  <p className="text-white/90 text-sm mt-1">256GB • 8GB RAM • Câmera 108MP</p>
                 </div>
               </div>
 
@@ -180,8 +180,8 @@ const QuizResult = () => {
                   </div>
                 </div>
                 <img 
-                  src={pocoX7Pro} 
-                  alt="POCO X7 Pro" 
+                  src={redmiNote13} 
+                  alt="Redmi Note 13 5G" 
                   className="h-56 w-full object-contain drop-shadow-xl" 
                 />
               </div>
