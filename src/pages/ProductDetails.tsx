@@ -159,6 +159,7 @@ const ProductDetails = () => {
 
               {/* Buy Button */}
               <Button
+                onClick={() => window.location.href = product.checkoutUrl}
                 className="w-full bg-orange hover:bg-orange-hover text-white font-semibold py-6 text-lg rounded-xl flex items-center justify-center gap-2"
               >
                 <ShoppingCart className="w-5 h-5" />
