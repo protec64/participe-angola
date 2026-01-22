@@ -10,7 +10,7 @@ const Roleta = () => {
 
   // Segments: Each segment is 45 degrees (360/8)
   const segments = [
-    { text: "GANHOU PRÊMIO", color: "#F5A623", textColor: "#FFFFFF" },
+    { text: "XIAOMI", subtext2: "GRÁTIS", color: "#F5A623", textColor: "#FFFFFF" },
     { text: "75%", subtext: "DE DESCONTO", color: "#9B59B6", textColor: "#FFFFFF" },
     { text: "50%", subtext: "DE DESCONTO", color: "#E74C3C", textColor: "#FFFFFF" },
     { text: "TENTE OUTRA VEZ", color: "#27AE60", textColor: "#FFFFFF", isRetry: true },
@@ -150,7 +150,7 @@ const Roleta = () => {
                               {segment.subtext}
                             </text>
                           </>
-                        ) : (
+                        ) : segment.subtext2 ? (
                           <>
                             <text
                               textAnchor="middle"
@@ -159,7 +159,7 @@ const Roleta = () => {
                               fontWeight="bold"
                               dy="-1"
                             >
-                              GANHOU
+                              {segment.text}
                             </text>
                             <text
                               textAnchor="middle"
@@ -168,10 +168,10 @@ const Roleta = () => {
                               fontWeight="bold"
                               dy="5"
                             >
-                              PRÊMIO
+                              {segment.subtext2}
                             </text>
                           </>
-                        )}
+                        ) : null}
                       </g>
                     </g>
                   );
