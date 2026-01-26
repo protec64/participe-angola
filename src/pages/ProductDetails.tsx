@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Star, ShoppingCart, Truck, Shield, Clock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
@@ -7,7 +7,6 @@ import { getProductById } from "@/data/products";
 
 const ProductDetails = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(0);
   
   const product = getProductById(Number(id));
@@ -16,7 +15,7 @@ const ProductDetails = () => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white">
         <p className="text-muted-foreground text-lg mb-4">Produto não encontrado</p>
-        <Button onClick={() => navigate("/loja")} variant="outline">
+        <Button onClick={() => window.location.href = "/loja" + window.location.search} variant="outline">
           Voltar para a Loja
         </Button>
       </div>
@@ -45,7 +44,7 @@ const ProductDetails = () => {
           </Link>
 
           <button
-            onClick={() => navigate("/loja")}
+            onClick={() => window.location.href = "/loja" + window.location.search}
             className="flex items-center gap-2 text-muted-foreground hover:text-card-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
