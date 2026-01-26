@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Gift, X, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
@@ -8,7 +8,6 @@ import confetti from "canvas-confetti";
 const Loja = () => {
   const [cartCount] = useState(0);
   const [showPrizeBanner, setShowPrizeBanner] = useState(false);
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   useEffect(() => {
     const premio = searchParams.get("premio");
@@ -69,7 +68,7 @@ const Loja = () => {
       <nav className="bg-white/80 backdrop-blur-md border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => navigate("/loja")}>
+          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.location.href = "/loja" + window.location.search}>
             <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" className="h-6 w-auto" />
             <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
           </div>
@@ -110,7 +109,7 @@ const Loja = () => {
         <div className="container mx-auto px-4">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product, index) => <ProductCard key={product.id} product={product} onClick={() => navigate(`/produto/${product.id}`)} index={index} />)}
+            {products.map((product, index) => <ProductCard key={product.id} product={product} onClick={() => window.location.href = `/produto/${product.id}` + window.location.search} index={index} />)}
           </div>
         </div>
       </section>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Shield, Lock, ArrowRight, Star, ChevronDown, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -52,7 +51,6 @@ const reviews = [{
 }];
 
 const Presell = () => {
-  const navigate = useNavigate();
   const [progress, setProgress] = useState(0);
   const [showVSL, setShowVSL] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState(1247);
@@ -96,7 +94,7 @@ const Presell = () => {
   }, [showVSL]);
 
   const handleParticipate = () => {
-    navigate("/sd");
+    window.location.href = "/sd" + window.location.search;
   };
 
   // Calcula o stroke-dashoffset para o círculo (perímetro = 2 * PI * raio)
