@@ -1,3 +1,9 @@
+import redmi15c from "@/assets/redmi-15c.png";
+import redmiNote13ProAzul from "@/assets/redmi-note-13-pro-azul.png";
+import pocoX7Pro from "@/assets/poco-x7-pro-new.png";
+import xiaomiPad6 from "@/assets/xiaomi-pad-6.png";
+import pocoM6Pro from "@/assets/poco-m6-pro.png";
+
 export interface Product {
   id: number;
   name: string;
@@ -18,12 +24,8 @@ export const products: Product[] = [
   {
     id: 1,
     name: "Smartphone Xiaomi Redmi 15C 256GB 8GB RAM - Preto",
-    image: "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-    images: [
-      "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-      "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-      "https://natalina-pro.online/assets/redmi-15c-transparent-CgzIyhAy.png",
-    ],
+    image: redmi15c,
+    images: [redmi15c, redmi15c, redmi15c],
     originalPrice: 927.00,
     price: 0.00,
     discount: 100,
@@ -43,12 +45,8 @@ export const products: Product[] = [
   {
     id: 2,
     name: "Smartphone Xiaomi Redmi Note 13 Pro 5G 256GB 8GB RAM Global - Azul",
-    image: "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-    images: [
-      "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-      "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-      "https://natalina-pro.online/assets/redmi-note-13-pro-transparent-CpPC-YWT.png",
-    ],
+    image: redmiNote13ProAzul,
+    images: [redmiNote13ProAzul, redmiNote13ProAzul, redmiNote13ProAzul],
     originalPrice: 1878.00,
     price: 0.00,
     discount: 100,
@@ -69,12 +67,8 @@ export const products: Product[] = [
   {
     id: 3,
     name: "Smartphone POCO X7 Pro 256GB 8GB RAM - Preto",
-    image: "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-    images: [
-      "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-      "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-      "https://natalina-pro.online/assets/poco-x7-pro-transparent-DQq3e0Nw.png",
-    ],
+    image: pocoX7Pro,
+    images: [pocoX7Pro, pocoX7Pro, pocoX7Pro],
     originalPrice: 927.00,
     price: 97.90,
     discount: 90,
@@ -94,12 +88,8 @@ export const products: Product[] = [
   {
     id: 4,
     name: "Tablet Xiaomi Pad 6 - Preto",
-    image: "https://natalina-pro.online/assets/xiaomi-pad-6-transparent-CiFJfrUB.png",
-    images: [
-      "https://natalina-pro.online/assets/xiaomi-pad-6-transparent-CiFJfrUB.png",
-      "https://natalina-pro.online/assets/xiaomi-pad-6-transparent-CiFJfrUB.png",
-      "https://natalina-pro.online/assets/xiaomi-pad-6-transparent-CiFJfrUB.png",
-    ],
+    image: xiaomiPad6,
+    images: [xiaomiPad6, xiaomiPad6, xiaomiPad6],
     originalPrice: 2899.90,
     price: 126.90,
     discount: 90,
@@ -119,12 +109,8 @@ export const products: Product[] = [
   {
     id: 5,
     name: "Smartphone M6 Pro 512GB 12GB Ram Versão Global - Preto",
-    image: "https://natalina-pro.online/assets/poco-m6-pro-transparent-uhgyY64E.png",
-    images: [
-      "https://natalina-pro.online/assets/poco-m6-pro-transparent-uhgyY64E.png",
-      "https://natalina-pro.online/assets/poco-m6-pro-transparent-uhgyY64E.png",
-      "https://natalina-pro.online/assets/poco-m6-pro-transparent-uhgyY64E.png",
-    ],
+    image: pocoM6Pro,
+    images: [pocoM6Pro, pocoM6Pro, pocoM6Pro],
     originalPrice: 1757.57,
     price: 180.00,
     discount: 90,
