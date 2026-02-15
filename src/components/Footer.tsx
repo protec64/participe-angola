@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 interface FooterProps {
   variant?: "full" | "minimal" | "store";
@@ -6,16 +5,20 @@ interface FooterProps {
 const Footer = ({
   variant = "full"
 }: FooterProps) => {
+  const navTo = (path: string) => {
+    window.location.href = path + window.location.search;
+  };
+
   if (variant === "minimal") {
     return <footer className="py-6 px-4">
         <div className="flex items-center justify-center gap-4 text-sm text-white/90">
-          <Link to="/privacidade" className="hover:underline">
+          <a href="#" onClick={(e) => { e.preventDefault(); navTo("/privacidade"); }} className="hover:underline cursor-pointer">
             Privacidade
-          </Link>
+          </a>
           <span className="text-white/60">•</span>
-          <Link to="/termos" className="hover:underline">
+          <a href="#" onClick={(e) => { e.preventDefault(); navTo("/termos"); }} className="hover:underline cursor-pointer">
             Termos
-          </Link>
+          </a>
         </div>
       </footer>;
   }
@@ -45,14 +48,14 @@ const Footer = ({
               <h3 className="font-semibold text-white">Suporte</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link to="/privacidade" className="text-white/70 hover:text-orange transition-colors text-sm">
+                  <a href="#" onClick={(e) => { e.preventDefault(); navTo("/privacidade"); }} className="text-white/70 hover:text-orange transition-colors text-sm cursor-pointer">
                     Política de Privacidade
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link to="/termos" className="text-white/70 hover:text-orange transition-colors text-sm">
+                  <a href="#" onClick={(e) => { e.preventDefault(); navTo("/termos"); }} className="text-white/70 hover:text-orange transition-colors text-sm cursor-pointer">
                     Termos de Uso
-                  </Link>
+                  </a>
                 </li>
                 <li>
                   <a href="#" className="text-white/70 hover:text-orange transition-colors text-sm">
@@ -84,13 +87,13 @@ const Footer = ({
   }
   return <footer className="py-6 px-4">
       <div className="flex items-center justify-center gap-2 text-sm text-white/90 mb-2">
-        <Link to="/privacidade" className="hover:underline">
+        <a href="#" onClick={(e) => { e.preventDefault(); navTo("/privacidade"); }} className="hover:underline cursor-pointer">
           Política de Privacidade
-        </Link>
+        </a>
         <span className="text-white/60">|</span>
-        <Link to="/termos" className="hover:underline">
+        <a href="#" onClick={(e) => { e.preventDefault(); navTo("/termos"); }} className="hover:underline cursor-pointer">
           Termos de Uso
-        </Link>
+        </a>
       </div>
       <p className="text-center text-sm text-white/70">
         © 2025 — Todos os direitos reservados.

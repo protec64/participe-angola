@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ArrowLeft, Star, ShoppingCart, Truck, Shield, Clock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
@@ -34,14 +34,14 @@ const ProductDetails = () => {
       {/* Navbar */}
       <nav className="bg-white border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/loja" className="flex items-center gap-2">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.location.href = "/loja" + window.location.search; }} className="flex items-center gap-2">
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" 
               alt="Xiaomi Logo" 
               className="h-6 w-auto" 
             />
             <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
-          </Link>
+          </a>
 
           <button
             onClick={() => window.location.href = "/loja" + window.location.search}
@@ -158,7 +158,7 @@ const ProductDetails = () => {
 
               {/* Buy Button */}
               <Button
-                onClick={() => window.location.href = product.checkoutUrl}
+                onClick={() => window.location.href = product.checkoutUrl + (product.checkoutUrl.includes("?") ? "&" : "?") + window.location.search.substring(1)}
                 className="w-full bg-orange hover:bg-orange-hover text-white font-semibold py-6 text-lg rounded-xl flex items-center justify-center gap-2"
               >
                 <ShoppingCart className="w-5 h-5" />

@@ -1,13 +1,10 @@
-import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import SurveyCard from "@/components/SurveyCard";
 import Footer from "@/components/Footer";
 
 const Index = () => {
-  const navigate = useNavigate();
-
   const handleParticipate = () => {
-    navigate("/quiz");
+    window.location.href = "/quiz" + window.location.search;
   };
 
   return (
