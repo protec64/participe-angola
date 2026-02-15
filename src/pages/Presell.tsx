@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import { Shield, Lock, ArrowRight, Star, ChevronDown, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
+import { useEffect, useState, useRef } from "react";
+import { Shield, Lock, ArrowRight, Star, ChevronDown, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown, Eye, TrendingUp, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const reviews = [{
@@ -50,24 +49,42 @@ const reviews = [{
   verified: true
 }];
 
+const loadingSteps = [
+  "Verificando sua elegibilidade...",
+  "Checando promoções disponíveis...",
+  "Carregando ofertas exclusivas...",
+  "Preparando seu acesso VIP...",
+  "Quase lá! Finalizando..."
+];
+
 const Presell = () => {
   const [progress, setProgress] = useState(0);
   const [showVSL, setShowVSL] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState(1247);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [buttonVisible, setButtonVisible] = useState(false);
+  const vslRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
+          setTimeout(() => setButtonVisible(true), 400);
           return 100;
         }
         return prev + 1;
       });
-    }, 80);
+    }, 60);
 
     return () => clearInterval(interval);
   }, []);
+
+  // Update loading step based on progress
+  useEffect(() => {
+    const stepIndex = Math.min(Math.floor(progress / 20), loadingSteps.length - 1);
+    setCurrentStep(stepIndex);
+  }, [progress]);
 
   // Simulate online users fluctuation (only when VSL is shown)
   useEffect(() => {
@@ -93,18 +110,25 @@ const Presell = () => {
     };
   }, [showVSL]);
 
+  const handleShowVSL = () => {
+    setShowVSL(true);
+    setTimeout(() => {
+      vslRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
   const handleParticipate = () => {
     window.location.href = "/sd" + window.location.search;
   };
 
-  // Calcula o stroke-dashoffset para o círculo (perímetro = 2 * PI * raio)
-  const radius = 56;
+  // Calcula o stroke-dashoffset para o círculo
+  const radius = 60;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   if (showVSL) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+      <div ref={vslRef} className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
         {/* Ambient background effects */}
         <div className="fixed inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
@@ -216,7 +240,6 @@ const Presell = () => {
             <div className="relative mb-10">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 rounded-3xl blur-xl" />
               <div className="relative bg-slate-900/80 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
-                {/* Rating */}
                 <div className="flex items-center justify-center gap-6 mb-8">
                   <div className="text-center">
                     <div className="flex items-baseline justify-center gap-1">
@@ -230,15 +253,14 @@ const Presell = () => {
                   </div>
                 </div>
 
-                {/* Filter Tabs */}
                 <div className="flex flex-wrap justify-center gap-3">
-                  <button className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all hover:scale-105">
+                  <button className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-orange-500/30">
                     Tudo (7,6mil)
                   </button>
-                  <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all">
+                  <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
                     Com Mídia (3,17mil)
                   </button>
-                  <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 hover:border-white/20 transition-all flex items-center gap-2">
+                  <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 transition-all flex items-center gap-2">
                     Estrela <ChevronDown className="w-4 h-4" />
                   </button>
                 </div>
@@ -247,44 +269,39 @@ const Presell = () => {
 
             {/* Reviews List */}
             <div className="space-y-5">
-              {reviews.map((review, index) => <div key={review.id} className="group relative bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/5" style={{
-                animationDelay: `${index * 100}ms`
-              }}>
-                {/* Hover glow */}
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                
-                {/* User Info */}
-                <div className="relative flex items-start gap-4 mb-4">
-                  <div className="relative">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full opacity-50 blur" />
-                    <img src={review.image} alt={review.name} className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <span className="font-bold text-white text-lg">{review.name}</span>
-                      {review.verified && <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
-                        <CheckCircle className="w-3.5 h-3.5" />
-                        Verificado
-                      </span>}
+              {reviews.map((review, index) => (
+                <div key={review.id} className="group relative bg-slate-900/60 backdrop-blur-sm rounded-2xl p-6 border border-white/5 hover:border-orange-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/5" style={{ animationDelay: `${index * 100}ms` }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                  
+                  <div className="relative flex items-start gap-4 mb-4">
+                    <div className="relative">
+                      <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full opacity-50 blur" />
+                      <img src={review.image} alt={review.name} className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" />
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
-                      <span>{review.location}</span>
-                      <span className="text-slate-700">•</span>
-                      <span>{review.date}</span>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <span className="font-bold text-white text-lg">{review.name}</span>
+                        {review.verified && <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
+                          <CheckCircle className="w-3.5 h-3.5" />
+                          Verificado
+                        </span>}
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
+                        <span>{review.location}</span>
+                        <span className="text-slate-700">•</span>
+                        <span>{review.date}</span>
+                      </div>
                     </div>
                   </div>
+
+                  <div className="flex gap-1 mb-4">
+                    {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-5 h-5 ${star <= review.rating ? "text-amber-400 fill-amber-400" : "text-slate-700"}`} />)}
+                  </div>
+
+                  <p className="text-slate-300 leading-relaxed text-base relative">{review.text}</p>
                 </div>
+              ))}
 
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-5 h-5 ${star <= review.rating ? "text-amber-400 fill-amber-400" : "text-slate-700"}`} />)}
-                </div>
-
-                {/* Review Text */}
-                <p className="text-slate-300 leading-relaxed text-base">{review.text}</p>
-              </div>)}
-
-              {/* More Reviews Button */}
               <div className="text-center pt-6">
                 <button className="group inline-flex items-center gap-2 text-orange-400 font-semibold hover:text-orange-300 transition-colors">
                   <span>+7.632 outras avaliações</span>
@@ -298,18 +315,15 @@ const Presell = () => {
         {/* Footer */}
         <footer className="relative bg-slate-950 text-white py-16 border-t border-white/5">
           <div className="max-w-4xl mx-auto px-4">
-            {/* Logo */}
             <div className="flex justify-center mb-10">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-12 brightness-0 invert opacity-60 hover:opacity-100 transition-opacity" />
             </div>
 
-            {/* Customer Service */}
             <div className="text-center mb-10">
               <h3 className="font-semibold text-white text-lg mb-2">Atendimento ao cliente</h3>
               <p className="text-slate-500 font-light">Atendimento: seg. a sáb. 8h às 18h</p>
             </div>
 
-            {/* Newsletter */}
             <div className="relative mb-10">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-2xl blur-xl" />
               <div className="relative text-center bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10">
@@ -323,26 +337,24 @@ const Presell = () => {
               </div>
             </div>
 
-            {/* Trust Badges */}
             <div className="text-center mb-10">
               <p className="text-slate-500 text-sm mb-5 font-light tracking-wide uppercase">Loja certificada</p>
               <div className="flex justify-center items-center gap-4 flex-wrap">
-                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
+                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10">
                   <Shield className="w-5 h-5 text-emerald-400" />
                   <span className="text-sm text-slate-300 font-medium">Norton Secured</span>
                 </div>
-                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
+                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10">
                   <Shield className="w-5 h-5 text-blue-400" />
                   <span className="text-sm text-slate-300 font-medium">Google Safe</span>
                 </div>
-                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10 hover:border-white/20 transition-colors">
+                <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10">
                   <Star className="w-5 h-5 text-emerald-400 fill-emerald-400" />
                   <span className="text-sm text-slate-300 font-medium">Reclame Aqui</span>
                 </div>
               </div>
             </div>
 
-            {/* Copyright */}
             <div className="text-center text-sm text-slate-600 border-t border-white/5 pt-8">
               <p>
                 © 2010 - 2024 Xiaomi Communications Co., Ltd. | CNPJ: 35.527.587/0001-12 | 
@@ -356,84 +368,135 @@ const Presell = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 flex flex-col items-center justify-center px-4 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-orange/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-orange/15 rounded-full blur-3xl"></div>
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a12] via-[#0d0d1a] to-[#0a0a12] flex flex-col items-center justify-center px-4 relative overflow-hidden">
+      {/* Animated Background Particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-orange/8 rounded-full blur-[100px] animate-pulse" />
+        <div className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-amber-500/8 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange/5 rounded-full blur-[120px]" />
+        
+        {/* Grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
-      {/* Content */}
-      <div className="text-center mb-8 relative z-10">
-        <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
-          OFERTA ESPECIAL
-        </h1>
-        <p className="text-slate-400 text-lg">
-          Preparando uma experiência exclusiva para você
-        </p>
-      </div>
-
-      {/* Progress Circle */}
-      <div className="w-full max-w-md mb-8 relative z-10">
-        <div className="relative">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <svg className="w-32 h-32 transform -rotate-90">
-                <circle
-                  cx="64"
-                  cy="64"
-                  r={radius}
-                  stroke="currentColor"
-                  strokeWidth="8"
-                  fill="none"
-                  className="text-slate-700"
-                />
-                <circle
-                  cx="64"
-                  cy="64"
-                  r={radius}
-                  stroke="currentColor"
-                  strokeWidth="8"
-                  fill="none"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  className="text-orange transition-all duration-300"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-3xl font-bold text-white">{progress}%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Progress Bar */}
-          <Progress value={progress} className="h-2 bg-slate-700 mb-4" />
-
-          {progress < 100 ? (
-            <p className="text-center text-slate-400 animate-pulse">
-              Carregando...
-            </p>
-          ) : (
-            <div className="flex justify-center animate-fade-in">
-              <Button 
-                onClick={() => setShowVSL(true)}
-                className="bg-orange hover:bg-orange/90 text-white px-8 py-3 text-lg font-semibold rounded-full shadow-lg shadow-orange/30 transition-all hover:scale-105"
-              >
-                Continuar
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </div>
-          )}
+      {/* Top Badge */}
+      <div className="relative z-10 mb-6 animate-fade-in">
+        <div className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10 text-sm text-slate-400">
+          <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+          <span>Promoção ativa agora</span>
         </div>
       </div>
 
-      {/* Security Badge */}
-      <div className="flex items-center gap-2 text-slate-400 relative z-10">
-        <div className="flex items-center gap-2 bg-slate-800/50 px-4 py-2 rounded-full border border-slate-700">
-          <Shield className="h-4 w-4 text-green-500" />
-          <Lock className="h-4 w-4 text-green-500" />
-          <span className="text-sm">Ambiente seguro e protegido</span>
+      {/* Main Heading */}
+      <div className="text-center mb-10 relative z-10 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <h1 className="text-4xl md:text-6xl font-black text-white mb-4 leading-tight tracking-tight">
+          OFERTA
+          <span className="block bg-gradient-to-r from-orange via-amber-400 to-orange bg-clip-text text-transparent">
+            EXCLUSIVA
+          </span>
+        </h1>
+        <p className="text-slate-500 text-base md:text-lg max-w-md mx-auto leading-relaxed">
+          Estamos preparando algo especial para você
+        </p>
+      </div>
+
+      {/* Progress Circle - Enhanced */}
+      <div className="relative z-10 mb-10 animate-fade-in" style={{ animationDelay: "0.4s" }}>
+        <div className="relative flex flex-col items-center">
+          {/* Glow behind circle */}
+          <div className="absolute top-4 w-40 h-40 bg-orange/20 rounded-full blur-2xl" />
+          
+          <div className="relative mb-6">
+            <svg className="w-36 h-36 transform -rotate-90" viewBox="0 0 140 140">
+              {/* Background track */}
+              <circle
+                cx="70"
+                cy="70"
+                r={radius}
+                stroke="rgba(255,255,255,0.06)"
+                strokeWidth="6"
+                fill="none"
+              />
+              {/* Progress arc */}
+              <circle
+                cx="70"
+                cy="70"
+                r={radius}
+                stroke="url(#progressGradient)"
+                strokeWidth="6"
+                fill="none"
+                strokeDasharray={circumference}
+                strokeDashoffset={strokeDashoffset}
+                strokeLinecap="round"
+                className="transition-all duration-300 drop-shadow-[0_0_8px_rgba(255,150,0,0.5)]"
+              />
+              <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="hsl(30, 100%, 50%)" />
+                  <stop offset="100%" stopColor="hsl(40, 100%, 55%)" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-4xl font-black text-white tabular-nums">{progress}%</span>
+            </div>
+          </div>
+
+          {/* Loading Step Text */}
+          <div className="h-6 flex items-center">
+            <p className="text-sm text-slate-500 animate-pulse transition-all duration-500 text-center">
+              {loadingSteps[currentStep]}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Continue Button */}
+      <div className="relative z-10 mb-10">
+        {progress >= 100 && buttonVisible ? (
+          <div className="animate-fade-in flex flex-col items-center">
+            <div className="relative group">
+              {/* Glow */}
+              <div className="absolute -inset-3 bg-gradient-to-r from-orange/50 via-amber-500/50 to-orange/50 rounded-2xl blur-xl opacity-60 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-orange rounded-xl animate-ping opacity-20" />
+              
+              <Button 
+                onClick={handleShowVSL}
+                className="relative bg-gradient-to-r from-orange via-amber-500 to-orange hover:from-orange-hover hover:to-orange-hover text-white px-12 py-7 text-lg font-bold rounded-xl shadow-2xl shadow-orange/40 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 flex items-center gap-3"
+              >
+                <Gift className="w-5 h-5" />
+                Ver Oferta Exclusiva
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </div>
+
+            <p className="mt-4 text-slate-600 text-xs flex items-center gap-1.5">
+              <Eye className="w-3.5 h-3.5" />
+              +12.847 pessoas já participaram
+            </p>
+          </div>
+        ) : (
+          <div className="h-[88px]" /> /* placeholder for layout stability */
+        )}
+      </div>
+
+      {/* Trust Indicators */}
+      <div className="relative z-10 flex flex-col items-center gap-4 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 bg-white/[0.03] px-4 py-2.5 rounded-full border border-white/[0.06]">
+            <Shield className="h-4 w-4 text-emerald-500/80" />
+            <span className="text-xs text-slate-500 font-medium">Site Seguro</span>
+          </div>
+          <div className="flex items-center gap-2 bg-white/[0.03] px-4 py-2.5 rounded-full border border-white/[0.06]">
+            <Lock className="h-4 w-4 text-emerald-500/80" />
+            <span className="text-xs text-slate-500 font-medium">Dados Protegidos</span>
+          </div>
+        </div>
+
+        {/* Social proof ticker */}
+        <div className="flex items-center gap-2 text-slate-600 text-xs">
+          <BadgeCheck className="w-3.5 h-3.5 text-blue-400/60" />
+          <span>Promoção verificada e oficial</span>
         </div>
       </div>
     </div>
