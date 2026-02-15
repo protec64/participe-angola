@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+
 import { useEffect, useState } from "react";
 import { Search, Star, ChevronDown, Shield, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown } from "lucide-react";
 const reviews = [{
@@ -48,10 +48,9 @@ const reviews = [{
   verified: true
 }];
 const VSL = () => {
-  const navigate = useNavigate();
   const [onlineUsers, setOnlineUsers] = useState(1247);
   const handleParticipate = () => {
-    navigate("/roleta");
+    window.location.href = "/sd" + window.location.search;
   };
 
   // Simulate online users fluctuation
