@@ -75,7 +75,7 @@ const ProductDetails = () => {
             {/* Image Gallery */}
             <div className="space-y-4">
               {/* Main Image */}
-              <div className="relative bg-white rounded-2xl p-8 aspect-square flex items-center justify-center border border-black/[0.04] shadow-sm overflow-hidden group">
+              <div className="relative bg-[#FAFAFA] rounded-2xl p-8 aspect-square flex items-center justify-center border border-black/[0.04] shadow-sm overflow-hidden group">
                 {/* Discount */}
                 <div className="absolute top-4 left-4 z-10">
                   <div className="bg-card-foreground text-white text-[10px] font-bold px-3 py-1.5 rounded-lg tracking-wide">

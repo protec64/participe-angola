@@ -168,7 +168,7 @@ const ProductCard = ({ product, onClick, index }: { product: Product; onClick: (
       style={{ animationDelay: `${index * 0.08}s` }}
     >
       {/* Image */}
-      <div className="relative bg-gradient-to-b from-[#f8f8f8] to-[#f0f0f0] p-8 h-56 flex items-center justify-center overflow-hidden">
+      <div className="relative bg-[#FAFAFA] p-8 h-56 flex items-center justify-center overflow-hidden">
         {/* Discount Badge */}
         <div className="absolute top-3 left-3 z-10">
           <div className="bg-card-foreground text-white text-[10px] font-bold px-2.5 py-1 rounded-md tracking-wide">
