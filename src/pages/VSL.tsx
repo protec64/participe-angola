@@ -1,6 +1,54 @@
 
-import { useEffect, useState, useRef } from "react";
-import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, Package, ArrowRight, Lock, Flame } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, Lock, Flame, Star, MessageCircle, ThumbsUp } from "lucide-react";
+
+const reviews = [
+  {
+    id: 1,
+    name: "Maria Silva",
+    location: "São Paulo, SP",
+    time: "há 2 horas",
+    text: "Gente, eu GIREI A ROLETA e caiu no smartphone!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, lacrado na caixa! Só paguei o frete!",
+    avatar: "https://randomuser.me/api/portraits/women/32.jpg",
+    likes: 47,
+  },
+  {
+    id: 2,
+    name: "Carlos Eduardo",
+    location: "Rio de Janeiro, RJ",
+    time: "há 5 horas",
+    text: "Fiz o quiz, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com nota fiscal. Minha esposa achou que era golpe, agora ela quer girar também kkk",
+    avatar: "https://randomuser.me/api/portraits/men/45.jpg",
+    likes: 83,
+  },
+  {
+    id: 3,
+    name: "Ana Beatriz",
+    location: "Belo Horizonte, MG",
+    time: "há 8 horas",
+    text: "Respondi o quiz da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no SMARTPHONE! 😱🎰 Chorei de emoção! Meu Redmi 15C chegou hoje!",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+    likes: 62,
+  },
+  {
+    id: 4,
+    name: "Pedro Henrique",
+    location: "Curitiba, PR",
+    time: "há 12 horas",
+    text: "Tentei a sorte na roleta depois do quiz... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio lacrado, original, com garantia de 1 ano!",
+    avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+    likes: 38,
+  },
+  {
+    id: 5,
+    name: "Juliana Costa",
+    location: "Salvador, BA",
+    time: "há 1 dia",
+    text: "A ROLETA PAROU NO PRÊMIO MÁXIMO! 🏆🎰 Smartphone Xiaomi original na minha mão! Já indiquei pra toda família girar também!",
+    avatar: "https://randomuser.me/api/portraits/women/28.jpg",
+    likes: 91,
+  },
+];
 
 const tickerItems = [
   "🔥 +7.632 ganhadores",
@@ -186,6 +234,93 @@ const VSL = () => {
           </div>
         </div>
       </main>
+
+      {/* Reviews Section */}
+      <section className="relative py-10 sm:py-16 border-t border-white/5">
+        <div className="max-w-2xl mx-auto px-3 sm:px-4">
+          {/* Section Header */}
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
+              <MessageCircle className="w-4 h-4 text-orange-400" />
+              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Depoimentos Verificados</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+              Quem participou, <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">aprovou</span>
+            </h2>
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <div className="flex gap-0.5">
+                {[1,2,3,4,5].map(s => (
+                  <Star key={s} className={`w-5 h-5 ${s <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"}`} />
+                ))}
+              </div>
+              <span className="text-white font-bold text-lg">4.9</span>
+              <span className="text-slate-500 text-sm">• 7.632 avaliações</span>
+            </div>
+          </div>
+
+          {/* Review Cards */}
+          <div className="space-y-3 sm:space-y-4">
+            {reviews.map((review) => (
+              <div
+                key={review.id}
+                className="relative bg-white/[0.03] backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-white/[0.06] hover:border-orange-500/20 transition-all duration-300"
+              >
+                {/* Header row */}
+                <div className="flex items-center gap-3 mb-3">
+                  <img
+                    src={review.avatar}
+                    alt={review.name}
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-orange-500/30"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-white text-sm sm:text-base truncate">{review.name}</span>
+                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                      <span>{review.location}</span>
+                      <span>•</span>
+                      <span>{review.time}</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-0.5 shrink-0">
+                    {[1,2,3,4,5].map(s => (
+                      <Star key={s} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Review text */}
+                <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">{review.text}</p>
+
+                {/* Footer */}
+                <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/5">
+                  <button className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-orange-400 transition-colors">
+                    <ThumbsUp className="w-3.5 h-3.5" />
+                    <span>{review.likes}</span>
+                  </button>
+                  <span className="text-xs text-emerald-500/70 flex items-center gap-1">
+                    <CheckCircle className="w-3 h-3" />
+                    Compra verificada
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Second CTA */}
+          <div className="text-center mt-8">
+            <button
+              onClick={handleParticipate}
+              className="group w-full max-w-sm mx-auto bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-sm sm:text-base px-8 py-4 sm:py-5 rounded-xl shadow-xl shadow-green-500/20 transform hover:scale-[1.02] transition-all duration-300 uppercase tracking-wider flex items-center justify-center gap-3"
+            >
+              <Gift className="w-5 h-5" />
+              <span>Quero Participar</span>
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Scrolling Ticker */}
       <div className="relative bg-slate-950 border-t border-white/5 py-3 overflow-hidden">
