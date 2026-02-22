@@ -142,9 +142,9 @@ const VSL = () => {
       </div>
 
       {/* Main Content */}
-      <main className="relative max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-8 md:py-12">
+      <main className="relative max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-5 md:py-8">
         {/* Official Badge */}
-        <div className="flex justify-center mb-4 sm:mb-6">
+        <div className="flex justify-center mb-3 sm:mb-4">
           <div className="group relative">
             <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity animate-pulse hidden sm:block" />
             <div className="relative inline-flex items-center gap-2 sm:gap-3 bg-slate-900/90 backdrop-blur-sm text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border border-orange-500/30">
@@ -162,7 +162,7 @@ const VSL = () => {
         </div>
 
         {/* Headline */}
-        <div className="text-center mb-4 sm:mb-6">
+        <div className="text-center mb-3 sm:mb-4">
           <h1 className="text-xl sm:text-2xl md:text-4xl font-black text-white leading-tight mb-2 sm:mb-3 px-2">
             Descubra Como Ganhar um{" "}
             <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-400 bg-clip-text text-transparent">
@@ -176,7 +176,7 @@ const VSL = () => {
         </div>
 
         {/* Video Player */}
-        <div className="relative mb-5 sm:mb-8">
+        <div className="relative mb-4 sm:mb-5">
           <div className="absolute -inset-3 sm:-inset-6 bg-gradient-to-r from-orange-500/20 via-amber-500/30 to-orange-500/20 rounded-2xl sm:rounded-3xl blur-xl sm:blur-2xl animate-pulse hidden sm:block" />
           <div className="absolute -inset-1.5 sm:-inset-3 bg-gradient-to-r from-orange-500/30 via-amber-500/40 to-orange-500/30 rounded-xl sm:rounded-2xl blur-lg sm:blur-xl hidden sm:block" />
           <div className="relative p-[2px] sm:p-[3px] rounded-xl sm:rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 shadow-xl sm:shadow-2xl shadow-orange-500/20">
@@ -191,7 +191,7 @@ const VSL = () => {
         </div>
 
         {/* Trust Badges Row */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5 sm:mb-8 max-w-lg mx-auto">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 sm:mb-5 max-w-lg mx-auto">
           {[
             { icon: <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />, label: "Original" },
             { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400" />, label: "Garantia" },
@@ -208,7 +208,7 @@ const VSL = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="text-center mb-6 sm:mb-10">
+        <div className="text-center mb-4 sm:mb-6">
           <button
             onClick={handleParticipate}
             className="group relative w-full max-w-md mx-auto bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-base sm:text-lg md:text-xl px-8 sm:px-14 py-5 sm:py-6 rounded-xl sm:rounded-2xl shadow-2xl shadow-green-500/30 transform hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wider flex items-center justify-center gap-3"
@@ -236,7 +236,7 @@ const VSL = () => {
       </main>
 
       {/* Reviews Section */}
-      <section className="relative py-10 sm:py-16 border-t border-white/5">
+      <section className="relative py-6 sm:py-10 border-t border-white/5">
         <div className="max-w-2xl mx-auto px-3 sm:px-4">
           {/* Section Header */}
           <div className="text-center mb-8">
