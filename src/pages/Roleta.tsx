@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Users, Clock, Flame, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
 
-const SPIN_DURATION = 4000;
+const SPIN_DURATION = 3500;
 
 const Roleta = () => {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -14,6 +14,7 @@ const Roleta = () => {
   const [lightPhase, setLightPhase] = useState(0);
   const [onlineUsers, setOnlineUsers] = useState(1247);
   const [countdown, setCountdown] = useState({ min: 9, sec: 47 });
+  const wheelRef = useRef<HTMLDivElement | null>(null);
   const animationRef = useRef<number | null>(null);
   const lastSegmentRef = useRef<number>(0);
   const tickAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -101,34 +102,44 @@ const Roleta = () => {
     return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current); };
   }, [isSpinning, rotation, playTick]);
 
+  const pendingResultRef = useRef<'win' | 'retry' | null>(null);
+
+  const showResult = useCallback(() => {
+    const result = pendingResultRef.current;
+    pendingResultRef.current = null;
+    if (!result) return;
+    setIsSpinning(false);
+    setSpinCount(prev => prev + 1);
+    if (result === 'retry') {
+      setIsShaking(true);
+      if (loseAudioRef.current) { loseAudioRef.current.currentTime = 0; loseAudioRef.current.play().catch(() => {}); }
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+      setTimeout(() => { setIsShaking(false); setShowRetryModal(true); }, 400);
+    } else {
+      setShowWinModal(true);
+      triggerConfetti();
+      if (winAudioRef.current) { winAudioRef.current.currentTime = 0; winAudioRef.current.play().catch(() => {}); }
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+  }, [triggerConfetti]);
+
   const handleSpin = () => {
     if (isSpinning || spinCount >= 3) return;
     setIsSpinning(true);
     lastSegmentRef.current = 0;
-    const spins = 10;
+    const spins = 8;
     const segmentAngle = 360 / 8;
     let targetSegment = spinCount === 0 ? 3 : spinCount === 1 ? 5 : 0;
+    pendingResultRef.current = spinCount < 2 ? 'retry' : 'win';
     const desiredFinalAngle = 360 - (targetSegment * segmentAngle + segmentAngle / 2);
     const currentAngle = rotation % 360;
     const additionalRotation = (desiredFinalAngle - currentAngle + 360) % 360;
     setRotation(rotation + spins * 360 + additionalRotation);
+
+    // Fallback timeout in case transitionend doesn't fire
     setTimeout(() => {
-      setIsSpinning(false);
-      setSpinCount(prev => prev + 1);
-      if (spinCount < 2) {
-        setIsShaking(true);
-        if (loseAudioRef.current) { loseAudioRef.current.currentTime = 0; loseAudioRef.current.play().catch(() => {}); }
-        if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]);
-        setTimeout(() => { setIsShaking(false); setShowRetryModal(true); }, 600);
-      } else {
-        setShowWinModal(true);
-        requestAnimationFrame(() => {
-          triggerConfetti();
-          if (winAudioRef.current) { winAudioRef.current.currentTime = 0; winAudioRef.current.play().catch(() => {}); }
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-        });
-      }
-    }, SPIN_DURATION);
+      if (pendingResultRef.current) showResult();
+    }, SPIN_DURATION + 500);
   };
 
   const handleRetry = () => setShowRetryModal(false);
@@ -315,11 +326,15 @@ const Roleta = () => {
                 {/* Wheel face */}
                 <div className="w-full h-full rounded-full overflow-hidden relative">
                   <div
+                    ref={wheelRef}
                     className="w-full h-full rounded-full"
+                    onTransitionEnd={() => {
+                      if (pendingResultRef.current) showResult();
+                    }}
                     style={{
                       transform: `rotate(${rotation}deg)`,
                       transition: isSpinning
-                        ? `transform ${SPIN_DURATION / 1000}s cubic-bezier(0.12, 0.60, 0.05, 1.0)`
+                        ? `transform ${SPIN_DURATION / 1000}s cubic-bezier(0.15, 0.60, 0.05, 1.0)`
                         : 'none',
                     }}
                   >
