@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Users, Clock, Flame, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
 
-const SPIN_DURATION = 4000;
+const SPIN_DURATION = 5000;
 
 const Roleta = () => {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -51,29 +51,29 @@ const Roleta = () => {
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(() => setLightPhase(prev => (prev + 1) % 3), 400);
+    const interval = setInterval(() => setLightPhase(prev => (prev + 1) % 3), 350);
     return () => clearInterval(interval);
   }, []);
 
   const segments = useMemo(() => [
-    { text: "XIAOMI", subtext: "GRÁTIS", colorA: "#FFD700", colorB: "#FFA000", icon: "🎁" },
-    { text: "75%", subtext: "OFF", colorA: "#8E24AA", colorB: "#6A1B9A", icon: "💎" },
-    { text: "50%", subtext: "OFF", colorA: "#E53935", colorB: "#C62828", icon: "🔥" },
-    { text: "TENTE", subtext: "DE NOVO", colorA: "#43A047", colorB: "#2E7D32", icon: "🔄", isRetry: true },
-    { text: "25%", subtext: "OFF", colorA: "#1E88E5", colorB: "#1565C0", icon: "⭐" },
-    { text: "TENTE", subtext: "DE NOVO", colorA: "#D81B60", colorB: "#AD1457", icon: "🔄", isRetry: true },
-    { text: "5%", subtext: "OFF", colorA: "#00ACC1", colorB: "#00838F", icon: "✨" },
-    { text: "TENTE", subtext: "DE NOVO", colorA: "#FB8C00", colorB: "#E65100", icon: "🔄", isRetry: true },
+    { text: "XIAOMI", subtext: "GRÁTIS", color1: "#FFD700", color2: "#B8860B", icon: "🎁" },
+    { text: "75%", subtext: "OFF", color1: "#9C27B0", color2: "#6A1B9A", icon: "💎" },
+    { text: "50%", subtext: "OFF", color1: "#F44336", color2: "#C62828", icon: "🔥" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#4CAF50", color2: "#2E7D32", icon: "🔄", isRetry: true },
+    { text: "25%", subtext: "OFF", color1: "#2196F3", color2: "#1565C0", icon: "⭐" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#E91E63", color2: "#AD1457", icon: "🔄", isRetry: true },
+    { text: "5%", subtext: "OFF", color1: "#00BCD4", color2: "#00838F", icon: "✨" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#FF9800", color2: "#E65100", icon: "🔄", isRetry: true },
   ], []);
 
   const triggerConfetti = useCallback(() => {
-    const end = Date.now() + 2000;
+    const end = Date.now() + 2500;
     const frame = () => {
-      confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
-      confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
+      confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
+      confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
       if (Date.now() < end) requestAnimationFrame(frame);
     };
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#FFD700', '#FF6B00', '#FFFFFF', '#FFA000'] });
+    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#FFD700', '#FF6B00', '#FFFFFF', '#FFA000'] });
     frame();
   }, []);
 
@@ -112,7 +112,7 @@ const Roleta = () => {
     if (isSpinning || spinCount >= 3) return;
     setIsSpinning(true);
     lastSegmentRef.current = 0;
-    const spins = 8;
+    const spins = 10;
     const segmentAngle = 360 / 8;
     let targetSegment = spinCount === 0 ? 3 : spinCount === 1 ? 5 : 0;
     const desiredFinalAngle = 360 - (targetSegment * segmentAngle + segmentAngle / 2);
@@ -141,195 +141,235 @@ const Roleta = () => {
     window.location.href = "/loja?premio=xiaomi" + (window.location.search ? "&" + window.location.search.substring(1) : "");
   };
 
-  const lights = useMemo(() => {
-    const result = [];
-    for (let i = 0; i < 28; i++) result.push({ angle: (i * 360) / 28, index: i });
-    return result;
-  }, []);
-
-  // Wheel size
-  const wheelSize = "w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] md:w-[420px] md:h-[420px]";
+  const NUM_LIGHTS = 32;
+  const lights = useMemo(() => Array.from({ length: NUM_LIGHTS }, (_, i) => ({ angle: (i * 360) / NUM_LIGHTS, index: i })), []);
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a] overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-[#060a14] overflow-hidden flex flex-col">
       <style>{`
         @keyframes shake {
           0%, 100% { transform: translateX(0) rotate(0); }
-          10% { transform: translateX(-10px) rotate(-2deg); }
-          20% { transform: translateX(10px) rotate(2deg); }
-          30% { transform: translateX(-10px) rotate(-2deg); }
-          40% { transform: translateX(10px) rotate(2deg); }
-          50% { transform: translateX(-8px) rotate(-1deg); }
-          60% { transform: translateX(8px) rotate(1deg); }
-          70% { transform: translateX(-6px) rotate(-1deg); }
-          80% { transform: translateX(6px) rotate(1deg); }
-          90% { transform: translateX(-4px) rotate(0); }
+          10% { transform: translateX(-8px) rotate(-1.5deg); }
+          20% { transform: translateX(8px) rotate(1.5deg); }
+          30% { transform: translateX(-7px) rotate(-1.5deg); }
+          40% { transform: translateX(7px) rotate(1.5deg); }
+          50% { transform: translateX(-5px) rotate(-1deg); }
+          60% { transform: translateX(5px) rotate(1deg); }
+          70% { transform: translateX(-3px) rotate(-0.5deg); }
+          80% { transform: translateX(3px) rotate(0.5deg); }
+          90% { transform: translateX(-1px) rotate(0); }
         }
-        @keyframes glow-breathe {
-          0%, 100% { opacity: 0.4; }
-          50% { opacity: 0.8; }
+        @keyframes breathe {
+          0%, 100% { opacity: 0.3; transform: scale(1); }
+          50% { opacity: 0.6; transform: scale(1.05); }
         }
-        @keyframes spin-hint {
+        @keyframes float {
           0%, 100% { transform: translate(-50%, -50%) scale(1); }
-          50% { transform: translate(-50%, -50%) scale(1.08); }
+          50% { transform: translate(-50%, -50%) scale(1.06); }
         }
-        @keyframes light-sweep {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+        @keyframes pointer-bounce {
+          0%, 100% { transform: translateX(-50%) translateY(0); }
+          50% { transform: translateX(-50%) translateY(3px); }
+        }
+        @keyframes ring-rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes modal-in {
+          from { opacity: 0; transform: scale(0.85) translateY(20px); }
+          to { opacity: 1; transform: scale(1) translateY(0); }
         }
       `}</style>
 
-      {/* Deep background with radial gradient */}
+      {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1a1040_0%,_#0a0e1a_70%)]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/8 rounded-full blur-[120px]" style={{ animation: 'glow-breathe 3s ease-in-out infinite' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-amber-400/5 rounded-full blur-[80px]" style={{ animation: 'glow-breathe 3s ease-in-out infinite 1.5s' }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0d1530_0%,_#060a14_70%)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-orange-600/[0.06] blur-[150px]" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-amber-500/[0.04] blur-[100px]" style={{ animation: 'breathe 4s ease-in-out infinite 2s' }} />
       </div>
 
       {/* Urgency Bar */}
-      <div className="relative bg-gradient-to-r from-orange-600 via-orange-500 to-orange-600 py-2 px-2 sm:px-4 shadow-lg shadow-orange-500/20 overflow-hidden z-10">
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.2)_50%,transparent_100%)] animate-[shimmer_2s_infinite]" />
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm relative">
-          <Flame className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
+      <div className="relative bg-gradient-to-r from-red-600 via-orange-500 to-red-600 py-2 px-3 shadow-lg shadow-red-500/20 overflow-hidden z-10">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] animate-[shimmer_2s_infinite]" />
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm relative">
+          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
           <span className="font-bold text-white">ÚLTIMA CHANCE!</span>
           <span className="text-white/90">Expira em</span>
-          <span className="bg-white text-orange-600 font-black px-1.5 py-0.5 rounded text-xs tabular-nums">
+          <span className="bg-white/95 text-red-600 font-black px-2 py-0.5 rounded text-xs tabular-nums shadow-sm">
             {String(countdown.min).padStart(2, '0')}:{String(countdown.sec).padStart(2, '0')}
           </span>
-          <Flame className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
+          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
         </div>
       </div>
 
       {/* Live Counter */}
-      <div className="relative bg-[#111827]/90 py-2 px-2 sm:px-4 border-b border-white/5 z-10 backdrop-blur-sm">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm">
-          <div className="flex items-center gap-1.5">
+      <div className="relative bg-black/40 py-2 px-3 border-b border-white/[0.04] z-10 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm">
+          <div className="flex items-center gap-2">
             <div className="relative">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-ping absolute" />
-              <div className="w-2 h-2 bg-green-500 rounded-full relative" />
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-ping absolute" />
+              <div className="w-2 h-2 bg-emerald-400 rounded-full relative" />
             </div>
-            <Users className="w-3.5 h-3.5 text-green-400" />
-            <span className="font-semibold text-white">{onlineUsers.toLocaleString()}</span>
-            <span className="text-slate-400 hidden sm:inline">jogando agora</span>
+            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="font-bold text-white tabular-nums">{onlineUsers.toLocaleString()}</span>
+            <span className="text-white/40 hidden sm:inline">jogando</span>
           </div>
-          <div className="h-3 w-px bg-slate-700" />
-          <div className="flex items-center gap-1.5 text-orange-400">
+          <div className="h-3 w-px bg-white/10" />
+          <div className="flex items-center gap-1.5 text-amber-400">
             <Trophy className="w-3.5 h-3.5" />
-            <span className="font-medium">7.632 ganhadores</span>
+            <span className="font-semibold">7.632 ganhadores</span>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-4 sm:py-6 relative z-10">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-3 sm:py-6 relative z-10">
         {/* Title */}
-        <div className="text-center mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-orange-500/20 rounded-full px-4 py-1.5 mb-2 backdrop-blur-sm">
+        <div className="text-center mb-3 sm:mb-5">
+          <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-amber-500/20 rounded-full px-4 py-1.5 mb-2 backdrop-blur-sm">
             <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-orange-300 text-xs font-semibold">Promoção Oficial Xiaomi</span>
+            <span className="text-amber-300/90 text-[11px] font-semibold uppercase tracking-wider">Promoção Oficial Xiaomi</span>
           </div>
-          <h1 className="text-lg sm:text-xl md:text-2xl font-black text-white leading-tight mb-1">
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-white leading-tight mb-1">
             Gire a Roleta e{" "}
-            <span className="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text text-transparent drop-shadow-sm">
               Ganhe Prêmios!
             </span>
           </h1>
-          <p className="text-slate-500 text-xs font-light">
+          <p className="text-white/30 text-xs">
             {3 - spinCount} {3 - spinCount === 1 ? 'tentativa restante' : 'tentativas restantes'}
           </p>
         </div>
 
-        {/* ===== REALISTIC ROULETTE ===== */}
+        {/* ===== ULTRA REALISTIC ROULETTE ===== */}
         <div
-          className={`relative ${wheelSize}`}
+          className="relative w-[310px] h-[310px] sm:w-[370px] sm:h-[370px] md:w-[430px] md:h-[430px]"
           style={{ animation: isShaking ? 'shake 0.6s ease-in-out' : 'none' }}
         >
-          {/* Deep shadow under wheel */}
-          <div className="absolute inset-6 rounded-full bg-black/60 blur-2xl translate-y-4" />
+          {/* Deep shadow underneath */}
+          <div className="absolute inset-8 rounded-full bg-black/70 blur-3xl translate-y-6" />
 
-          {/* Outer LED ring */}
+          {/* Rotating ambient glow ring */}
+          <div
+            className="absolute -inset-4 rounded-full opacity-30"
+            style={{
+              background: 'conic-gradient(from 0deg, transparent, rgba(255,180,0,0.3), transparent, rgba(255,140,0,0.2), transparent)',
+              animation: 'ring-rotate 8s linear infinite',
+              filter: 'blur(20px)',
+            }}
+          />
+
+          {/* Outer LED bulb ring */}
           <div className="absolute inset-0">
             {lights.map(({ angle, index }) => {
               const phase = (index + lightPhase) % 3;
-              const colors = ['bg-amber-300', 'bg-orange-400', 'bg-yellow-200'];
-              const glows = [
-                'shadow-[0_0_8px_3px_rgba(251,191,36,0.9)]',
-                'shadow-[0_0_6px_2px_rgba(251,146,60,0.7)]',
-                'shadow-[0_0_4px_2px_rgba(254,240,138,0.5)]',
-              ];
+              const isLit = phase === 0;
+              const r = 50;
+              const rad = (angle - 90) * Math.PI / 180;
+              const x = 50 + r * Math.cos(rad);
+              const y = 50 + r * Math.sin(rad);
               return (
                 <div
                   key={index}
-                  className={`absolute w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-full transition-all duration-300 ${colors[phase]} ${glows[phase]}`}
+                  className="absolute rounded-full transition-all duration-200"
                   style={{
-                    left: '50%',
-                    top: '50%',
-                    transform: `rotate(${angle}deg) translateY(-155px) translateX(-50%)`,
+                    width: '8px',
+                    height: '8px',
+                    left: `${x}%`,
+                    top: `${y}%`,
+                    transform: 'translate(-50%, -50%)',
+                    background: isLit
+                      ? 'radial-gradient(circle, #fffbe0 20%, #ffd700 60%, #b8860b 100%)'
+                      : 'radial-gradient(circle, #554420 30%, #2a2010 100%)',
+                    boxShadow: isLit
+                      ? '0 0 10px 4px rgba(255,215,0,0.7), 0 0 20px 6px rgba(255,180,0,0.3), inset 0 -1px 2px rgba(0,0,0,0.3)'
+                      : 'inset 0 1px 2px rgba(0,0,0,0.5), 0 0 3px rgba(255,215,0,0.05)',
                   }}
                 />
               );
             })}
           </div>
 
-          {/* Metallic outer bezel - 3D effect */}
+          {/* Chrome outer ring */}
           <div
-            className="absolute inset-2 sm:inset-3 rounded-full"
+            className="absolute inset-3 sm:inset-4 rounded-full"
             style={{
-              background: 'conic-gradient(from 0deg, #b8860b, #ffd700, #daa520, #b8860b, #ffd700, #daa520, #b8860b)',
-              boxShadow: '0 0 40px rgba(255,215,0,0.3), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.4)',
+              background: 'conic-gradient(from 0deg, #c9a84c, #f5e6a3, #c9a84c, #8b6914, #c9a84c, #f5e6a3, #c9a84c, #8b6914, #c9a84c)',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.6), 0 0 60px rgba(255,215,0,0.15), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -2px 6px rgba(0,0,0,0.5)',
+              padding: '4px',
             }}
           >
-            {/* Dark inner bezel */}
+            {/* Dark channel between rings */}
             <div
-              className="absolute inset-[5px] sm:inset-[6px] rounded-full"
+              className="w-full h-full rounded-full"
               style={{
-                background: 'linear-gradient(145deg, #1e1e2e, #0f0f1a)',
-                boxShadow: 'inset 0 3px 8px rgba(0,0,0,0.8), inset 0 -1px 3px rgba(255,215,0,0.15)',
+                background: 'linear-gradient(160deg, #1a1a2e 0%, #0d0d1a 100%)',
+                boxShadow: 'inset 0 4px 12px rgba(0,0,0,0.9), inset 0 -2px 6px rgba(255,215,0,0.08)',
+                padding: '4px',
               }}
             >
-              {/* Inner metallic ring */}
+              {/* Inner chrome ring */}
               <div
-                className="absolute inset-[4px] sm:inset-[5px] rounded-full"
+                className="w-full h-full rounded-full"
                 style={{
-                  background: 'conic-gradient(from 45deg, #8B7536, #C5A03F, #E8C84A, #C5A03F, #8B7536, #C5A03F, #E8C84A, #C5A03F)',
-                  boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.2)',
+                  background: 'conic-gradient(from 90deg, #a88734, #d4af37, #f5e6a3, #d4af37, #a88734, #d4af37, #f5e6a3, #d4af37)',
+                  boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.3), inset 0 -1px 3px rgba(0,0,0,0.4)',
+                  padding: '3px',
                 }}
               >
-                {/* Wheel container */}
-                <div className="absolute inset-[3px] sm:inset-[4px] rounded-full overflow-hidden">
+                {/* Wheel face */}
+                <div className="w-full h-full rounded-full overflow-hidden relative">
                   <div
                     className="w-full h-full rounded-full"
                     style={{
                       transform: `rotate(${rotation}deg)`,
                       transition: isSpinning
-                        ? `transform ${SPIN_DURATION / 1000}s cubic-bezier(0.15, 0.60, 0.07, 1.0)`
+                        ? `transform ${SPIN_DURATION / 1000}s cubic-bezier(0.12, 0.60, 0.05, 1.0)`
                         : 'none',
                     }}
                   >
-                    <svg viewBox="0 0 200 200" className="w-full h-full">
+                    <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-lg">
                       <defs>
-                        {segments.map((seg, i) => {
-                          const id = `seg-grad-${i}`;
-                          const angle = (i * 45 - 90 + 22.5) * Math.PI / 180;
-                          return (
-                            <radialGradient key={id} id={id} cx="50%" cy="50%" r="50%">
-                              <stop offset="0%" stopColor={seg.colorA} stopOpacity="0.9" />
-                              <stop offset="60%" stopColor={seg.colorA} stopOpacity="1" />
-                              <stop offset="100%" stopColor={seg.colorB} stopOpacity="1" />
-                            </radialGradient>
-                          );
-                        })}
-                        {/* Glossy overlay */}
-                        <radialGradient id="gloss" cx="40%" cy="35%" r="60%">
-                          <stop offset="0%" stopColor="white" stopOpacity="0.15" />
-                          <stop offset="100%" stopColor="white" stopOpacity="0" />
+                        {segments.map((seg, i) => (
+                          <linearGradient key={`lg-${i}`} id={`seg-lg-${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor={seg.color1} />
+                            <stop offset="100%" stopColor={seg.color2} />
+                          </linearGradient>
+                        ))}
+                        <radialGradient id="wheel-gloss" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stopColor="white" stopOpacity="0.18" />
+                          <stop offset="50%" stopColor="white" stopOpacity="0.03" />
+                          <stop offset="100%" stopColor="black" stopOpacity="0.15" />
                         </radialGradient>
-                        {/* Center shadow */}
-                        <radialGradient id="center-shadow" cx="50%" cy="50%" r="50%">
-                          <stop offset="70%" stopColor="black" stopOpacity="0" />
-                          <stop offset="100%" stopColor="black" stopOpacity="0.25" />
+                        <radialGradient id="wheel-vignette" cx="50%" cy="50%" r="50%">
+                          <stop offset="60%" stopColor="black" stopOpacity="0" />
+                          <stop offset="95%" stopColor="black" stopOpacity="0.35" />
                         </radialGradient>
+                        <filter id="inner-shadow">
+                          <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
+                          <feOffset dx="0" dy="1" />
+                          <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" />
+                          <feFlood floodColor="#000" floodOpacity="0.4" />
+                          <feComposite in2="SourceGraphic" operator="in" />
+                          <feBlend in="SourceGraphic" mode="normal" />
+                        </filter>
                       </defs>
+
+                      {/* Divider lines (below segments for depth) */}
+                      {segments.map((_, i) => {
+                        const a = (i * 45 - 90) * Math.PI / 180;
+                        return (
+                          <line
+                            key={`div-${i}`}
+                            x1={100 + 18 * Math.cos(a)}
+                            y1={100 + 18 * Math.sin(a)}
+                            x2={100 + 98 * Math.cos(a)}
+                            y2={100 + 98 * Math.sin(a)}
+                            stroke="rgba(0,0,0,0.5)"
+                            strokeWidth="1.2"
+                          />
+                        );
+                      })}
 
                       {segments.map((seg, i) => {
                         const segAngle = 45;
@@ -337,53 +377,55 @@ const Roleta = () => {
                         const endA = startA + segAngle;
                         const sRad = (startA * Math.PI) / 180;
                         const eRad = (endA * Math.PI) / 180;
-                        const r = 100;
+                        const r = 98;
+                        const ir = 18;
                         const x1 = 100 + r * Math.cos(sRad);
                         const y1 = 100 + r * Math.sin(sRad);
                         const x2 = 100 + r * Math.cos(eRad);
                         const y2 = 100 + r * Math.sin(eRad);
-                        const path = `M 100 100 L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`;
+                        const ix1 = 100 + ir * Math.cos(eRad);
+                        const iy1 = 100 + ir * Math.sin(eRad);
+                        const ix2 = 100 + ir * Math.cos(sRad);
+                        const iy2 = 100 + ir * Math.sin(sRad);
+                        const path = `M ${ix2} ${iy2} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} L ${ix1} ${iy1} A ${ir} ${ir} 0 0 0 ${ix2} ${iy2} Z`;
                         const midA = startA + segAngle / 2;
                         const midRad = (midA * Math.PI) / 180;
-                        const tR = 62;
+                        const tR = 58;
                         const tX = 100 + tR * Math.cos(midRad);
                         const tY = 100 + tR * Math.sin(midRad);
-                        const iconR = 78;
+                        const iconR = 80;
                         const iX = 100 + iconR * Math.cos(midRad);
                         const iY = 100 + iconR * Math.sin(midRad);
 
                         return (
                           <g key={i}>
-                            <path d={path} fill={`url(#seg-grad-${i})`} stroke="rgba(0,0,0,0.4)" strokeWidth="0.5" />
-                            {/* Segment highlight line */}
-                            <line
-                              x1={100 + 20 * Math.cos(sRad)} y1={100 + 20 * Math.sin(sRad)}
-                              x2={x1} y2={y1}
-                              stroke="rgba(255,255,255,0.08)" strokeWidth="0.5"
-                            />
+                            <path d={path} fill={`url(#seg-lg-${i})`} />
+                            {/* Highlight on top edge of segment */}
+                            <path d={path} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="0.5" />
                             {/* Icon */}
                             <text
                               x={iX} y={iY}
                               textAnchor="middle" dominantBaseline="central"
-                              fontSize="10"
+                              fontSize="11"
                               transform={`rotate(${midA + 90}, ${iX}, ${iY})`}
                             >
                               {seg.icon}
                             </text>
-                            {/* Main text */}
+                            {/* Text */}
                             <g transform={`translate(${tX}, ${tY}) rotate(${midA + 90})`}>
                               <text
                                 textAnchor="middle" fill="#FFFFFF" fontWeight="900"
-                                fontSize={seg.isRetry ? "7.5" : "11"}
-                                dy="-2"
-                                style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.7))' }}
+                                fontSize={seg.isRetry ? "7" : "12"}
+                                dy="-2.5"
+                                style={{ filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.8))' }}
+                                letterSpacing="0.5"
                               >
                                 {seg.text}
                               </text>
                               <text
-                                textAnchor="middle" fill="rgba(255,255,255,0.85)" fontWeight="700"
-                                fontSize="6.5" dy="6.5"
-                                style={{ filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.5))' }}
+                                textAnchor="middle" fill="rgba(255,255,255,0.8)" fontWeight="700"
+                                fontSize="6" dy="6"
+                                style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.6))' }}
                               >
                                 {seg.subtext}
                               </text>
@@ -392,59 +434,92 @@ const Roleta = () => {
                         );
                       })}
 
+                      {/* Divider lines on top (subtle gold) */}
+                      {segments.map((_, i) => {
+                        const a = (i * 45 - 90) * Math.PI / 180;
+                        return (
+                          <line
+                            key={`divtop-${i}`}
+                            x1={100 + 19 * Math.cos(a)}
+                            y1={100 + 19 * Math.sin(a)}
+                            x2={100 + 97 * Math.cos(a)}
+                            y2={100 + 97 * Math.sin(a)}
+                            stroke="rgba(255,215,0,0.15)"
+                            strokeWidth="0.5"
+                          />
+                        );
+                      })}
+
                       {/* Glossy overlay */}
-                      <circle cx="100" cy="100" r="99" fill="url(#gloss)" />
-                      {/* Edge vignette */}
-                      <circle cx="100" cy="100" r="99" fill="url(#center-shadow)" />
+                      <circle cx="100" cy="100" r="97" fill="url(#wheel-gloss)" />
+                      {/* Edge vignette for depth */}
+                      <circle cx="100" cy="100" r="97" fill="url(#wheel-vignette)" />
                     </svg>
                   </div>
+
+                  {/* Spinning light reflection */}
+                  <div
+                    className="absolute inset-0 rounded-full pointer-events-none"
+                    style={{
+                      background: 'conic-gradient(from 200deg, transparent 0%, rgba(255,255,255,0.06) 10%, transparent 20%)',
+                    }}
+                  />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Center button - premium 3D */}
+          {/* Center hub - 3D metallic button */}
           <div
             onClick={handleSpin}
             className={`absolute top-1/2 left-1/2 z-20 ${
               isSpinning || spinCount >= 3 ? 'cursor-not-allowed' : 'cursor-pointer'
             }`}
             style={{
-              width: '80px', height: '80px',
+              width: '86px', height: '86px',
               transform: 'translate(-50%, -50%)',
-              animation: !isSpinning && spinCount < 3 ? 'spin-hint 2s ease-in-out infinite' : undefined,
+              animation: !isSpinning && spinCount < 3 ? 'float 2.5s ease-in-out infinite' : undefined,
             }}
           >
-            {/* Pulse rings */}
+            {/* Pulse effect */}
             {!isSpinning && spinCount < 3 && (
               <>
-                <div className="absolute inset-0 rounded-full bg-orange-500/30 animate-ping" />
-                <div className="absolute -inset-3 rounded-full bg-orange-500/15 animate-pulse" />
+                <div className="absolute inset-0 rounded-full bg-orange-500/25 animate-ping" />
+                <div className="absolute -inset-4 rounded-full bg-orange-400/10 animate-pulse" />
               </>
             )}
-            {/* Metallic bezel */}
+            {/* Outer chrome bezel */}
             <div
               className="relative w-full h-full rounded-full"
               style={{
-                background: 'conic-gradient(from 0deg, #ffd700, #daa520, #b8860b, #ffd700, #daa520, #b8860b)',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.3), inset 0 1px 2px rgba(255,255,255,0.3)',
+                background: 'conic-gradient(from 0deg, #c9a84c, #f5e6a3, #c9a84c, #8b6914, #c9a84c, #f5e6a3, #c9a84c, #8b6914)',
+                boxShadow: '0 6px 20px rgba(0,0,0,0.6), 0 0 30px rgba(255,215,0,0.2), inset 0 1px 3px rgba(255,255,255,0.4)',
               }}
             >
+              {/* Dark inset ring */}
               <div
-                className="absolute inset-[3px] rounded-full flex items-center justify-center"
+                className="absolute inset-[3px] rounded-full"
                 style={{
-                  background: 'linear-gradient(145deg, #2a1f0a, #1a1205)',
-                  boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.6), inset 0 -1px 3px rgba(255,215,0,0.1)',
+                  background: 'linear-gradient(150deg, #1a1520, #0a0a14)',
+                  boxShadow: 'inset 0 3px 8px rgba(0,0,0,0.8), inset 0 -1px 4px rgba(255,215,0,0.08)',
                 }}
               >
+                {/* Inner button face */}
                 <div
-                  className="w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-full flex items-center justify-center"
+                  className="absolute inset-[4px] rounded-full flex items-center justify-center"
                   style={{
-                    background: `radial-gradient(circle at 40% 35%, #ff8c00, #e65100)`,
-                    boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -2px 4px rgba(0,0,0,0.3), 0 2px 8px rgba(255,140,0,0.4)',
+                    background: 'radial-gradient(circle at 40% 30%, #ff9500, #e65100, #b33d00)',
+                    boxShadow: 'inset 0 3px 6px rgba(255,255,255,0.3), inset 0 -3px 8px rgba(0,0,0,0.4), 0 2px 10px rgba(255,140,0,0.5)',
                   }}
                 >
-                  <span className="text-white font-black text-xs sm:text-sm tracking-widest drop-shadow-lg">
+                  {/* Glossy highlight */}
+                  <div
+                    className="absolute top-[3px] left-[12%] right-[12%] h-[35%] rounded-full"
+                    style={{
+                      background: 'linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0))',
+                    }}
+                  />
+                  <span className="relative text-white font-black text-sm sm:text-base tracking-[0.2em] drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
                     {isSpinning ? "..." : "GIRE"}
                   </span>
                 </div>
@@ -452,23 +527,35 @@ const Roleta = () => {
             </div>
           </div>
 
-          {/* Premium pointer */}
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-30">
-            <svg width="44" height="50" viewBox="0 0 44 50" className="drop-shadow-2xl">
+          {/* Premium pointer with 3D effect */}
+          <div className="absolute -top-2 left-1/2 z-30" style={{ animation: !isSpinning ? 'pointer-bounce 1.5s ease-in-out infinite' : undefined, transform: 'translateX(-50%)' }}>
+            <svg width="48" height="56" viewBox="0 0 48 56" className="drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
               <defs>
-                <linearGradient id="pointer-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#FFD700" />
-                  <stop offset="40%" stopColor="#FFA000" />
+                <linearGradient id="ptr-face" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#FFE082" />
+                  <stop offset="30%" stopColor="#FFD700" />
+                  <stop offset="70%" stopColor="#F9A825" />
                   <stop offset="100%" stopColor="#E65100" />
                 </linearGradient>
-                <linearGradient id="pointer-shine" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="white" stopOpacity="0.4" />
+                <linearGradient id="ptr-shine" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stopColor="white" stopOpacity="0.5" />
                   <stop offset="100%" stopColor="white" stopOpacity="0" />
                 </linearGradient>
+                <linearGradient id="ptr-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#8B6914" />
+                  <stop offset="50%" stopColor="#B8860B" />
+                  <stop offset="100%" stopColor="#8B6914" />
+                </linearGradient>
               </defs>
-              <path d="M22 50 L4 8 Q2 2 8 2 L36 2 Q42 2 40 8 Z" fill="url(#pointer-grad)" stroke="#8B6914" strokeWidth="1" />
-              <path d="M22 46 L8 10 Q7 6 10 6 L22 6 Z" fill="url(#pointer-shine)" />
-              <circle cx="22" cy="8" r="3" fill="#fff" opacity="0.5" />
+              {/* Shadow */}
+              <path d="M24 54 L6 12 Q3 4 10 4 L38 4 Q45 4 42 12 Z" fill="black" opacity="0.3" transform="translate(1, 2)" />
+              {/* Main body */}
+              <path d="M24 54 L6 12 Q3 4 10 4 L38 4 Q45 4 42 12 Z" fill="url(#ptr-face)" stroke="url(#ptr-edge)" strokeWidth="1.5" />
+              {/* Shine */}
+              <path d="M24 50 L10 14 Q8 8 13 8 L24 8 Z" fill="url(#ptr-shine)" />
+              {/* Top jewel */}
+              <circle cx="24" cy="10" r="4" fill="#fff" opacity="0.3" />
+              <circle cx="24" cy="10" r="2.5" fill="#FFE082" opacity="0.6" />
             </svg>
           </div>
         </div>
@@ -477,15 +564,15 @@ const Roleta = () => {
         <button
           onClick={handleSpin}
           disabled={isSpinning || spinCount >= 3}
-          className={`relative mt-5 sm:mt-7 w-full max-w-xs sm:max-w-sm px-8 py-4 sm:py-5 text-base sm:text-lg font-black text-white rounded-2xl transition-all shadow-2xl transform uppercase tracking-wider ${
+          className={`relative mt-4 sm:mt-6 w-full max-w-xs sm:max-w-sm px-8 py-4 sm:py-5 text-base sm:text-lg font-black text-white rounded-2xl transition-all duration-300 shadow-2xl uppercase tracking-wider ${
             isSpinning || spinCount >= 3
-              ? "bg-slate-700/80 cursor-not-allowed scale-95"
+              ? "bg-slate-700/60 cursor-not-allowed opacity-70"
               : "bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 hover:scale-[1.03] active:scale-95"
           }`}
           style={{
             boxShadow: isSpinning || spinCount >= 3
               ? 'none'
-              : '0 0 30px rgba(16,185,129,0.3), 0 10px 30px -5px rgba(16,185,129,0.4)',
+              : '0 0 40px rgba(16,185,129,0.25), 0 12px 35px -8px rgba(16,185,129,0.4)',
           }}
         >
           {isSpinning ? (
@@ -504,29 +591,29 @@ const Roleta = () => {
             <span className="flex items-center justify-center gap-2"><Zap className="w-5 h-5" /> GIRAR AGORA</span>
           )}
           {!isSpinning && spinCount < 3 && (
-            <div className="absolute inset-0 rounded-2xl animate-ping opacity-15 pointer-events-none bg-emerald-500" />
+            <div className="absolute inset-0 rounded-2xl animate-ping opacity-10 pointer-events-none bg-emerald-400" />
           )}
         </button>
 
         {/* Trust */}
-        <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-slate-600">
+        <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-white/25">
           <div className="flex items-center gap-1"><Shield className="w-3 h-3" /><span>100% Seguro</span></div>
-          <div className="h-3 w-px bg-slate-800" />
+          <div className="h-3 w-px bg-white/10" />
           <div className="flex items-center gap-1"><CheckCircle className="w-3 h-3" /><span>Promoção Oficial</span></div>
         </div>
 
         {/* Recent winners */}
-        <div className="mt-5 w-full max-w-sm">
-          <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-3 space-y-2 backdrop-blur-sm">
+        <div className="mt-4 w-full max-w-sm">
+          <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 space-y-2 backdrop-blur-sm">
             {[
               { name: "Maria S.", city: "SP", time: "agora" },
               { name: "Carlos E.", city: "RJ", time: "2 min" },
               { name: "Ana B.", city: "MG", time: "5 min" },
             ].map((w, i) => (
               <div key={i} className="flex items-center gap-2 text-xs">
-                <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-                <span className="text-slate-500">
-                  <span className="text-slate-300 font-medium">{w.name}</span> de {w.city} ganhou há <span className="text-orange-400">{w.time}</span>
+                <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                <span className="text-white/30">
+                  <span className="text-white/60 font-medium">{w.name}</span> de {w.city} ganhou há <span className="text-amber-400/80">{w.time}</span>
                 </span>
               </div>
             ))}
@@ -536,23 +623,26 @@ const Roleta = () => {
 
       {/* Retry Modal */}
       {showRetryModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-b from-[#1a1f35] to-[#0f1225] rounded-2xl sm:rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-orange-500/15 shadow-[0_0_80px_rgba(249,115,22,0.1)] animate-scale-in">
+        <div className="fixed inset-0 bg-black/90 backdrop-blur-lg flex items-center justify-center z-50 p-4">
+          <div
+            className="bg-gradient-to-b from-[#161b30] to-[#0c0f1e] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-white/[0.06] shadow-[0_0_100px_rgba(0,0,0,0.5)]"
+            style={{ animation: 'modal-in 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
+          >
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-orange-500/10 flex items-center justify-center border border-orange-500/15">
                 <span className="text-4xl">😢</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white mb-1">QUE PENA!</h2>
-              <p className="text-orange-400 text-base font-semibold mb-4">Caiu em "Tente Novamente"</p>
-              <div className="bg-white/[0.03] rounded-xl p-4 mb-6 border border-white/[0.05]">
-                <p className="text-slate-300 text-sm">
+              <p className="text-orange-400 text-sm font-semibold mb-4">Caiu em "Tente Novamente"</p>
+              <div className="bg-white/[0.03] rounded-xl p-4 mb-5 border border-white/[0.04]">
+                <p className="text-white/60 text-sm">
                   Você ainda tem <span className="text-amber-400 font-bold">{3 - spinCount} {3 - spinCount === 1 ? 'chance' : 'chances'}</span> de ganhar!
                 </p>
               </div>
-              <button onClick={handleRetry} className="w-full py-4 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-green-500/20 uppercase tracking-wider hover:scale-[1.02]">
+              <button onClick={handleRetry} className="w-full py-4 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-green-500/15 uppercase tracking-wider hover:scale-[1.02] active:scale-95">
                 🍀 GIRAR NOVAMENTE
               </button>
-              <p className="mt-3 text-slate-600 text-xs flex items-center justify-center gap-1">
+              <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
                 <Clock className="w-3 h-3" />Suas chances expiram em breve
               </p>
             </div>
@@ -562,26 +652,29 @@ const Roleta = () => {
 
       {/* Win Modal */}
       {showWinModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-b from-[#1a1f35] to-[#0f1225] rounded-2xl sm:rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-amber-500/20 shadow-[0_0_80px_rgba(245,158,11,0.15)] animate-scale-in">
+        <div className="fixed inset-0 bg-black/90 backdrop-blur-lg flex items-center justify-center z-50 p-4">
+          <div
+            className="bg-gradient-to-b from-[#1a1c35] to-[#0c0f1e] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-amber-500/15 shadow-[0_0_100px_rgba(245,158,11,0.08)]"
+            style={{ animation: 'modal-in 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
+          >
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/15">
                 <Trophy className="w-8 h-8 text-amber-400" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white mb-1">PARABÉNS!</h2>
-              <p className="text-amber-400 text-base font-semibold mb-2">Você ganhou um Xiaomi GRÁTIS!</p>
+              <p className="text-amber-400 text-sm font-semibold mb-2">Você ganhou um Xiaomi GRÁTIS!</p>
               <div className="flex justify-center gap-0.5 mb-4">
                 {[1,2,3,4,5].map(s => <Star key={s} className="w-5 h-5 text-amber-400 fill-amber-400" />)}
               </div>
-              <div className="bg-white/[0.03] rounded-xl p-4 mb-6 border border-white/[0.05]">
-                <p className="text-slate-300 text-sm">
+              <div className="bg-white/[0.03] rounded-xl p-4 mb-5 border border-white/[0.04]">
+                <p className="text-white/60 text-sm">
                   Complete o cadastro para <span className="text-amber-400 font-bold">confirmar seu prêmio</span> e receber seu smartphone.
                 </p>
               </div>
-              <button onClick={handleContinue} className="group w-full py-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-orange-500/20 uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.02]">
+              <button onClick={handleContinue} className="group w-full py-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-orange-500/15 uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95">
                 <Gift className="w-5 h-5" /> RESGATAR MEU PRÊMIO
               </button>
-              <p className="mt-3 text-slate-600 text-xs flex items-center justify-center gap-1">
+              <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
                 <Clock className="w-3 h-3" />Oferta expira em 10 minutos
               </p>
             </div>
