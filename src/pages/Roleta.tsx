@@ -11,7 +11,6 @@ const Roleta = () => {
   const [showWinModal, setShowWinModal] = useState(false);
   const [showRetryModal, setShowRetryModal] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  const [lightPhase, setLightPhase] = useState(0);
   const [onlineUsers, setOnlineUsers] = useState(1247);
   const [countdown, setCountdown] = useState({ min: 9, sec: 47 });
   const wheelRef = useRef<HTMLDivElement | null>(null);
@@ -51,10 +50,6 @@ const Roleta = () => {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => setLightPhase(prev => (prev + 1) % 3), 350);
-    return () => clearInterval(interval);
-  }, []);
 
   const segments = useMemo(() => [
     { text: "XIAOMI", subtext: "GRÁTIS", color1: "#FFD700", color2: "#B8860B", icon: "🎁" },
@@ -147,7 +142,7 @@ const Roleta = () => {
     window.location.href = "/loja?premio=xiaomi" + (window.location.search ? "&" + window.location.search.substring(1) : "");
   };
 
-  const NUM_LIGHTS = 32;
+  const NUM_LIGHTS = 16;
   const lights = useMemo(() => Array.from({ length: NUM_LIGHTS }, (_, i) => ({ angle: (i * 360) / NUM_LIGHTS, index: i })), []);
 
   return (
@@ -187,11 +182,9 @@ const Roleta = () => {
         }
       `}</style>
 
-      {/* Ambient background */}
+      {/* Ambient background - simplified for mobile */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0d1530_0%,_#060a14_70%)]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-orange-600/[0.06] blur-[150px]" style={{ animation: 'breathe 4s ease-in-out infinite' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-amber-500/[0.04] blur-[100px]" style={{ animation: 'breathe 4s ease-in-out infinite 2s' }} />
       </div>
 
       {/* Urgency Bar */}
@@ -209,7 +202,7 @@ const Roleta = () => {
       </div>
 
       {/* Live Counter */}
-      <div className="relative bg-black/40 py-2 px-3 border-b border-white/[0.04] z-10 backdrop-blur-md">
+      <div className="relative bg-black/60 py-2 px-3 border-b border-white/[0.04] z-10">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm">
           <div className="flex items-center gap-2">
             <div className="relative">
@@ -255,21 +248,11 @@ const Roleta = () => {
           {/* Deep shadow underneath */}
           <div className="absolute inset-8 rounded-full bg-black/70 blur-3xl translate-y-6" />
 
-          {/* Rotating ambient glow ring */}
-          <div
-            className="absolute -inset-4 rounded-full opacity-30"
-            style={{
-              background: 'conic-gradient(from 0deg, transparent, rgba(255,180,0,0.3), transparent, rgba(255,140,0,0.2), transparent)',
-              animation: 'ring-rotate 8s linear infinite',
-              filter: 'blur(20px)',
-            }}
-          />
 
-          {/* Outer LED bulb ring */}
+          {/* Static LED dots - no animation for performance */}
           <div className="absolute inset-0">
             {lights.map(({ angle, index }) => {
-              const phase = (index + lightPhase) % 3;
-              const isLit = phase === 0;
+              const isLit = index % 2 === 0;
               const r = 50;
               const rad = (angle - 90) * Math.PI / 180;
               const x = 50 + r * Math.cos(rad);
@@ -277,10 +260,10 @@ const Roleta = () => {
               return (
                 <div
                   key={index}
-                  className="absolute rounded-full transition-all duration-200"
+                  className="absolute rounded-full"
                   style={{
-                    width: '8px',
-                    height: '8px',
+                    width: '7px',
+                    height: '7px',
                     left: `${x}%`,
                     top: `${y}%`,
                     transform: 'translate(-50%, -50%)',
@@ -288,8 +271,8 @@ const Roleta = () => {
                       ? 'radial-gradient(circle, #fffbe0 20%, #ffd700 60%, #b8860b 100%)'
                       : 'radial-gradient(circle, #554420 30%, #2a2010 100%)',
                     boxShadow: isLit
-                      ? '0 0 10px 4px rgba(255,215,0,0.7), 0 0 20px 6px rgba(255,180,0,0.3), inset 0 -1px 2px rgba(0,0,0,0.3)'
-                      : 'inset 0 1px 2px rgba(0,0,0,0.5), 0 0 3px rgba(255,215,0,0.05)',
+                      ? '0 0 6px 2px rgba(255,215,0,0.5)'
+                      : 'none',
                   }}
                 />
               );
@@ -467,13 +450,6 @@ const Roleta = () => {
                     </svg>
                   </div>
 
-                  {/* Spinning light reflection */}
-                  <div
-                    className="absolute inset-0 rounded-full pointer-events-none"
-                    style={{
-                      background: 'conic-gradient(from 200deg, transparent 0%, rgba(255,255,255,0.06) 10%, transparent 20%)',
-                    }}
-                  />
                 </div>
               </div>
             </div>
@@ -633,7 +609,7 @@ const Roleta = () => {
 
       {/* Retry Modal */}
       {showRetryModal && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-lg flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
           <div
             className="bg-gradient-to-b from-[#161b30] to-[#0c0f1e] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-white/[0.06] shadow-[0_0_100px_rgba(0,0,0,0.5)]"
             style={{ animation: 'modal-in 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
@@ -662,7 +638,7 @@ const Roleta = () => {
 
       {/* Win Modal */}
       {showWinModal && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-lg flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
           <div
             className="bg-gradient-to-b from-[#1a1c35] to-[#0c0f1e] rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-amber-500/15 shadow-[0_0_100px_rgba(245,158,11,0.08)]"
             style={{ animation: 'modal-in 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
