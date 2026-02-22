@@ -24,8 +24,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Presell />} />
-          <Route path="/vsl" element={<VSL />} />
+          <Route path="/" element={<VSL />} />
+          <Route path="/presell" element={<Presell />} />
           <Route path="/sd" element={<Roleta />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/obrigado" element={<ThankYou />} />
