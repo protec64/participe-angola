@@ -142,9 +142,9 @@ const VSL = () => {
       </div>
 
       {/* Main Content */}
-      <main className="relative max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-5 md:py-8">
+      <main className="relative max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-5 md:py-8">
         {/* Official Badge */}
-        <div className="flex justify-center mb-3 sm:mb-4">
+        <div className="flex justify-center mb-2 sm:mb-4">
           <div className="group relative">
             <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity animate-pulse hidden sm:block" />
             <div className="relative inline-flex items-center gap-2 sm:gap-3 bg-slate-900/90 backdrop-blur-sm text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border border-orange-500/30">
@@ -162,8 +162,8 @@ const VSL = () => {
         </div>
 
         {/* Headline */}
-        <div className="text-center mb-3 sm:mb-4">
-          <h1 className="text-xl sm:text-2xl md:text-4xl font-black text-white leading-tight mb-2 sm:mb-3 px-2">
+        <div className="text-center mb-2 sm:mb-4">
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-black text-white leading-tight mb-1 sm:mb-3 px-2">
             Descubra Como Ganhar um{" "}
             <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-400 bg-clip-text text-transparent">
               Smartphone Xiaomi Premium
@@ -176,7 +176,7 @@ const VSL = () => {
         </div>
 
         {/* Video Player */}
-        <div className="relative mb-4 sm:mb-5">
+        <div className="relative mb-2 sm:mb-5">
           <div className="absolute -inset-3 sm:-inset-6 bg-gradient-to-r from-orange-500/20 via-amber-500/30 to-orange-500/20 rounded-2xl sm:rounded-3xl blur-xl sm:blur-2xl animate-pulse hidden sm:block" />
           <div className="absolute -inset-1.5 sm:-inset-3 bg-gradient-to-r from-orange-500/30 via-amber-500/40 to-orange-500/30 rounded-xl sm:rounded-2xl blur-lg sm:blur-xl hidden sm:block" />
           <div className="relative p-[2px] sm:p-[3px] rounded-xl sm:rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 shadow-xl sm:shadow-2xl shadow-orange-500/20">
@@ -191,7 +191,7 @@ const VSL = () => {
         </div>
 
         {/* Trust Badges Row */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 sm:mb-5 max-w-lg mx-auto">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-3 mb-2 sm:mb-5 max-w-lg mx-auto">
           {[
             { icon: <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />, label: "Original" },
             { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400" />, label: "Garantia" },
@@ -199,7 +199,7 @@ const VSL = () => {
           ].map((badge) => (
             <div
               key={badge.label}
-              className="flex flex-col items-center gap-1.5 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl py-3 sm:py-4 hover:border-orange-500/30 transition-colors"
+              className="flex flex-col items-center gap-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl py-2 sm:py-4 hover:border-orange-500/30 transition-colors"
             >
               {badge.icon}
               <span className="text-slate-300 text-xs sm:text-sm font-medium">{badge.label}</span>
@@ -208,10 +208,10 @@ const VSL = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="text-center mb-4 sm:mb-6">
+        <div className="text-center mb-2 sm:mb-6">
           <button
             onClick={handleParticipate}
-            className="group relative w-full max-w-md mx-auto bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-base sm:text-lg md:text-xl px-8 sm:px-14 py-5 sm:py-6 rounded-xl sm:rounded-2xl shadow-2xl shadow-green-500/30 transform hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wider flex items-center justify-center gap-3"
+            className="group relative w-full max-w-md mx-auto bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-400 hover:via-green-400 hover:to-emerald-400 text-white font-black text-base sm:text-lg md:text-xl px-8 sm:px-14 py-4 sm:py-6 rounded-xl sm:rounded-2xl shadow-2xl shadow-green-500/30 transform hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wider flex items-center justify-center gap-3"
           >
             <Gift className="w-5 h-5 sm:w-6 sm:h-6" />
             <span>Quero Participar</span>
@@ -221,7 +221,7 @@ const VSL = () => {
           </button>
 
           {/* Security text */}
-          <div className="flex items-center justify-center gap-4 mt-4 text-xs sm:text-sm text-slate-500">
+          <div className="flex items-center justify-center gap-4 mt-2 sm:mt-4 text-xs sm:text-sm text-slate-500">
             <div className="flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5" />
               <span>100% Seguro</span>
@@ -236,10 +236,10 @@ const VSL = () => {
       </main>
 
       {/* Reviews Section */}
-      <section className="relative py-6 sm:py-10 border-t border-white/5">
+      <section className="relative py-4 sm:py-10 border-t border-white/5">
         <div className="max-w-2xl mx-auto px-3 sm:px-4">
           {/* Section Header */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-4 sm:mb-8">
             <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
               <MessageCircle className="w-4 h-4 text-orange-400" />
               <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Depoimentos Verificados</span>
