@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import confetti from "canvas-confetti";
 import { Users, Clock, Flame, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
 
-const SPIN_DURATION = 5000;
+const SPIN_DURATION = 4000;
 
 const Roleta = () => {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -67,14 +67,7 @@ const Roleta = () => {
   ], []);
 
   const triggerConfetti = useCallback(() => {
-    const end = Date.now() + 2500;
-    const frame = () => {
-      confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
-      confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#FFD700', '#FF6B00', '#fff'] });
-      if (Date.now() < end) requestAnimationFrame(frame);
-    };
-    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#FFD700', '#FF6B00', '#FFFFFF', '#FFA000'] });
-    frame();
+    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 }, colors: ['#FFD700', '#FF6B00', '#FFFFFF', '#FFA000'] });
   }, []);
 
   const playTick = useCallback(() => {
@@ -128,10 +121,12 @@ const Roleta = () => {
         if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]);
         setTimeout(() => { setIsShaking(false); setShowRetryModal(true); }, 600);
       } else {
-        triggerConfetti();
-        if (winAudioRef.current) { winAudioRef.current.currentTime = 0; winAudioRef.current.play().catch(() => {}); }
-        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
         setShowWinModal(true);
+        requestAnimationFrame(() => {
+          triggerConfetti();
+          if (winAudioRef.current) { winAudioRef.current.currentTime = 0; winAudioRef.current.play().catch(() => {}); }
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        });
       }
     }, SPIN_DURATION);
   };
