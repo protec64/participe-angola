@@ -52,14 +52,14 @@ const Roleta = () => {
 
 
   const segments = useMemo(() => [
-    { text: "XIAOMI", subtext: "GRÁTIS", color1: "#FFD700", color2: "#B8860B", icon: "🎁" },
-    { text: "75%", subtext: "OFF", color1: "#9C27B0", color2: "#6A1B9A", icon: "💎" },
-    { text: "50%", subtext: "OFF", color1: "#F44336", color2: "#C62828", icon: "🔥" },
-    { text: "TENTE", subtext: "DE NOVO", color1: "#4CAF50", color2: "#2E7D32", icon: "🔄", isRetry: true },
-    { text: "25%", subtext: "OFF", color1: "#2196F3", color2: "#1565C0", icon: "⭐" },
-    { text: "TENTE", subtext: "DE NOVO", color1: "#E91E63", color2: "#AD1457", icon: "🔄", isRetry: true },
-    { text: "5%", subtext: "OFF", color1: "#00BCD4", color2: "#00838F", icon: "✨" },
-    { text: "TENTE", subtext: "DE NOVO", color1: "#FF9800", color2: "#E65100", icon: "🔄", isRetry: true },
+    { text: "XIAOMI", subtext: "GRÁTIS", color1: "#FFE030", color2: "#FF8C00", icon: "🎁" },
+    { text: "75%", subtext: "OFF", color1: "#D500F9", color2: "#AA00FF", icon: "💎" },
+    { text: "50%", subtext: "OFF", color1: "#FF1744", color2: "#D50000", icon: "🔥" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#00E676", color2: "#00C853", icon: "🔄", isRetry: true },
+    { text: "25%", subtext: "OFF", color1: "#2979FF", color2: "#0D47A1", icon: "⭐" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#FF4081", color2: "#F50057", icon: "🔄", isRetry: true },
+    { text: "5%", subtext: "OFF", color1: "#00E5FF", color2: "#00B8D4", icon: "✨" },
+    { text: "TENTE", subtext: "DE NOVO", color1: "#FF9100", color2: "#FF6D00", icon: "🔄", isRetry: true },
   ], []);
 
   const triggerConfetti = useCallback(() => {
@@ -184,7 +184,8 @@ const Roleta = () => {
 
       {/* Ambient background - simplified for mobile */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0d1530_0%,_#060a14_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0f1a3d_0%,_#060a14_70%)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_rgba(255,140,0,0.08)_0%,_transparent_60%)]" />
       </div>
 
       {/* Urgency Bar */}
@@ -253,6 +254,8 @@ const Roleta = () => {
           <div className="absolute inset-0">
             {lights.map(({ angle, index }) => {
               const isLit = index % 2 === 0;
+              const litColors = ['#FF1744', '#FFD600', '#00E5FF', '#76FF03', '#FF9100', '#D500F9', '#2979FF', '#FF4081'];
+              const colorIdx = index % litColors.length;
               const r = 50;
               const rad = (angle - 90) * Math.PI / 180;
               const x = 50 + r * Math.cos(rad);
@@ -262,16 +265,16 @@ const Roleta = () => {
                   key={index}
                   className="absolute rounded-full"
                   style={{
-                    width: '7px',
-                    height: '7px',
+                    width: '8px',
+                    height: '8px',
                     left: `${x}%`,
                     top: `${y}%`,
                     transform: 'translate(-50%, -50%)',
                     background: isLit
-                      ? 'radial-gradient(circle, #fffbe0 20%, #ffd700 60%, #b8860b 100%)'
+                      ? `radial-gradient(circle, #fff 10%, ${litColors[colorIdx]} 50%, ${litColors[colorIdx]}88 100%)`
                       : 'radial-gradient(circle, #554420 30%, #2a2010 100%)',
                     boxShadow: isLit
-                      ? '0 0 6px 2px rgba(255,215,0,0.5)'
+                      ? `0 0 8px 3px ${litColors[colorIdx]}99, 0 0 16px 4px ${litColors[colorIdx]}44`
                       : 'none',
                   }}
                 />
