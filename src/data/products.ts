@@ -40,7 +40,7 @@ export const products: Product[] = [
       { label: "Sistema", value: "Android 14" },
       { label: "Garantia", value: "12 meses" },
     ],
-    checkoutUrl: "https://pay.contato-mi.site/checkout?product=540e5f3e-e3fe-11f0-b2a5-46da4690ad53",
+    checkoutUrl: "https://speedy-checkout-x.lovable.app/produto1",
   },
   {
     id: 2,
@@ -62,7 +62,7 @@ export const products: Product[] = [
       { label: "Versão", value: "Global" },
       { label: "Garantia", value: "12 meses" },
     ],
-    checkoutUrl: "https://pay.contato-mi.site/checkout?product=87361f49-8a15-11f0-9f10-46da4690ad53",
+    checkoutUrl: "https://speedy-checkout-x.lovable.app/produto2",
   },
   {
     id: 3,
@@ -83,7 +83,7 @@ export const products: Product[] = [
       { label: "Processador", value: "MediaTek Dimensity" },
       { label: "Garantia", value: "12 meses" },
     ],
-    checkoutUrl: "https://pay.contato-mi.site/checkout?product=a74ee311-e3fe-11f0-b2a5-46da4690ad53",
+    checkoutUrl: "https://speedy-checkout-x.lovable.app/produto3",
   },
   {
     id: 4,
@@ -104,7 +104,7 @@ export const products: Product[] = [
       { label: "Bateria", value: "8840mAh" },
       { label: "Garantia", value: "12 meses" },
     ],
-    checkoutUrl: "https://pay.contato-mi.site/checkout?product=81f2d365-8a16-11f0-9f10-46da4690ad53",
+    checkoutUrl: "https://speedy-checkout-x.lovable.app/produto4",
   },
   {
     id: 5,
@@ -125,7 +125,7 @@ export const products: Product[] = [
       { label: "Versão", value: "Global" },
       { label: "Garantia", value: "12 meses" },
     ],
-    checkoutUrl: "https://pay.contato-mi.site/checkout?product=f72267fb-8a15-11f0-9f10-46da4690ad53",
+    checkoutUrl: "https://speedy-checkout-x.lovable.app/produto5",
   },
 ];
 
