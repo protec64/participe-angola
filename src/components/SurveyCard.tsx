@@ -11,7 +11,7 @@ const SurveyCard = ({ onParticipate }: SurveyCardProps) => {
       {/* Badge */}
       <div className="bg-badge text-badge-foreground text-center py-3 px-4 rounded-t-lg">
         <span className="text-sm font-medium tracking-wide uppercase">
-          Pesquisa Disponível
+          Inquérito Disponível
         </span>
       </div>
       
@@ -26,12 +26,12 @@ const SurveyCard = ({ onParticipate }: SurveyCardProps) => {
         
         {/* Title */}
         <h2 className="text-2xl font-semibold text-center mb-4">
-          Sua opinião é importante
+          A sua opinião é importante
         </h2>
         
         {/* Description */}
         <p className="text-muted-foreground text-center mb-8 leading-relaxed">
-          Participe da nossa pesquisa de satisfação e nos ajude a melhorar nossos produtos e serviços.
+          Participe no nosso inquérito de satisfação e ajude-nos a melhorar os nossos produtos e serviços.
         </p>
         
         {/* CTA Button */}

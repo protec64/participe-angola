@@ -53,12 +53,12 @@ const Roleta = () => {
 
   const segments = useMemo(() => [
     { text: "XIAOMI", subtext: "GRÁTIS", color1: "#FFE030", color2: "#FF8C00", icon: "🎁" },
-    { text: "75%", subtext: "OFF", color1: "#D500F9", color2: "#AA00FF", icon: "💎" },
-    { text: "50%", subtext: "OFF", color1: "#FF1744", color2: "#D50000", icon: "🔥" },
+    { text: "75%", subtext: "DESC.", color1: "#D500F9", color2: "#AA00FF", icon: "💎" },
+    { text: "50%", subtext: "DESC.", color1: "#FF1744", color2: "#D50000", icon: "🔥" },
     { text: "TENTE", subtext: "DE NOVO", color1: "#00E676", color2: "#00C853", icon: "🔄", isRetry: true },
-    { text: "25%", subtext: "OFF", color1: "#2979FF", color2: "#0D47A1", icon: "⭐" },
+    { text: "25%", subtext: "DESC.", color1: "#2979FF", color2: "#0D47A1", icon: "⭐" },
     { text: "TENTE", subtext: "DE NOVO", color1: "#FF4081", color2: "#F50057", icon: "🔄", isRetry: true },
-    { text: "5%", subtext: "OFF", color1: "#00E5FF", color2: "#00B8D4", icon: "✨" },
+    { text: "5%", subtext: "DESC.", color1: "#00E5FF", color2: "#00B8D4", icon: "✨" },
     { text: "TENTE", subtext: "DE NOVO", color1: "#FF9100", color2: "#FF6D00", icon: "🔄", isRetry: true },
   ], []);
 
@@ -193,7 +193,7 @@ const Roleta = () => {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] animate-[shimmer_2s_infinite]" />
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm relative">
           <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
-          <span className="font-bold text-white">ÚLTIMA CHANCE!</span>
+          <span className="font-bold text-white">ÚLTIMA OPORTUNIDADE!</span>
           <span className="text-white/90">Expira em</span>
           <span className="bg-white/95 text-red-600 font-black px-2 py-0.5 rounded text-xs tabular-nums shadow-sm">
             {String(countdown.min).padStart(2, '0')}:{String(countdown.sec).padStart(2, '0')}
@@ -212,12 +212,12 @@ const Roleta = () => {
             </div>
             <Users className="w-3.5 h-3.5 text-emerald-400" />
             <span className="font-bold text-white tabular-nums">{onlineUsers.toLocaleString()}</span>
-            <span className="text-white/40 hidden sm:inline">jogando</span>
+            <span className="text-white/40 hidden sm:inline">a jogar</span>
           </div>
           <div className="h-3 w-px bg-white/10" />
           <div className="flex items-center gap-1.5 text-amber-400">
             <Trophy className="w-3.5 h-3.5" />
-            <span className="font-semibold">7.632 ganhadores</span>
+            <span className="font-semibold">7.632 vencedores</span>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ const Roleta = () => {
           <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-white leading-tight mb-1">
             Gire a Roleta e{" "}
             <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 bg-clip-text text-transparent drop-shadow-sm">
-              Ganhe Prêmios!
+              Ganhe Prémios!
             </span>
           </h1>
           <p className="text-white/30 text-xs">
@@ -570,12 +570,12 @@ const Roleta = () => {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
               </svg>
-              GIRANDO...
+              A GIRAR...
             </span>
           ) : spinCount >= 3 ? (
-            <span className="flex items-center justify-center gap-2"><Gift className="w-5 h-5" /> VOCÊ GANHOU!</span>
+            <span className="flex items-center justify-center gap-2"><Gift className="w-5 h-5" /> GANHOU!</span>
           ) : spinCount >= 1 ? (
-            <span className="flex items-center justify-center gap-2">🍀 TENTAR NOVAMENTE ({3 - spinCount}ª chance)</span>
+            <span className="flex items-center justify-center gap-2">🍀 TENTAR NOVAMENTE ({3 - spinCount}ª tentativa)</span>
           ) : (
             <span className="flex items-center justify-center gap-2"><Zap className="w-5 h-5" /> GIRAR AGORA</span>
           )}
@@ -625,14 +625,14 @@ const Roleta = () => {
               <p className="text-orange-400 text-sm font-semibold mb-4">Caiu em "Tente Novamente"</p>
               <div className="bg-white/[0.03] rounded-xl p-4 mb-5 border border-white/[0.04]">
                 <p className="text-white/60 text-sm">
-                  Você ainda tem <span className="text-amber-400 font-bold">{3 - spinCount} {3 - spinCount === 1 ? 'chance' : 'chances'}</span> de ganhar!
+                  Ainda tem <span className="text-amber-400 font-bold">{3 - spinCount} {3 - spinCount === 1 ? 'oportunidade' : 'oportunidades'}</span> de ganhar!
                 </p>
               </div>
               <button onClick={handleRetry} className="w-full py-4 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-green-500/15 uppercase tracking-wider hover:scale-[1.02] active:scale-95">
                 🍀 GIRAR NOVAMENTE
               </button>
               <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
-                <Clock className="w-3 h-3" />Suas chances expiram em breve
+                <Clock className="w-3 h-3" />As suas oportunidades expiram em breve
               </p>
             </div>
           </div>
@@ -651,17 +651,17 @@ const Roleta = () => {
                 <Trophy className="w-8 h-8 text-amber-400" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white mb-1">PARABÉNS!</h2>
-              <p className="text-amber-400 text-sm font-semibold mb-2">Você ganhou um Xiaomi GRÁTIS!</p>
+              <p className="text-amber-400 text-sm font-semibold mb-2">Ganhou um Xiaomi GRÁTIS!</p>
               <div className="flex justify-center gap-0.5 mb-4">
                 {[1,2,3,4,5].map(s => <Star key={s} className="w-5 h-5 text-amber-400 fill-amber-400" />)}
               </div>
               <div className="bg-white/[0.03] rounded-xl p-4 mb-5 border border-white/[0.04]">
                 <p className="text-white/60 text-sm">
-                  Complete o cadastro para <span className="text-amber-400 font-bold">confirmar seu prêmio</span> e receber seu smartphone.
+                  Preencha o registo para <span className="text-amber-400 font-bold">confirmar o seu prémio</span> e receber o seu telemóvel.
                 </p>
               </div>
               <button onClick={handleContinue} className="group w-full py-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white font-black text-base rounded-xl transition-all shadow-xl shadow-orange-500/15 uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95">
-                <Gift className="w-5 h-5" /> RESGATAR MEU PRÊMIO
+                <Gift className="w-5 h-5" /> RECEBER O MEU PRÉMIO
               </button>
               <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
                 <Clock className="w-3 h-3" />Oferta expira em 10 minutos

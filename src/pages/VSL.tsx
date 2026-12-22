@@ -8,7 +8,7 @@ const reviews = [
     name: "Maria Silva",
     location: "São Paulo, SP",
     time: "há 2 horas",
-    text: "Gente, eu GIREI A ROLETA e caiu no smartphone!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, lacrado na caixa! Só paguei o frete!",
+    text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
     avatar: "https://randomuser.me/api/portraits/women/32.jpg",
     likes: 47,
   },
@@ -17,7 +17,7 @@ const reviews = [
     name: "Carlos Eduardo",
     location: "Rio de Janeiro, RJ",
     time: "há 5 horas",
-    text: "Fiz o quiz, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com nota fiscal. Minha esposa achou que era golpe, agora ela quer girar também kkk",
+    text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
     avatar: "https://randomuser.me/api/portraits/men/45.jpg",
     likes: 83,
   },
@@ -26,7 +26,7 @@ const reviews = [
     name: "Ana Beatriz",
     location: "Belo Horizonte, MG",
     time: "há 8 horas",
-    text: "Respondi o quiz da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no SMARTPHONE! 😱🎰 Chorei de emoção! Meu Redmi 15C chegou hoje!",
+    text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
     avatar: "https://randomuser.me/api/portraits/women/44.jpg",
     likes: 62,
   },
@@ -35,7 +35,7 @@ const reviews = [
     name: "Pedro Henrique",
     location: "Curitiba, PR",
     time: "há 12 horas",
-    text: "Tentei a sorte na roleta depois do quiz... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio lacrado, original, com garantia de 1 ano!",
+    text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
     avatar: "https://randomuser.me/api/portraits/men/22.jpg",
     likes: 38,
   },
@@ -44,20 +44,20 @@ const reviews = [
     name: "Juliana Costa",
     location: "Salvador, BA",
     time: "há 1 dia",
-    text: "A ROLETA PAROU NO PRÊMIO MÁXIMO! 🏆🎰 Smartphone Xiaomi original na minha mão! Já indiquei pra toda família girar também!",
+    text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
     avatar: "https://randomuser.me/api/portraits/women/28.jpg",
     likes: 91,
   },
 ];
 
 const tickerItems = [
-  "🔥 +7.632 ganhadores",
+  "🔥 +7.632 vencedores",
   "🎉 Maria de SP ganhou",
-  "🏆 Carlos do RJ resgatou",
+  "🏆 Carlos do RJ recebeu o prémio",
   "👩 Ana de MG recebeu!",
-  "🔥 +7.632 ganhadores",
+  "🔥 +7.632 vencedores",
   "🎉 Maria de SP ganhou",
-  "🏆 Carlos do RJ resgatou",
+  "🏆 Carlos do RJ recebeu o prémio",
   "👩 Ana de MG recebeu!",
 ];
 
@@ -131,7 +131,7 @@ const VSL = () => {
             </div>
             <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-400" />
             <span className="font-semibold text-white">{onlineUsers.toLocaleString()}</span>
-            <span className="text-slate-400 hidden sm:inline">assistindo</span>
+            <span className="text-slate-400 hidden sm:inline">a assistir</span>
           </div>
           <div className="h-3 sm:h-4 w-px bg-slate-600" />
           <div className="flex items-center gap-1.5 sm:gap-2 text-orange-400">
@@ -166,12 +166,12 @@ const VSL = () => {
           <h1 className="text-xl sm:text-2xl md:text-4xl font-black text-white leading-tight mb-1 sm:mb-3 px-2">
             Descubra Como Ganhar um{" "}
             <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-              Smartphone Xiaomi Premium
+              Telemóvel Xiaomi de Gama Alta
             </span>{" "}
             Original
           </h1>
           <p className="text-slate-400 text-sm sm:text-base md:text-lg font-light px-4">
-            Assista o vídeo e participe da promoção exclusiva
+            Veja o vídeo e participe na promoção exclusiva
           </p>
         </div>
 
@@ -242,7 +242,7 @@ const VSL = () => {
           <div className="text-center mb-4 sm:mb-8">
             <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
               <MessageCircle className="w-4 h-4 text-orange-400" />
-              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Depoimentos Verificados</span>
+              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Testemunhos Verificados</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
               Quem participou, <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">aprovou</span>
@@ -253,7 +253,7 @@ const VSL = () => {
                   <Star key={s} className={`w-5 h-5 ${s <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"}`} />
                 ))}
               </div>
-              <span className="text-white font-bold text-lg">4.9</span>
+              <span className="text-white font-bold text-lg">4,9</span>
               <span className="text-slate-500 text-sm">• 7.632 avaliações</span>
             </div>
           </div>

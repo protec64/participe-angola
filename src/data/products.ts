@@ -23,7 +23,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: 1,
-    name: "Smartphone Xiaomi Redmi 15C 256GB 8GB RAM - Preto",
+    name: "Telemóvel Xiaomi Redmi 15C 256GB 8GB RAM - Preto",
     image: redmi15c,
     images: [redmi15c, redmi15c, redmi15c],
     originalPrice: 927.00,
@@ -32,7 +32,7 @@ export const products: Product[] = [
     rating: 5.0,
     stock: 15,
     isLast: true,
-    description: "O Xiaomi Redmi 15C é o smartphone perfeito para quem busca desempenho e qualidade. Com 256GB de armazenamento interno e 8GB de RAM, você terá espaço de sobra para todos os seus aplicativos, fotos e vídeos. A tela de alta resolução proporciona imagens nítidas e vibrantes, ideal para assistir vídeos ou jogar.",
+    description: "O Xiaomi Redmi 15C é o telemóvel perfeito para quem procura desempenho e qualidade. Com 256GB de armazenamento interno e 8GB de RAM, terá espaço suficiente para todas as suas aplicações, fotografias e vídeos. O ecrã de alta resolução proporciona imagens nítidas e vibrantes, ideal para ver vídeos ou jogar.",
     specs: [
       { label: "Memória RAM", value: "8GB" },
       { label: "Armazenamento", value: "256GB" },
@@ -44,7 +44,7 @@ export const products: Product[] = [
   },
   {
     id: 2,
-    name: "Smartphone Xiaomi Redmi Note 13 Pro 5G 256GB 8GB RAM Global - Azul",
+    name: "Telemóvel Xiaomi Redmi Note 13 Pro 5G 256GB 8GB RAM Global - Azul",
     image: redmiNote13ProAzul,
     images: [redmiNote13ProAzul, redmiNote13ProAzul, redmiNote13ProAzul],
     originalPrice: 1878.00,
@@ -53,7 +53,7 @@ export const products: Product[] = [
     rating: 5.0,
     stock: 8,
     isLast: true,
-    description: "O Redmi Note 13 Pro 5G é a escolha ideal para quem deseja velocidade e conectividade de última geração. Com suporte a redes 5G, você terá downloads ultra-rápidos e streaming sem interrupções. A câmera de alta resolução captura fotos incríveis em qualquer cenário.",
+    description: "O Redmi Note 13 Pro 5G é a escolha ideal para quem deseja velocidade e conectividade de última geração. Com suporte a redes 5G, terá transferências ultrarrápidas e reprodução em contínuo sem interrupções. A câmara de alta resolução capta fotografias incríveis em qualquer cenário.",
     specs: [
       { label: "Memória RAM", value: "8GB" },
       { label: "Armazenamento", value: "256GB" },
@@ -66,7 +66,7 @@ export const products: Product[] = [
   },
   {
     id: 3,
-    name: "Smartphone POCO X7 Pro 256GB 8GB RAM - Preto",
+    name: "Telemóvel POCO X7 Pro 256GB 8GB RAM - Preto",
     image: pocoX7Pro,
     images: [pocoX7Pro, pocoX7Pro, pocoX7Pro],
     originalPrice: 927.00,
@@ -75,7 +75,7 @@ export const products: Product[] = [
     rating: 5.0,
     stock: 12,
     isLast: true,
-    description: "O POCO X7 Pro é um smartphone de alto desempenho com processador potente e bateria de longa duração. Perfeito para gamers e usuários exigentes que precisam de velocidade e eficiência no dia a dia.",
+    description: "O POCO X7 Pro é um telemóvel de alto desempenho com processador potente e bateria de longa duração. Perfeito para jogadores e utilizadores exigentes que precisam de velocidade e eficiência no dia a dia.",
     specs: [
       { label: "Memória RAM", value: "8GB" },
       { label: "Armazenamento", value: "256GB" },
@@ -96,9 +96,9 @@ export const products: Product[] = [
     rating: 5.0,
     stock: 22,
     isLast: false,
-    description: "O Xiaomi Pad 6 oferece uma experiência premium em tablet. Com tela de alta definição, processador rápido e design elegante, é perfeito para entretenimento, trabalho e estudos.",
+    description: "O Xiaomi Pad 6 oferece uma experiência de gama alta em tablet. Com ecrã de alta definição, processador rápido e design elegante, é perfeito para entretenimento, trabalho e estudos.",
     specs: [
-      { label: "Tela", value: "11 polegadas" },
+      { label: "Ecrã", value: "11 polegadas" },
       { label: "Resolução", value: "2.8K" },
       { label: "Cor", value: "Preto" },
       { label: "Bateria", value: "8840mAh" },
@@ -108,7 +108,7 @@ export const products: Product[] = [
   },
   {
     id: 5,
-    name: "Smartphone M6 Pro 512GB 12GB Ram Versão Global - Preto",
+    name: "Telemóvel M6 Pro 512GB 12GB Ram Versão Global - Preto",
     image: pocoM6Pro,
     images: [pocoM6Pro, pocoM6Pro, pocoM6Pro],
     originalPrice: 1757.57,
@@ -117,7 +117,7 @@ export const products: Product[] = [
     rating: 5.0,
     stock: 25,
     isLast: false,
-    description: "O M6 Pro é o smartphone com mais armazenamento da linha. Com 512GB de espaço e 12GB de RAM, você nunca mais vai precisar se preocupar com memória. Versão global com suporte a múltiplos idiomas.",
+    description: "O M6 Pro é o telemóvel com mais armazenamento da gama. Com 512GB de espaço e 12GB de RAM, não voltará a precisar de se preocupar com a memória. Versão global com suporte a várias línguas.",
     specs: [
       { label: "Memória RAM", value: "12GB" },
       { label: "Armazenamento", value: "512GB" },

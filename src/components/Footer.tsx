@@ -36,7 +36,7 @@ const Footer = ({
                 <span className="text-xl font-bold">Xiaomi</span>
               </div>
               <p className="text-white/70 text-sm leading-relaxed">
-                Inovação para todos. Produtos de qualidade premium com a melhor tecnologia do mercado.
+                Inovação para todos. Produtos de qualidade de gama alta com a melhor tecnologia do mercado.
               </p>
             </div>
 
@@ -54,12 +54,12 @@ const Footer = ({
                 </li>
                 <li>
                   <a href="#" onClick={(e) => { e.preventDefault(); navTo("/termos"); }} className="text-white/70 hover:text-orange transition-colors text-sm cursor-pointer">
-                    Termos de Uso
+                    Termos de Utilização
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-white/70 hover:text-orange transition-colors text-sm">
-                    FAQ
+                    Perguntas frequentes
                   </a>
                 </li>
               </ul>
@@ -92,7 +92,7 @@ const Footer = ({
         </a>
         <span className="text-white/60">|</span>
         <a href="#" onClick={(e) => { e.preventDefault(); navTo("/termos"); }} className="hover:underline cursor-pointer">
-          Termos de Uso
+          Termos de Utilização
         </a>
       </div>
       <p className="text-center text-sm text-white/70">

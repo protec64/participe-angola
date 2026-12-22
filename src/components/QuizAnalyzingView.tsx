@@ -26,7 +26,7 @@ const playStepCompleteSound = (audioContext: AudioContext, stepIndex: number) =>
     oscillator.start(audioContext.currentTime);
     oscillator.stop(audioContext.currentTime + 0.2);
   } catch (error) {
-    console.log('Audio feedback not supported');
+    console.log('Resposta sonora não suportada');
   }
 };
 
@@ -53,32 +53,32 @@ const playFinalSuccessSound = (audioContext: AudioContext) => {
       oscillator.stop(startTime + 0.4);
     });
   } catch (error) {
-    console.log('Audio feedback not supported');
+    console.log('Resposta sonora não suportada');
   }
 };
 
 const analyzingSteps = [
   { 
-    text: "Analisando suas respostas...", 
-    subtext: "Processando dados de preferência",
+    text: "A analisar as suas respostas...",
+    subtext: "A processar dados de preferência",
     icon: BarChart3,
     duration: 1500 
   },
   { 
-    text: "Verificando perfil de cliente...", 
-    subtext: "Validando elegibilidade",
+    text: "A verificar perfil de cliente...",
+    subtext: "A validar elegibilidade",
     icon: Shield,
     duration: 1500 
   },
   { 
-    text: "Buscando recompensas disponíveis...", 
-    subtext: "Consultando estoque de prêmios",
+    text: "A procurar recompensas disponíveis...",
+    subtext: "A consultar stock de prémios",
     icon: Cpu,
     duration: 1500 
   },
   { 
-    text: "Confirmando elegibilidade...", 
-    subtext: "Preparando resultado final",
+    text: "A confirmar elegibilidade...",
+    subtext: "A preparar resultado final",
     icon: Award,
     duration: 1500 
   },
@@ -180,10 +180,10 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
         {/* Title */}
         <div className="text-center mb-10">
           <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
-            Processando Análise
+            A processar a análise
           </h1>
           <p className="text-slate-400 max-w-xs mx-auto">
-            Aguarde enquanto nosso sistema analisa suas respostas
+            Aguarde enquanto o nosso sistema analisa as suas respostas
           </p>
         </div>
 
@@ -267,7 +267,7 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
                   <span className="text-xs text-green-400 font-medium">Concluído</span>
                 )}
                 {isCurrent && (
-                  <span className="text-xs text-blue-400 font-medium animate-pulse">Processando...</span>
+                  <span className="text-xs text-blue-400 font-medium animate-pulse">A processar...</span>
                 )}
               </div>
             );
@@ -277,7 +277,7 @@ const QuizAnalyzingView = ({ onComplete }: QuizAnalyzingViewProps) => {
         {/* Security badge */}
         <div className="mt-8 flex items-center gap-2 text-slate-500 text-xs">
           <Shield className="w-4 h-4" />
-          <span>Análise segura e criptografada</span>
+          <span>Análise segura e encriptada</span>
         </div>
       </div>
 

@@ -40,7 +40,7 @@ const playCelebrationSound = () => {
       });
     }, notes.length * duration * 1000);
   } catch (error) {
-    console.log('Audio not supported');
+    console.log('Áudio não suportado');
   }
 };
 
@@ -139,7 +139,7 @@ const QuizResultView = () => {
             <div className="text-left">
               <p className="text-orange font-bold text-xs uppercase tracking-widest">🎉 Parabéns!</p>
               <h1 className="text-xl md:text-2xl font-bold text-white">
-                Você Foi <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange">Selecionado!</span>
+                Foi <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange">Seleccionado!</span>
               </h1>
             </div>
           </div>
@@ -160,10 +160,10 @@ const QuizResultView = () => {
                 <div className="relative">
                   <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 mb-3">
                     <Gift className="w-4 h-4 text-white" />
-                    <span className="text-white text-xs font-bold uppercase tracking-wider">Prêmio Exclusivo</span>
+                    <span className="text-white text-xs font-bold uppercase tracking-wider">Prémio Exclusivo</span>
                   </div>
                   <h2 className="text-white text-2xl font-bold">Redmi Note 13 5G</h2>
-                  <p className="text-white/90 text-sm mt-1">256GB • 8GB RAM • Câmera 108MP</p>
+                  <p className="text-white/90 text-sm mt-1">256GB • 8GB RAM • Câmara 108MP</p>
                 </div>
               </div>
 
@@ -190,8 +190,8 @@ const QuizResultView = () => {
                       <CheckCircle2 className="w-5 h-5 text-green-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-800">Smartphone Novinho em Folha</p>
-                      <p className="text-xs text-slate-500">Original com nota fiscal</p>
+                      <p className="text-sm font-semibold text-slate-800">Telemóvel Novo</p>
+                      <p className="text-xs text-slate-500">Original com factura</p>
                     </div>
                   </div>
                   
@@ -201,7 +201,7 @@ const QuizResultView = () => {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-800">Garantia de 1 Ano</p>
-                      <p className="text-xs text-slate-500">Cobertura total inclusa</p>
+                      <p className="text-xs text-slate-500">Cobertura total incluída</p>
                     </div>
                   </div>
 
@@ -211,7 +211,7 @@ const QuizResultView = () => {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-800">Pague Apenas o Envio</p>
-                      <p className="text-xs text-slate-500">Entrega em todo Brasil</p>
+                      <p className="text-xs text-slate-500">Entrega em todo o Brasil</p>
                     </div>
                   </div>
                 </div>
@@ -247,14 +247,14 @@ const QuizResultView = () => {
                   className="w-full bg-gradient-to-r from-green-500 via-green-600 to-emerald-600 hover:from-green-600 hover:via-green-700 hover:to-emerald-700 text-white font-bold py-7 rounded-2xl text-lg shadow-xl shadow-green-500/30 hover:shadow-2xl hover:shadow-green-500/40 transition-all duration-300 group"
                 >
                   <span className="flex items-center justify-center gap-2">
-                    Resgatar Meu Prêmio Agora
+                    Receber o Meu Prémio Agora
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Button>
                 
                 <div className="flex items-center justify-center gap-2 mt-4">
                   <Shield className="w-4 h-4 text-slate-400" />
-                  <p className="text-slate-500 text-xs">Seus dados estão protegidos e seguros</p>
+                  <p className="text-slate-500 text-xs">Os seus dados estão protegidos e seguros</p>
                 </div>
               </div>
             </div>
@@ -270,7 +270,7 @@ const QuizResultView = () => {
               ))}
             </div>
             <p className="text-slate-400 text-sm text-center">
-              Avaliação <span className="text-white font-semibold">4.9/5</span> • Mais de <span className="text-white font-semibold">50.000</span> ganhadores
+              Avaliação <span className="text-white font-semibold">4,9/5</span> • Mais de <span className="text-white font-semibold">50.000</span> vencedores
             </p>
             
             <div className="flex items-center gap-3 mt-2">
@@ -284,7 +284,7 @@ const QuizResultView = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-slate-500 text-xs">+127 pessoas resgataram hoje</p>
+              <p className="text-slate-500 text-xs">+127 pessoas receberam o prémio hoje</p>
             </div>
           </div>
         </div>

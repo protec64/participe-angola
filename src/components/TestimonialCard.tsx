@@ -35,7 +35,7 @@ const TestimonialCard = ({ image, name, location, comment, date }: TestimonialCa
       
       <div className="flex items-center justify-between">
         <span className="text-xs text-slate-500">{date}</span>
-        <span className="text-xs text-green-400 font-medium">✓ Ganhador Verificado</span>
+        <span className="text-xs text-green-400 font-medium">✓ Vencedor Verificado</span>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ const reviews = [{
   location: "São Paulo, SP",
   date: "há 2 horas",
   rating: 5,
-  text: "Gente, eu GIREI A ROLETA e caiu no smartphone!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, lacrado na caixa! Só paguei o frete de R$47,90. Melhor sorte da minha vida!",
+  text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio de R$47,90. Melhor sorte da minha vida!",
   image: "https://randomuser.me/api/portraits/women/32.jpg",
   verified: true
 }, {
@@ -17,7 +17,7 @@ const reviews = [{
   location: "Rio de Janeiro, RJ",
   date: "há 5 horas",
   rating: 5,
-  text: "Fiz o quiz, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exatamente no celular! Produto 100% original com nota fiscal. Minha esposa achou que era golpe, agora ela quer girar também kkk",
+  text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exactamente no telemóvel! Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
   image: "https://randomuser.me/api/portraits/men/45.jpg",
   verified: true
 }, {
@@ -26,7 +26,7 @@ const reviews = [{
   location: "Belo Horizonte, MG",
   date: "há 8 horas",
   rating: 5,
-  text: "Respondi o quiz da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no SMARTPHONE! 😱🎰 Chorei de emoção! Meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
+  text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
   image: "https://randomuser.me/api/portraits/women/44.jpg",
   verified: true
 }, {
@@ -35,7 +35,7 @@ const reviews = [{
   location: "Curitiba, PR",
   date: "há 12 horas",
   rating: 5,
-  text: "Tentei a sorte na roleta depois do quiz... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio lacrado, original, com garantia de 1 ano. Ainda não acredito que só paguei o frete!",
+  text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano. Ainda não acredito que só paguei o envio!",
   image: "https://randomuser.me/api/portraits/men/22.jpg",
   verified: true
 }, {
@@ -44,17 +44,17 @@ const reviews = [{
   location: "Salvador, BA",
   date: "há 1 dia",
   rating: 5,
-  text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÊMIO MÁXIMO! 🏆🎰 Smartphone Xiaomi original na minha mão! Já indiquei pra toda família girar também!",
+  text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
   image: "https://randomuser.me/api/portraits/women/28.jpg",
   verified: true
 }];
 
 const loadingSteps = [
-  "Verificando sua elegibilidade...",
-  "Checando promoções disponíveis...",
-  "Carregando ofertas exclusivas...",
-  "Preparando seu acesso VIP...",
-  "Quase lá! Finalizando..."
+  "A verificar a sua elegibilidade...",
+  "A verificar promoções disponíveis...",
+  "A carregar ofertas exclusivas...",
+  "A preparar o seu acesso VIP...",
+  "Quase lá! A finalizar..."
 ];
 
 const Presell = () => {
@@ -150,7 +150,7 @@ const Presell = () => {
                 <div className="w-2.5 h-2.5 bg-white rounded-full relative" />
               </div>
               <Users className="w-4 h-4" />
-              <span className="font-semibold text-white">{onlineUsers.toLocaleString()} pessoas online</span>
+              <span className="font-semibold text-white">{onlineUsers.toLocaleString()} pessoas em linha</span>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-white/90">
               <Zap className="w-4 h-4" />
@@ -227,13 +227,13 @@ const Presell = () => {
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 text-orange-400 text-sm font-medium mb-4 tracking-wider uppercase">
                 <Sparkles className="w-4 h-4" />
-                Depoimentos Reais
+                Testemunhos Reais
                 <Sparkles className="w-4 h-4" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-                O que nossos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">ganhadores</span> dizem
+                O que os nossos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">vencedores</span> dizem
               </h2>
-              <p className="text-slate-400 font-light">Confira os depoimentos de quem já ganhou na roleta</p>
+              <p className="text-slate-400 font-light">Leia os testemunhos de quem já ganhou na roleta</p>
             </div>
 
             {/* Rating Card */}
@@ -243,7 +243,7 @@ const Presell = () => {
                 <div className="flex items-center justify-center gap-6 mb-8">
                   <div className="text-center">
                     <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-6xl font-black bg-gradient-to-b from-white to-slate-300 bg-clip-text text-transparent">4.9</span>
+                      <span className="text-6xl font-black bg-gradient-to-b from-white to-slate-300 bg-clip-text text-transparent">4,9</span>
                       <span className="text-2xl text-slate-500">/5</span>
                     </div>
                     <div className="flex mt-2 justify-center gap-1">
@@ -255,10 +255,10 @@ const Presell = () => {
 
                 <div className="flex flex-wrap justify-center gap-3">
                   <button className="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-orange-500/30">
-                    Tudo (7,6mil)
+                    Todas (7,6 mil)
                   </button>
                   <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 transition-all">
-                    Com Mídia (3,17mil)
+                    Com Fotografias e Vídeos (3,17 mil)
                   </button>
                   <button className="bg-white/5 border border-white/10 text-slate-300 px-6 py-3 rounded-full text-sm font-medium hover:bg-white/10 transition-all flex items-center gap-2">
                     Estrela <ChevronDown className="w-4 h-4" />
@@ -321,18 +321,18 @@ const Presell = () => {
 
             <div className="text-center mb-10">
               <h3 className="font-semibold text-white text-lg mb-2">Atendimento ao cliente</h3>
-              <p className="text-slate-500 font-light">Atendimento: seg. a sáb. 8h às 18h</p>
+              <p className="text-slate-500 font-light">Atendimento: de segunda-feira a sábado, das 8h às 18h</p>
             </div>
 
             <div className="relative mb-10">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-amber-500/10 rounded-2xl blur-xl" />
               <div className="relative text-center bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10">
-                <h3 className="font-semibold text-white text-lg mb-2">Newsletter</h3>
+                <h3 className="font-semibold text-white text-lg mb-2">Boletim informativo</h3>
                 <p className="text-slate-400 mb-6 font-light">
-                  Receba emails sobre nossas novidades e ofertas em primeira mão!
+                  Receba as nossas novidades e ofertas em primeira mão por correio electrónico!
                 </p>
                 <button className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white px-10 py-4 rounded-xl font-semibold transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105">
-                  Receber emails
+                  Receber mensagens
                 </button>
               </div>
             </div>
@@ -396,7 +396,7 @@ const Presell = () => {
           </span>
         </h1>
         <p className="text-slate-500 text-base md:text-lg max-w-md mx-auto leading-relaxed">
-          Estamos preparando algo especial para você
+          Estamos a preparar algo especial para si
         </p>
       </div>
 

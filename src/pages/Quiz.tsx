@@ -9,7 +9,7 @@ import QuizResultView from "@/components/QuizResultView";
 const questions = [
   {
     id: 1,
-    question: "Como você avalia sua experiência com compras online?",
+    question: "Como avalia a sua experiência com compras pela Internet?",
     options: [
       { emoji: "🌟", label: "Excelente" },
       { emoji: "👍", label: "Boa" },
@@ -19,17 +19,17 @@ const questions = [
   },
   {
     id: 2,
-    question: "Qual fator mais influencia sua decisão de compra?",
+    question: "Qual é o factor que mais influencia a sua decisão de compra?",
     options: [
       { emoji: "💰", label: "Preço" },
       { emoji: "⭐", label: "Qualidade" },
-      { emoji: "🚚", label: "Frete grátis" },
-      { emoji: "💳", label: "Parcelamento" },
+      { emoji: "🚚", label: "Entrega gratuita" },
+      { emoji: "💳", label: "Pagamento em prestações" },
     ],
   },
   {
     id: 3,
-    question: "Com que frequência você faz compras online?",
+    question: "Com que frequência faz compras pela Internet?",
     options: [
       { emoji: "📅", label: "Semanalmente" },
       { emoji: "📆", label: "Mensalmente" },
@@ -39,17 +39,17 @@ const questions = [
   },
   {
     id: 4,
-    question: "Como você prefere receber ofertas e promoções?",
+    question: "Como prefere receber ofertas e promoções?",
     options: [
-      { emoji: "📧", label: "E-mail" },
+      { emoji: "📧", label: "Correio electrónico" },
       { emoji: "📱", label: "SMS" },
       { emoji: "💬", label: "WhatsApp" },
-      { emoji: "📲", label: "App" },
+      { emoji: "📲", label: "Aplicação" },
     ],
   },
   {
     id: 5,
-    question: "O que você mais valoriza em um atendimento?",
+    question: "O que mais valoriza no atendimento?",
     options: [
       { emoji: "⚡", label: "Rapidez" },
       { emoji: "🎯", label: "Eficiência" },
@@ -59,7 +59,7 @@ const questions = [
   },
   {
     id: 6,
-    question: "Você recomendaria nossos serviços para amigos?",
+    question: "Recomendaria os nossos serviços aos seus amigos?",
     options: [
       { emoji: "💯", label: "Com certeza" },
       { emoji: "👍", label: "Provavelmente" },
@@ -119,7 +119,7 @@ const Quiz = () => {
       <div className="pt-6 pb-2 flex justify-center">
         <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 animate-fade-in">
           <Sparkles className="w-4 h-4 text-white" />
-          <span className="text-white text-sm font-medium">Pesquisa Especial</span>
+          <span className="text-white text-sm font-medium">Inquérito Especial</span>
         </div>
       </div>
 
@@ -159,7 +159,7 @@ const Quiz = () => {
         
         {/* Helper Text */}
         <p className="text-white/60 text-sm mt-6 animate-pulse">
-          Toque para selecionar sua resposta
+          Toque para seleccionar a sua resposta
         </p>
       </main>
       

@@ -56,7 +56,7 @@ const Loja = () => {
           <div className="container mx-auto flex items-center justify-center gap-2 relative">
             <PartyPopper className="w-4 h-4" />
             <p className="text-xs md:text-sm font-medium text-center">
-              🎉 Você ganhou um <span className="font-bold">Xiaomi GRÁTIS</span>! Resgate agora!
+              🎉 Ganhou um <span className="font-bold">Xiaomi GRÁTIS</span>! Receba o prémio agora!
             </p>
             <button onClick={() => setShowPrizeBanner(false)} className="absolute right-2 p-0.5 hover:bg-white/20 rounded-full transition-colors">
               <X className="w-3 h-3" />
@@ -69,7 +69,7 @@ const Loja = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.location.href = "/loja" + window.location.search}>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Xiaomi Logo" className="h-6 w-auto" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Logótipo da Xiaomi" className="h-6 w-auto" />
             <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
           </div>
 
@@ -202,7 +202,7 @@ const ProductCard = ({
           }}
           className="w-full bg-gradient-to-r from-orange to-orange-hover hover:from-orange-hover hover:to-orange text-white font-semibold py-5 rounded-xl shadow-md shadow-orange/20 hover:shadow-lg hover:shadow-orange/30 transition-all"
         >
-          Resgatar Agora
+          Receber o Prémio
         </Button>
       </div>
     </div>;

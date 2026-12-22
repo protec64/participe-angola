@@ -23,7 +23,7 @@ const ThankYou = () => {
             
             {/* Description */}
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Sua opinião é muito importante para nós. Agradecemos por dedicar seu tempo para responder nossa pesquisa.
+              A sua opinião é muito importante para nós. Agradecemos o tempo que dedicou a responder ao nosso inquérito.
             </p>
             
             {/* CTA Button */}

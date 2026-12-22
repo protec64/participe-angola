@@ -13,40 +13,40 @@ const Privacy = () => {
             
             <div className="space-y-4 text-muted-foreground">
               <p>
-                Esta Política de Privacidade descreve como suas informações pessoais são coletadas, 
-                usadas e compartilhadas quando você utiliza nosso serviço de pesquisa.
+                Esta Política de Privacidade descreve como as suas informações pessoais são recolhidas,
+                usadas e partilhadas quando utiliza o nosso serviço de inquérito.
               </p>
               
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
-                Informações Coletadas
+                Informações Recolhidas
               </h2>
               <p>
-                Coletamos informações que você nos fornece diretamente ao participar de nossas pesquisas, 
-                incluindo suas respostas e preferências.
+                Recolhemos informações que nos fornece directamente ao participar nos nossos inquéritos,
+                incluindo as suas respostas e preferências.
               </p>
               
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
-                Uso das Informações
+                Utilização das Informações
               </h2>
               <p>
-                Utilizamos as informações coletadas para melhorar nossos produtos e serviços, 
-                personalizar sua experiência e enviar comunicações relevantes.
+                Utilizamos as informações recolhidas para melhorar os nossos produtos e serviços,
+                personalizar a sua experiência e enviar comunicações relevantes.
               </p>
               
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
-                Compartilhamento de Dados
+                Partilha de Dados
               </h2>
               <p>
-                Não vendemos ou compartilhamos suas informações pessoais com terceiros, 
-                exceto quando necessário para cumprir obrigações legais.
+                Não vendemos ou partilhamos as suas informações pessoais com terceiros,
+                excepto quando necessário para cumprir obrigações legais.
               </p>
               
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
-                Seus Direitos
+                Os Seus Direitos
               </h2>
               <p>
-                Você tem o direito de acessar, corrigir ou excluir suas informações pessoais 
-                a qualquer momento. Entre em contato conosco para exercer esses direitos.
+                Tem o direito de aceder, corrigir ou eliminar as suas informações pessoais
+                a qualquer momento. Entre em contacto connosco para exercer esses direitos.
               </p>
             </div>
           </div>

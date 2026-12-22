@@ -9,21 +9,21 @@ const testimonials = [
     image: testimonial1,
     name: "Mariana Silva",
     location: "São Paulo, SP",
-    comment: "Não acreditei quando chegou! Celular novinho, na caixa lacrada. Só paguei o frete mesmo, incrível!",
+    comment: "Não acreditei quando chegou! Telemóvel novo, na caixa selada. Só paguei o envio mesmo, incrível!",
     date: "há 2 dias"
   },
   {
     image: testimonial2,
     name: "Carlos Eduardo",
     location: "Rio de Janeiro, RJ",
-    comment: "Achei que era golpe, mas arrisquei. Chegou em 5 dias! Melhor decisão que tomei, celular top demais.",
+    comment: "Achei que era uma burla, mas arrisquei. Chegou em 5 dias! Melhor decisão que tomei, telemóvel de excelente qualidade.",
     date: "há 4 dias"
   },
   {
     image: testimonial3,
     name: "Patrícia Oliveira",
     location: "Belo Horizonte, MG",
-    comment: "Ganhei o meu e já indiquei pra toda família. Produto original com nota fiscal. Super recomendo!",
+    comment: "Ganhei o meu e já indiquei a toda a família. Produto original com factura. Recomendo vivamente!",
     date: "há 1 semana"
   }
 ];
@@ -38,7 +38,7 @@ const TestimonialsSection = ({ show }: TestimonialsSectionProps) => {
       {/* Section Header */}
       <div className="flex items-center justify-center gap-2 mb-5">
         <MessageCircle className="w-5 h-5 text-orange" />
-        <h3 className="text-white font-semibold text-lg">O que dizem nossos ganhadores</h3>
+        <h3 className="text-white font-semibold text-lg">O que dizem os nossos vencedores</h3>
       </div>
       
       {/* Testimonials Carousel */}
@@ -63,11 +63,11 @@ const TestimonialsSection = ({ show }: TestimonialsSectionProps) => {
       <div className="flex items-center justify-center gap-6 mt-4">
         <div className="text-center">
           <p className="text-2xl font-bold text-white">50.847</p>
-          <p className="text-xs text-slate-400">Prêmios entregues</p>
+          <p className="text-xs text-slate-400">Prémios entregues</p>
         </div>
         <div className="w-px h-10 bg-slate-700" />
         <div className="text-center">
-          <p className="text-2xl font-bold text-white">4.9/5</p>
+          <p className="text-2xl font-bold text-white">4,9/5</p>
           <p className="text-xs text-slate-400">Avaliação média</p>
         </div>
         <div className="w-px h-10 bg-slate-700" />

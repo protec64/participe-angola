@@ -37,7 +37,7 @@ const ProductDetails = () => {
           <a href="#" onClick={(e) => { e.preventDefault(); window.location.href = "/loja" + window.location.search; }} className="flex items-center gap-2">
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" 
-              alt="Xiaomi Logo" 
+              alt="Logótipo da Xiaomi"
               className="h-6 w-auto" 
             />
             <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
@@ -115,7 +115,7 @@ const ProductDetails = () => {
                   ))}
                 </div>
                 <span className="text-muted-foreground text-sm">
-                  ({product.rating}) • {product.stock} em estoque
+                  ({product.rating}) • {product.stock} em stock
                 </span>
               </div>
 
@@ -134,18 +134,18 @@ const ProductDetails = () => {
                     {formatPrice(product.price)}
                   </p>
                   <span className="bg-orange/10 text-orange text-sm font-semibold px-2 py-1 rounded">
-                    Economize {formatPrice(product.originalPrice - product.price)}
+                    Poupe {formatPrice(product.originalPrice - product.price)}
                   </span>
                 </div>
                 <p className="text-muted-foreground text-sm">
-                  Taxa de resgate com {product.discount}% de desconto
+                  Taxa de recepção do prémio com {product.discount}% de desconto
                 </p>
               </div>
 
               {/* Stock Progress */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Estoque disponível</span>
+                  <span className="text-muted-foreground">Stock disponível</span>
                   <span className="text-orange font-semibold">{product.stock} unidades</span>
                 </div>
                 <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
@@ -170,8 +170,8 @@ const ProductDetails = () => {
                 <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-xl">
                   <Truck className="w-5 h-5 text-orange flex-shrink-0" />
                   <div>
-                    <p className="text-card-foreground text-sm font-medium">Frete Grátis</p>
-                    <p className="text-muted-foreground text-xs">Para todo Brasil</p>
+                    <p className="text-card-foreground text-sm font-medium">Entrega Gratuita</p>
+                    <p className="text-muted-foreground text-xs">Para todo o Brasil</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-xl">
