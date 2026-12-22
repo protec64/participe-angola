@@ -5,7 +5,7 @@ import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, L
 const reviews = [
   {
     id: 1,
-    name: "Maria Silva",
+    name: "Nzinga Mbandi",
     location: "Luanda, Luanda",
     time: "há 2 horas",
     text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
@@ -14,7 +14,7 @@ const reviews = [
   },
   {
     id: 2,
-    name: "Carlos Eduardo",
+    name: "Kiala Ngola",
     location: "Benguela, Benguela",
     time: "há 5 horas",
     text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
@@ -23,7 +23,7 @@ const reviews = [
   },
   {
     id: 3,
-    name: "Ana Beatriz",
+    name: "Mavungo Kiala",
     location: "Huambo, Huambo",
     time: "há 8 horas",
     text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
@@ -32,7 +32,7 @@ const reviews = [
   },
   {
     id: 4,
-    name: "Pedro Henrique",
+    name: "Ndala Kassoma",
     location: "Lubango, Huíla",
     time: "há 12 horas",
     text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
@@ -41,7 +41,7 @@ const reviews = [
   },
   {
     id: 5,
-    name: "Juliana Costa",
+    name: "Kukua Bunga",
     location: "Malanje, Malanje",
     time: "há 1 dia",
     text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
@@ -52,13 +52,13 @@ const reviews = [
 
 const tickerItems = [
   "🔥 +7.632 vencedores",
-  "🎉 Maria de Luanda ganhou",
-  "🏆 Carlos de Benguela recebeu o prémio",
-  "👩 Ana do Huambo recebeu!",
+  "🎉 Nzinga de Luanda ganhou",
+  "🏆 Kiala de Benguela recebeu o prémio",
+  "👩 Mavungo do Huambo recebeu!",
   "🔥 +7.632 vencedores",
-  "🎉 Maria de Luanda ganhou",
-  "🏆 Carlos de Benguela recebeu o prémio",
-  "👩 Ana do Huambo recebeu!",
+  "🎉 Nzinga de Luanda ganhou",
+  "🏆 Kiala de Benguela recebeu o prémio",
+  "👩 Mavungo do Huambo recebeu!",
 ];
 
 const VSL = () => {

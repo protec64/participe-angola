@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const reviews = [{
   id: 1,
-  name: "Maria Silva",
+  name: "Nzinga Mbandi",
   location: "São Paulo, SP",
   date: "há 2 horas",
   rating: 5,
@@ -13,7 +13,7 @@ const reviews = [{
   verified: true
 }, {
   id: 2,
-  name: "Carlos Eduardo",
+  name: "Kiala Ngola",
   location: "Rio de Janeiro, RJ",
   date: "há 5 horas",
   rating: 5,
@@ -22,7 +22,7 @@ const reviews = [{
   verified: true
 }, {
   id: 3,
-  name: "Ana Beatriz",
+  name: "Mavungo Kiala",
   location: "Belo Horizonte, MG",
   date: "há 8 horas",
   rating: 5,
@@ -31,7 +31,7 @@ const reviews = [{
   verified: true
 }, {
   id: 4,
-  name: "Pedro Henrique",
+  name: "Ndala Kassoma",
   location: "Curitiba, PR",
   date: "há 12 horas",
   rating: 5,
@@ -40,7 +40,7 @@ const reviews = [{
   verified: true
 }, {
   id: 5,
-  name: "Juliana Costa",
+  name: "Kukua Bunga",
   location: "Salvador, BA",
   date: "há 1 dia",
   rating: 5,
