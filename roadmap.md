@@ -17,3 +17,5 @@
 - [ ] Activar e verificar Pixel no navegador: não incluído no pedido de API de Conversões.
 - [ ] Verificar Purchase real após confirmação manual: aguarda administrador e pagamento real; nenhum pagamento fictício foi confirmado.
 - [x] Aplicar portes por produto no checkout e na validação do servidor: normal grátis / expressa 80,90 MT nos produtos 3–5.
+- [x] Enviar InitiateCheckout à Meta pela API de Conversões, com autorização de publicidade; envio confirmado pela Meta.
+- [x] Corrigir o navegador identificador que não chegava ao servidor, necessário para Lead, Contact e Purchase.
