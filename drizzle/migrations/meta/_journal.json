@@ -29,6 +29,13 @@
       "when": 1798001100267,
       "tag": "0003_scope_shipping_to_products",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798003702251,
+      "tag": "0004_record_meta_visit_events",
+      "breakpoints": true
     }
   ]
 }

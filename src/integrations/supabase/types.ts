@@ -242,6 +242,84 @@ export type Database = {
           },
         ]
       }
+      meta_visit_events: {
+        Row: {
+          attempted_at: string | null
+          client_ip: string | null
+          client_user_agent: string
+          consent_id: string
+          created_at: string
+          deleted_at: string | null
+          event_id: string
+          event_name: string
+          event_time: string
+          fbc: string | null
+          fbp: string | null
+          id: string
+          is_test: boolean
+          last_error: string | null
+          product_id: string
+          sent_at: string | null
+          source_url: string
+          state: string
+          updated_at: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string | null
+          client_ip?: string | null
+          client_user_agent: string
+          consent_id: string
+          created_at?: string
+          deleted_at?: string | null
+          event_id: string
+          event_name: string
+          event_time?: string
+          fbc?: string | null
+          fbp?: string | null
+          id?: string
+          is_test?: boolean
+          last_error?: string | null
+          product_id: string
+          sent_at?: string | null
+          source_url: string
+          state?: string
+          updated_at?: string
+          visitor_id: string
+        }
+        Update: {
+          attempted_at?: string | null
+          client_ip?: string | null
+          client_user_agent?: string
+          consent_id?: string
+          created_at?: string
+          deleted_at?: string | null
+          event_id?: string
+          event_name?: string
+          event_time?: string
+          fbc?: string | null
+          fbp?: string | null
+          id?: string
+          is_test?: boolean
+          last_error?: string | null
+          product_id?: string
+          sent_at?: string | null
+          source_url?: string
+          state?: string
+          updated_at?: string
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meta_visit_events_consent_id_fkey"
+            columns: ["consent_id"]
+            isOneToOne: false
+            referencedRelation: "checkout_consents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_contacts: {
         Row: {
           created_at: string
