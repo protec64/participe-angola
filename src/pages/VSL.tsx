@@ -94,7 +94,7 @@ const VSL = () => {
   // Load Vturb player script
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = "https://scripts.converteai.net/f3ed0bc5-1481-4ed5-9287-6fd7423d7f7f/players/6971d70c521058214caf27d8/v4/player.js";
+    script.src = "https://scripts.converteai.net/65908a7c-4a08-4236-8f0b-c9406cbac7e0/players/6b2b620e5032537c21b59489/v4/player.js";
     script.async = true;
     document.head.appendChild(script);
     return () => {
@@ -191,7 +191,7 @@ const VSL = () => {
             <div className="bg-slate-950 rounded-xl sm:rounded-2xl overflow-hidden">
               <div
                 dangerouslySetInnerHTML={{
-                  __html: `<vturb-smartplayer id="vid-6971d70c521058214caf27d8" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`,
+                  __html: `<vturb-smartplayer id="vid-6b2b620e5032537c21b59489" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`,
                 }}
               />
             </div>
