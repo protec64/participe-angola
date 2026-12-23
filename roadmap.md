@@ -14,8 +14,18 @@
 - [ ] Confirmar prazos de entrega de exemplo: aguarda confirmação do utilizador.
 - [x] Ligar a Meta e seleccionar o Pixel MOÇAMBIQUE na conta REAL 1.
 - [x] Activar API de Conversões no Pixel MOÇAMBIQUE; Meta confirmou um evento fictício com TEST39538. Testes de autorização, pagamento e valores passaram; checkout sem autorização bloqueia Lead e Contact.
-- [ ] Activar e verificar Pixel no navegador: não incluído no pedido de API de Conversões.
+- [x] Activar Pixel no navegador em todas as páginas públicas.
 - [ ] Verificar Purchase real após confirmação manual: aguarda administrador e pagamento real; nenhum pagamento fictício foi confirmado.
 - [x] Aplicar portes por produto no checkout e na validação do servidor: normal grátis / expressa 80,90 MT nos produtos 3–5.
 - [x] Enviar InitiateCheckout à Meta pela API de Conversões, com autorização de publicidade; envio confirmado pela Meta.
 - [x] Corrigir o navegador identificador que não chegava ao servidor, necessário para Lead, Contact e Purchase.
+
+## Meta Pixel + API de Conversões (especificação de 23/12/2026)
+- [x] Medição activa por omissão fora das regiões de consentimento prévio; aviso oculto; recusa e sinal de privacidade respeitados; dados de contacto só com aceitação explícita.
+- [x] Base de dados, servidor e site: seis eventos com IDs partilhados, atribuição, fila e reenvio (de hora a hora e a cada visita).
+- [x] Painel: «Rastreamento e Integrações», «Histórico de eventos Meta», «Confirmar pagamento» na lista, novas métricas.
+- [x] Verificado com eventos de teste da Meta (TEST39538): PageView, ViewContent, InitiateCheckout, Lead, Contact e Purchase aceites; segunda confirmação recusada.
+- [ ] Ver o painel com sessão de administrador (confirmação pelo botão, histórico, definições): aguarda início de sessão de jwelington614@gmail.com; a confirmação foi verificada directamente na base de dados.
+- [ ] Simular indisponibilidade real da Meta: não é possível provocá-la; regras de reenvio cobertas por testes automáticos e a fila enviou um Purchase pendente.
+- [ ] Publicar o site para o Pixel e os novos eventos ficarem activos para os visitantes.
+- [ ] Remover a encomenda antiga «Verificação Técnica CAPI» no painel.

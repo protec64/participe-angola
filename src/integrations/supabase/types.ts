@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           accepted_at: string | null
           advertising: boolean
+          advertising_explicit: boolean
           analytics: boolean
           capability_hash: string
           created_at: string
@@ -32,6 +33,7 @@ export type Database = {
         Insert: {
           accepted_at?: string | null
           advertising?: boolean
+          advertising_explicit?: boolean
           analytics?: boolean
           capability_hash: string
           created_at?: string
@@ -45,6 +47,7 @@ export type Database = {
         Update: {
           accepted_at?: string | null
           advertising?: boolean
+          advertising_explicit?: boolean
           analytics?: boolean
           capability_hash?: string
           created_at?: string
@@ -108,6 +111,12 @@ export type Database = {
           id: number
           logo_url: string
           manual_enabled: boolean
+          meta_capi_enabled: boolean
+          meta_events_enabled: NonNullable<Json>
+          meta_integration_name: string
+          meta_pixel_enabled: boolean
+          meta_test_event_code: string
+          meta_test_mode: boolean
           pixel_id: string
           store_name: string
           updated_at: string
@@ -122,6 +131,12 @@ export type Database = {
           id?: number
           logo_url?: string
           manual_enabled?: boolean
+          meta_capi_enabled?: boolean
+          meta_events_enabled?: NonNullable<Json>
+          meta_integration_name?: string
+          meta_pixel_enabled?: boolean
+          meta_test_event_code?: string
+          meta_test_mode?: boolean
           pixel_id?: string
           store_name?: string
           updated_at?: string
@@ -135,6 +150,12 @@ export type Database = {
           id?: number
           logo_url?: string
           manual_enabled?: boolean
+          meta_capi_enabled?: boolean
+          meta_events_enabled?: NonNullable<Json>
+          meta_integration_name?: string
+          meta_pixel_enabled?: boolean
+          meta_test_event_code?: string
+          meta_test_mode?: boolean
           pixel_id?: string
           store_name?: string
           updated_at?: string
@@ -191,14 +212,21 @@ export type Database = {
       meta_events: {
         Row: {
           attempted_at: string | null
+          attempts: number
           created_at: string
           deleted_at: string | null
+          environment: string
           event_id: string
           event_name: string
           event_time: string
+          events_received: number | null
+          fbtrace_id: string | null
           id: string
           last_error: string | null
+          next_attempt_at: string | null
           order_id: string
+          pixel_id: string | null
+          response_code: number | null
           sent_at: string | null
           state: string
           updated_at: string
@@ -206,28 +234,42 @@ export type Database = {
         ComputedFields: never
         Insert: {
           attempted_at?: string | null
+          attempts?: number
           created_at?: string
           deleted_at?: string | null
+          environment?: string
           event_id: string
           event_name: string
           event_time?: string
+          events_received?: number | null
+          fbtrace_id?: string | null
           id?: string
           last_error?: string | null
+          next_attempt_at?: string | null
           order_id: string
+          pixel_id?: string | null
+          response_code?: number | null
           sent_at?: string | null
           state?: string
           updated_at?: string
         }
         Update: {
           attempted_at?: string | null
+          attempts?: number
           created_at?: string
           deleted_at?: string | null
+          environment?: string
           event_id?: string
           event_name?: string
           event_time?: string
+          events_received?: number | null
+          fbtrace_id?: string | null
           id?: string
           last_error?: string | null
+          next_attempt_at?: string | null
           order_id?: string
+          pixel_id?: string | null
+          response_code?: number | null
           sent_at?: string | null
           state?: string
           updated_at?: string
@@ -238,6 +280,121 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meta_site_events: {
+        Row: {
+          attempted_at: string | null
+          attempts: number
+          client_ip: string | null
+          client_user_agent: string
+          consent_id: string
+          content_category: string | null
+          content_name: string | null
+          created_at: string
+          deleted_at: string | null
+          environment: string
+          event_id: string
+          event_name: string
+          event_time: string
+          events_received: number | null
+          fbc: string | null
+          fbp: string | null
+          fbtrace_id: string | null
+          id: string
+          is_test: boolean
+          last_error: string | null
+          next_attempt_at: string | null
+          pixel_id: string | null
+          product_id: string | null
+          response_code: number | null
+          sent_at: string | null
+          source_url: string
+          state: string
+          updated_at: string
+          value_cents: number | null
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string | null
+          attempts?: number
+          client_ip?: string | null
+          client_user_agent: string
+          consent_id: string
+          content_category?: string | null
+          content_name?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          environment?: string
+          event_id: string
+          event_name: string
+          event_time?: string
+          events_received?: number | null
+          fbc?: string | null
+          fbp?: string | null
+          fbtrace_id?: string | null
+          id?: string
+          is_test?: boolean
+          last_error?: string | null
+          next_attempt_at?: string | null
+          pixel_id?: string | null
+          product_id?: string | null
+          response_code?: number | null
+          sent_at?: string | null
+          source_url: string
+          state?: string
+          updated_at?: string
+          value_cents?: number | null
+          visitor_id: string
+        }
+        Update: {
+          attempted_at?: string | null
+          attempts?: number
+          client_ip?: string | null
+          client_user_agent?: string
+          consent_id?: string
+          content_category?: string | null
+          content_name?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          environment?: string
+          event_id?: string
+          event_name?: string
+          event_time?: string
+          events_received?: number | null
+          fbc?: string | null
+          fbp?: string | null
+          fbtrace_id?: string | null
+          id?: string
+          is_test?: boolean
+          last_error?: string | null
+          next_attempt_at?: string | null
+          pixel_id?: string | null
+          product_id?: string | null
+          response_code?: number | null
+          sent_at?: string | null
+          source_url?: string
+          state?: string
+          updated_at?: string
+          value_cents?: number | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meta_site_events_consent_id_fkey"
+            columns: ["consent_id"]
+            isOneToOne: false
+            referencedRelation: "checkout_consents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meta_site_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "checkout_products"
             referencedColumns: ["id"]
           },
         ]
@@ -420,11 +577,14 @@ export type Database = {
           house_number: string
           id: string
           is_test: boolean
+          matching_at_order: boolean
           neighbourhood: string
           notes: string
           order_number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
+          payment_reference: string | null
           phone: string
           product_id: string
           product_image: string
@@ -442,6 +602,7 @@ export type Database = {
           unit_price_cents: number
           updated_at: string
           utm: NonNullable<Json>
+          whatsapp_click_count: number
           whatsapp_clicked_at: string | null
         }
         ComputedFields: never
@@ -463,11 +624,14 @@ export type Database = {
           house_number?: string
           id?: string
           is_test?: boolean
+          matching_at_order?: boolean
           neighbourhood: string
           notes?: string
           order_number?: string
           paid_at?: string | null
           paid_by?: string | null
+          payment_method?: string | null
+          payment_reference?: string | null
           phone: string
           product_id: string
           product_image?: string
@@ -485,6 +649,7 @@ export type Database = {
           unit_price_cents: number
           updated_at?: string
           utm?: NonNullable<Json>
+          whatsapp_click_count?: number
           whatsapp_clicked_at?: string | null
         }
         Update: {
@@ -505,11 +670,14 @@ export type Database = {
           house_number?: string
           id?: string
           is_test?: boolean
+          matching_at_order?: boolean
           neighbourhood?: string
           notes?: string
           order_number?: string
           paid_at?: string | null
           paid_by?: string | null
+          payment_method?: string | null
+          payment_reference?: string | null
           phone?: string
           product_id?: string
           product_image?: string
@@ -527,6 +695,7 @@ export type Database = {
           unit_price_cents?: number
           updated_at?: string
           utm?: NonNullable<Json>
+          whatsapp_click_count?: number
           whatsapp_clicked_at?: string | null
         }
         Relationships: [
@@ -617,7 +786,34 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      meta_event_logs: {
+        Row: {
+          attempted_at: string | null
+          attempts: number | null
+          channel: string | null
+          created_at: string | null
+          currency: string | null
+          environment: string | null
+          event_id: string | null
+          event_name: string | null
+          event_time: string | null
+          events_received: number | null
+          fbtrace_id: string | null
+          id: string | null
+          last_error: string | null
+          next_attempt_at: string | null
+          order_id: string | null
+          order_number: string | null
+          pixel_id: string | null
+          response_code: number | null
+          sent_at: string | null
+          source: string | null
+          state: string | null
+          value_cents: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       change_order_status: {
@@ -640,11 +836,14 @@ export type Database = {
           house_number: string
           id: string
           is_test: boolean
+          matching_at_order: boolean
           neighbourhood: string
           notes: string
           order_number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
+          payment_reference: string | null
           phone: string
           product_id: string
           product_image: string
@@ -662,6 +861,7 @@ export type Database = {
           unit_price_cents: number
           updated_at: string
           utm: NonNullable<Json>
+          whatsapp_click_count: number
           whatsapp_clicked_at: string | null
         }
         SetofOptions: {
@@ -674,6 +874,66 @@ export type Database = {
       checkout_metrics: {
         Args: { p_from: string; p_to: string }
         Returns: Json
+      }
+      confirm_order_payment: {
+        Args: {
+          p_expected_total: number
+          p_method?: string
+          p_order: string
+          p_reference?: string
+        }
+        Returns: {
+          advertising_at_order: boolean
+          capability_hash: string
+          city: string
+          client_ip: string | null
+          client_user_agent: string
+          consent_id: string
+          created_at: string
+          currency: string
+          customer_name: string
+          deleted_at: string | null
+          email: string | null
+          fbc: string | null
+          fbclid: string | null
+          fbp: string | null
+          house_number: string
+          id: string
+          is_test: boolean
+          matching_at_order: boolean
+          neighbourhood: string
+          notes: string
+          order_number: string
+          paid_at: string | null
+          paid_by: string | null
+          payment_method: string | null
+          payment_reference: string | null
+          phone: string
+          product_id: string
+          product_image: string
+          product_name: string
+          province: string
+          quantity: number
+          reference_point: string
+          shipping_cents: number
+          shipping_id: string
+          shipping_name: string
+          source_url: string
+          status: string
+          street: string
+          total_cents: number
+          unit_price_cents: number
+          updated_at: string
+          utm: NonNullable<Json>
+          whatsapp_click_count: number
+          whatsapp_clicked_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       create_manual_order: {
         Args: { p_data: Json; p_hash: string }
@@ -695,11 +955,14 @@ export type Database = {
           house_number: string
           id: string
           is_test: boolean
+          matching_at_order: boolean
           neighbourhood: string
           notes: string
           order_number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
+          payment_reference: string | null
           phone: string
           product_id: string
           product_image: string
@@ -717,6 +980,7 @@ export type Database = {
           unit_price_cents: number
           updated_at: string
           utm: NonNullable<Json>
+          whatsapp_click_count: number
           whatsapp_clicked_at: string | null
         }
         SetofOptions: {
@@ -753,11 +1017,14 @@ export type Database = {
           house_number: string
           id: string
           is_test: boolean
+          matching_at_order: boolean
           neighbourhood: string
           notes: string
           order_number: string
           paid_at: string | null
           paid_by: string | null
+          payment_method: string | null
+          payment_reference: string | null
           phone: string
           product_id: string
           product_image: string
@@ -775,6 +1042,7 @@ export type Database = {
           unit_price_cents: number
           updated_at: string
           utm: NonNullable<Json>
+          whatsapp_click_count: number
           whatsapp_clicked_at: string | null
         }
         SetofOptions: {

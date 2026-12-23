@@ -36,6 +36,13 @@
       "when": 1798003702251,
       "tag": "0004_record_meta_visit_events",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798004650713,
+      "tag": "0005_meta_pixel_capi_full_tracking",
+      "breakpoints": true
     }
   ]
 }

@@ -1,55 +1,112 @@
 import { z } from 'npm:zod@3';
-import { adminClient, corsHeaders, response, hash, provinces, receipt, sendMeta, sendMetaVisit } from '../_shared/manual.ts';
-const short=z.string().trim().max(100);
-const base=z.object({capability:z.string().uuid()});
-const consent=base.extend({action:z.literal('consent'),advertising:z.boolean(),analytics:z.boolean(),gpc:z.boolean().default(false)});
-const visit=base.extend({action:z.literal('visit'),visitor_id:z.string().uuid(),event_id:z.string().uuid(),kind:z.enum(['PageView','InitiateCheckout']),product_id:z.string().uuid(),source_url:z.string().url().max(500),user_agent:z.string().max(500).optional(),fbp:z.string().max(300).optional(),fbc:z.string().max(300).optional()});
-const order=base.extend({action:z.literal('create'),user_agent:z.string().max(500).optional(),data:z.object({customer_name:short.min(2),phone:z.string().regex(/^2588[2-7][0-9]{7}$/),email:z.union([z.string().email().max(255),z.literal('')]),province:z.enum(provinces),city:short.min(2),neighbourhood:short.min(2),street:z.string().trim().max(150),house_number:z.string().trim().max(30),reference_point:z.string().trim().min(3).max(300),notes:z.string().trim().max(1000),product_id:z.string().uuid(),shipping_id:z.string().uuid(),quantity:z.number().int().min(1).max(10),expected_unit:z.number().int().min(0),expected_shipping:z.number().int().min(0),utm:z.record(z.string().max(300)).refine(v=>Object.keys(v).length<=15),fbclid:z.string().max(300).optional(),fbp:z.string().max(300).optional(),fbc:z.string().max(300).optional(),source_url:z.string().url().max(500),privacy:z.literal(true),website:z.string().max(0)})});
-const schema=z.discriminatedUnion('action',[consent,visit,order,base.extend({action:z.literal('receipt')}),base.extend({action:z.literal('contact'),event_id:z.string().uuid()})]);
-Deno.serve(async req=>{
- if(req.method==='OPTIONS')return new Response('ok',{headers:corsHeaders});
- if(req.method!=='POST')return response({error:'Método não permitido'},405);
- try {
-  if(Number(req.headers.get('content-length'))>20000)return response({error:'Pedido demasiado grande'},413);
-  const input=schema.safeParse(await req.json());if(!input.success)return response({error:'Verifique os dados introduzidos'},400);
-  const body=input.data;const db=adminClient();const capabilityHash=await hash(body.capability);
-  if(body.action==='consent') {
-   const advertising=body.advertising&&!body.gpc; const analytics=body.analytics&&!body.gpc;
-   const {data:old}=await db.from('checkout_consents').select('accepted_at').eq('capability_hash',capabilityHash).maybeSingle();
-   const {error}=await db.from('checkout_consents').upsert({capability_hash:capabilityHash,advertising,analytics,notice_version:'mz-checkout-v1',notice:'Publicidade Meta: eventos de início do formulário, encomenda e contacto; identificadores e dados de contacto para correspondência, apenas com autorização. Estatísticas do checkout com autorização independente. Pode retirar em Definições de cookies.',accepted_at:advertising?(old?.accepted_at??new Date().toISOString()):old?.accepted_at,withdrawn_at:advertising?null:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'capability_hash'});
-   if(error)throw error;return response({ok:true});
-  }
-  const {data:c}=await db.from('checkout_consents').select('*').eq('capability_hash',capabilityHash).maybeSingle();
-  if(!c)return response({error:'Defina as suas preferências de privacidade'},400);
-  if(body.action==='visit'){
-   const {data:product}=await db.from('checkout_products').select('is_test,id').eq('id',body.product_id).maybeSingle();
-   if(!product)return response({error:'Produto inválido'},400);
-   if(c.analytics){const {error}=await db.from('checkout_visits').upsert({visitor_id:body.visitor_id,event_id:body.event_id,kind:body.kind,consent_id:c.id,is_test:product.is_test},{onConflict:'event_id',ignoreDuplicates:true});if(error)throw error;}
-   // The Meta visit event is independent of the statistics record: it needs the advertising permission only.
-   let metaEventId:string|undefined;
-   if(body.kind==='InitiateCheckout'&&c.advertising&&!product.is_test){
-    const source=new URL(body.source_url);source.search='';source.hash='';
-    const {data:ev,error}=await db.from('meta_visit_events').insert({visitor_id:body.visitor_id,consent_id:c.id,product_id:product.id,event_name:body.kind,event_id:body.event_id,client_user_agent:(body.user_agent??req.headers.get('user-agent')??'').slice(0,500),client_ip:req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()??null,fbp:body.fbp??null,fbc:body.fbc??null,source_url:source.href,is_test:false}).select('id').maybeSingle();
-    if(error)throw error;
-    metaEventId=ev?.id;
-   }
-   if(metaEventId)await sendMetaVisit(metaEventId);
-   return response({ok:true});
-  }
-  if(body.action==='create'){
-   const origin=req.headers.get('origin');const source=new URL(body.data.source_url);if(origin && source.origin!==origin)return response({error:'Origem inválida'},400);
-   // Strip all URL identifiers before forwarding the page URL to Meta.
-   source.search='';source.hash='';
-   const {data:o,error}=await db.rpc('create_manual_order',{p_hash:capabilityHash,p_data:{...body.data,source_url:source.href,client_user_agent:(body.user_agent??req.headers.get('user-agent')??'').slice(0,500),client_ip:req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()??null}});
-   if(error)return response({error:error.message},400);
-   await sendMeta(o.id,'Lead');return response({order:receipt(o),event_id:`${o.id}:Lead`});
-  }
-  let o; if(body.action==='contact'){const result=await db.rpc('record_order_contact',{p_hash:capabilityHash,p_event:body.event_id});if(result.error)throw result.error;o=result.data;}else{const result=await db.from('orders').select('*').eq('capability_hash',capabilityHash).maybeSingle();if(result.error)throw result.error;o=result.data;}
-  if(!o)return response({order:null});
-  const {data:cfg}=await db.from('checkout_settings').select('whatsapp,whatsapp_message').eq('id',1).maybeSingle();
-  if(body.action==='contact')await sendMeta(o.id,'Contact');
-  const [whole,fraction]=(o.total_cents/100).toFixed(2).split('.');const money=whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+fraction+' MT';
-  const text=(cfg?.whatsapp_message??'Encomenda #{pedido}: {produto}, quantidade {quantidade}, total {total}.').replaceAll('{pedido}',o.order_number).replaceAll('{produto}',o.product_name).replaceAll('{entrega}',o.shipping_name).replaceAll('{quantidade}',String(o.quantity)).replaceAll('{total}',money);
-  return response({order:receipt(o),whatsapp_url:cfg?.whatsapp?`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`:null,event_id:`${o.id}:Contact`});
- }catch{return response({error:'Não foi possível concluir. Tente novamente; a encomenda não será duplicada.'},500);}
+import { adminClient, corsHeaders, response, hash, provinces, receipt } from '../_shared/manual.ts';
+import { SITE_EVENTS, sendMeta, sendSiteEvents, processDueMetaEvents } from '../_shared/meta.ts';
+
+const NOTICE_VERSION = 'mz-checkout-v2';
+const NOTICE = 'Publicidade Meta: visitas a páginas, visualização de conteúdo, início de checkout, encomenda, contacto e pagamento confirmado, com navegador, endereço IP e identificadores de atribuição. Activa por omissão fora das regiões que exigem consentimento prévio; telemóvel, e-mail, nome e localidade só com aceitação explícita. Pode recusar em Definições de cookies.';
+
+const short = z.string().trim().max(100);
+const base = z.object({ capability: z.string().uuid() });
+const choices = { advertising: z.boolean(), explicit: z.boolean().default(false), analytics: z.boolean().default(false), gpc: z.boolean().default(false) };
+const consent = base.extend({ action: z.literal('consent'), ...choices });
+const identifiers = { user_agent: z.string().max(500).optional(), fbp: z.string().max(300).optional(), fbc: z.string().max(300).optional() };
+// Kept for pages published before the site-wide tracker existed.
+const visit = base.extend({ action: z.literal('visit'), visitor_id: z.string().uuid(), event_id: z.string().uuid(), kind: z.enum(['PageView', 'InitiateCheckout']), product_id: z.string().uuid(), source_url: z.string().url().max(500), ...identifiers });
+// "capability" is the visitor's opaque device identifier: it keys the visitor's permission record.
+const track = base.extend({ action: z.literal('track'), ...choices, events: z.array(z.object({ name: z.enum(SITE_EVENTS), event_id: z.string().uuid() })).max(3).default([]), source_url: z.string().url().max(500), page_title: z.string().trim().max(250).optional(), page_category: z.string().trim().max(60).optional(), product_legacy_id: z.number().int().min(1).max(5).optional(), checkout: z.boolean().default(false), ...identifiers });
+const order = base.extend({ action: z.literal('create'), user_agent: z.string().max(500).optional(), data: z.object({ customer_name: short.min(2), phone: z.string().regex(/^2588[2-7][0-9]{7}$/), email: z.union([z.string().email().max(255), z.literal('')]), province: z.enum(provinces), city: short.min(2), neighbourhood: short.min(2), street: z.string().trim().max(150), house_number: z.string().trim().max(30), reference_point: z.string().trim().min(3).max(300), notes: z.string().trim().max(1000), product_id: z.string().uuid(), shipping_id: z.string().uuid(), quantity: z.number().int().min(1).max(10), expected_unit: z.number().int().min(0), expected_shipping: z.number().int().min(0), utm: z.record(z.string().max(300)).refine(v => Object.keys(v).length <= 15), fbclid: z.string().max(300).optional(), fbp: z.string().max(300).optional(), fbc: z.string().max(300).optional(), source_url: z.string().url().max(500), privacy: z.literal(true), website: z.string().max(0) }) });
+const schema = z.discriminatedUnion('action', [consent, visit, track, order, base.extend({ action: z.literal('receipt') }), base.extend({ action: z.literal('contact'), event_id: z.string().uuid() })]);
+
+type Db = ReturnType<typeof adminClient>;
+function cleanUrl(url: string) { const u = new URL(url); u.search = ''; u.hash = ''; return u.href; }
+function clientIp(req: Request) { return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null; }
+// The User-Agent header does not reach this function; the browser passes it in the body.
+function userAgent(req: Request, body?: string) { return (body ?? req.headers.get('user-agent') ?? '').slice(0, 500); }
+
+/** Saves the visitor's current permission. The browser's privacy signal always wins. */
+async function saveConsent(db: Db, capabilityHash: string, c: { advertising: boolean; explicit: boolean; analytics: boolean; gpc: boolean }) {
+  const advertising = c.advertising && !c.gpc; const explicit = advertising && c.explicit; const analytics = c.analytics && !c.gpc;
+  const { data: old } = await db.from('checkout_consents').select('accepted_at,advertising').eq('capability_hash', capabilityHash).maybeSingle();
+  const now = new Date().toISOString();
+  const { data, error } = await db.from('checkout_consents').upsert({ capability_hash: capabilityHash, advertising, advertising_explicit: explicit, analytics, notice_version: NOTICE_VERSION, notice: NOTICE, accepted_at: explicit ? (old?.accepted_at ?? now) : old?.accepted_at, withdrawn_at: advertising ? null : now, updated_at: now }, { onConflict: 'capability_hash' }).select('*').maybeSingle();
+  if (error) throw error;
+  return data;
+}
+async function orderEventIds(db: Db, orderId: string) {
+  const { data } = await db.from('meta_events').select('event_name,event_id').eq('order_id', orderId);
+  return Object.fromEntries((data ?? []).map(e => [e.event_name, e.event_id]));
+}
+
+Deno.serve(async req => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return response({ error: 'Método não permitido' }, 405);
+  try {
+    if (Number(req.headers.get('content-length')) > 20000) return response({ error: 'Pedido demasiado grande' }, 413);
+    const input = schema.safeParse(await req.json()); if (!input.success) return response({ error: 'Verifique os dados introduzidos' }, 400);
+    const body = input.data; const db = adminClient(); const capabilityHash = await hash(body.capability);
+    const origin = req.headers.get('origin');
+
+    if (body.action === 'consent') { await saveConsent(db, capabilityHash, body); return response({ ok: true }); }
+
+    if (body.action === 'track') {
+      if (origin && new URL(body.source_url).origin !== origin) return response({ error: 'Origem inválida' }, 400);
+      const c = await saveConsent(db, capabilityHash, body);
+      if (!c || !body.events.length) return response({ ok: true });
+      // Product name and price always come from the catalogue, never from the browser.
+      const product = body.product_legacy_id ? (await db.from('checkout_products').select('id,name,price_cents,is_test,deleted_at').eq('legacy_id', body.product_legacy_id).maybeSingle()).data : null;
+      const usable = product && !product.deleted_at ? product : null;
+      if (c.analytics && body.checkout && usable) {
+        const rows = body.events.filter(e => e.name !== 'ViewContent').map(e => ({ visitor_id: body.capability, event_id: e.event_id, kind: e.name, consent_id: c.id, is_test: usable.is_test }));
+        if (rows.length) { const { error } = await db.from('checkout_visits').upsert(rows, { onConflict: 'event_id', ignoreDuplicates: true }); if (error) throw error; }
+      }
+      if (c.advertising && !usable?.is_test) {
+        const events = body.events.filter(e => e.name !== 'InitiateCheckout' || (body.checkout && usable));
+        const price = usable && typeof usable.price_cents === 'number' ? usable.price_cents : null;
+        const rows = events.map(e => ({ visitor_id: body.capability, consent_id: c.id, event_name: e.name, event_id: e.event_id, client_user_agent: userAgent(req, body.user_agent), client_ip: clientIp(req), fbp: body.fbp ?? null, fbc: body.fbc ?? null, source_url: cleanUrl(body.source_url), product_id: usable?.id ?? null, content_name: e.name === 'PageView' ? null : (usable?.name ?? body.page_title ?? null), content_category: e.name === 'PageView' ? null : (body.page_category ?? null), value_cents: e.name === 'PageView' ? null : price, is_test: false }));
+        if (rows.length) {
+          const { data: saved, error } = await db.from('meta_site_events').upsert(rows, { onConflict: 'event_id', ignoreDuplicates: true }).select('id');
+          if (error) throw error;
+          await sendSiteEvents((saved ?? []).map(r => r.id));
+        }
+      }
+      await processDueMetaEvents(3).catch(() => null);
+      return response({ ok: true });
+    }
+
+    const { data: c } = await db.from('checkout_consents').select('*').eq('capability_hash', capabilityHash).maybeSingle();
+    if (!c) return response({ error: 'Defina as suas preferências de privacidade' }, 400);
+
+    if (body.action === 'visit') {
+      const { data: product } = await db.from('checkout_products').select('is_test,id,name,price_cents').eq('id', body.product_id).maybeSingle();
+      if (!product) return response({ error: 'Produto inválido' }, 400);
+      if (c.analytics) { const { error } = await db.from('checkout_visits').upsert({ visitor_id: body.visitor_id, event_id: body.event_id, kind: body.kind, consent_id: c.id, is_test: product.is_test }, { onConflict: 'event_id', ignoreDuplicates: true }); if (error) throw error; }
+      if (body.kind === 'InitiateCheckout' && c.advertising && !product.is_test) {
+        const { data: saved, error } = await db.from('meta_site_events').upsert({ visitor_id: body.visitor_id, consent_id: c.id, event_name: 'InitiateCheckout', event_id: body.event_id, client_user_agent: userAgent(req, body.user_agent), client_ip: clientIp(req), fbp: body.fbp ?? null, fbc: body.fbc ?? null, source_url: cleanUrl(body.source_url), product_id: product.id, content_name: product.name, content_category: 'Checkout', value_cents: product.price_cents, is_test: false }, { onConflict: 'event_id', ignoreDuplicates: true }).select('id');
+        if (error) throw error;
+        await sendSiteEvents((saved ?? []).map(r => r.id));
+      }
+      return response({ ok: true });
+    }
+
+    if (body.action === 'create') {
+      if (origin && new URL(body.data.source_url).origin !== origin) return response({ error: 'Origem inválida' }, 400);
+      // Strip all URL identifiers before forwarding the page URL to Meta.
+      const { data: o, error } = await db.rpc('create_manual_order', { p_hash: capabilityHash, p_data: { ...body.data, source_url: cleanUrl(body.data.source_url), client_user_agent: userAgent(req, body.user_agent), client_ip: clientIp(req) } });
+      if (error) return response({ error: error.message }, 400);
+      await sendMeta(o.id, 'Lead');
+      const ids = await orderEventIds(db, o.id);
+      return response({ order: receipt(o), event_id: ids.Lead, events: ids });
+    }
+
+    let o;
+    if (body.action === 'contact') { const result = await db.rpc('record_order_contact', { p_hash: capabilityHash, p_event: body.event_id }); if (result.error) throw result.error; o = result.data; }
+    else { const result = await db.from('orders').select('*').eq('capability_hash', capabilityHash).maybeSingle(); if (result.error) throw result.error; o = result.data; }
+    if (!o) return response({ order: null });
+    const { data: cfg } = await db.from('checkout_settings').select('whatsapp,whatsapp_message').eq('id', 1).maybeSingle();
+    if (body.action === 'contact') await sendMeta(o.id, 'Contact');
+    const ids = await orderEventIds(db, o.id);
+    const [whole, fraction] = (o.total_cents / 100).toFixed(2).split('.'); const money = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + fraction + ' MT';
+    const text = (cfg?.whatsapp_message ?? 'Encomenda #{pedido}: {produto}, quantidade {quantidade}, total {total}.').replaceAll('{pedido}', o.order_number).replaceAll('{produto}', o.product_name).replaceAll('{entrega}', o.shipping_name).replaceAll('{quantidade}', String(o.quantity)).replaceAll('{total}', money);
+    return response({ order: receipt(o), whatsapp_url: cfg?.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : null, event_id: ids.Contact, events: ids });
+  } catch { return response({ error: 'Não foi possível concluir. Tente novamente; a encomenda não será duplicada.' }, 500); }
 });
