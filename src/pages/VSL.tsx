@@ -1,3 +1,4 @@
+import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 
 import { useEffect, useState } from "react";
 import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, Lock, Flame, Star, MessageCircle, ThumbsUp } from "lucide-react";
@@ -153,9 +154,11 @@ const VSL = () => {
                 Promoção Oficial
               </span>
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png"
+                src={xiaomiLogo.url}
                 alt="Xiaomi"
-                className="h-4 sm:h-5 brightness-0 invert"
+                width={20}
+                height={20}
+                className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 object-contain"
               />
             </div>
           </div>

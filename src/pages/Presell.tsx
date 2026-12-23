@@ -1,3 +1,4 @@
+import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 import { useEffect, useState, useRef } from "react";
 import { Shield, Lock, ArrowRight, Star, ChevronDown, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown, Eye, TrendingUp, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -316,7 +317,7 @@ const Presell = () => {
         <footer className="relative bg-slate-950 text-white py-16 border-t border-white/5">
           <div className="max-w-4xl mx-auto px-4">
             <div className="flex justify-center mb-10">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Xiaomi_logo_%282021-%29.svg/2048px-Xiaomi_logo_%282021-%29.svg.png" alt="Xiaomi" className="h-12 brightness-0 invert opacity-60 hover:opacity-100 transition-opacity" />
+              <img src={xiaomiLogo.url} alt="Xiaomi" width={48} height={48} className="h-12 w-12 object-contain" />
             </div>
 
             <div className="text-center mb-10">

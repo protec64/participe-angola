@@ -1,3 +1,4 @@
+import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Gift, X, PartyPopper } from "lucide-react";
@@ -69,7 +70,7 @@ const Loja = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.location.href = "/loja" + window.location.search}>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg" alt="Logótipo da Xiaomi" className="h-6 w-auto" />
+            <img src={xiaomiLogo.url} alt="Logótipo da Xiaomi" className="h-6 w-auto" />
             <span className="text-lg font-semibold text-card-foreground">Xiaomi</span>
           </div>
 
