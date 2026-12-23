@@ -8,3 +8,5 @@ export async function invoke<T>(name:string,body:unknown):Promise<T>{
 // Only opaque capabilities live on the device; order/customer data always lives in Cloud.
 export function capability(productId:string){const key=`mz-order-capability:${productId}`;try{let value=localStorage.getItem(key);if(!value){value=crypto.randomUUID();localStorage.setItem(key,value);}return value;}catch{throw new Error('Permita o armazenamento essencial para recuperar a encomenda sem duplicação.');}}
 export function visitor(){try{let value=localStorage.getItem('mz-visitor');if(!value){value=crypto.randomUUID();localStorage.setItem('mz-visitor',value);}return value;}catch{return crypto.randomUUID();}}
+
+export function newCapability(productId:string){const value=crypto.randomUUID();localStorage.setItem(`mz-order-capability:${productId}`,value);return value;}

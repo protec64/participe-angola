@@ -5,7 +5,7 @@ export function adminClient() { return createClient(Deno.env.get('SUPABASE_URL')
 export function response(data: unknown, status=200) { return new Response(JSON.stringify(data),{status,headers:{...corsHeaders,'Content-Type':'application/json'}}); }
 export async function hash(value: string) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(v=>v.toString(16).padStart(2,'0')).join(''); }
 export const provinces=['Cidade de Maputo','Província de Maputo','Gaza','Inhambane','Sofala','Manica','Tete','Zambézia','Nampula','Cabo Delgado','Niassa'] as const;
-export function receipt(o: Record<string, unknown>) { return {id:o.id,order_number:o.order_number,product_name:o.product_name,product_image:o.product_image,quantity:o.quantity,unit_price_cents:o.unit_price_cents,shipping_cents:o.shipping_cents,total_cents:o.total_cents,shipping_name:o.shipping_name,status:o.status}; }
+export function receipt(o: Record<string, unknown>) { return {id:o.id,order_number:o.order_number,product_name:o.product_name,product_image:o.product_image,quantity:o.quantity,unit_price_cents:o.unit_price_cents,shipping_cents:o.shipping_cents,total_cents:o.total_cents,shipping_name:o.shipping_name,status:o.status,is_test:o.is_test}; }
 // A durable claim prevents concurrent sends. Failed/uncertain sends keep the same event ID.
 export async function sendMeta(orderId:string, eventName:string) {
  // Owner explicitly chose not to activate Meta in this version.
@@ -14,7 +14,7 @@ export async function sendMeta(orderId:string, eventName:string) {
  const connectionKey=Deno.env.get('META_ADS_API_KEY'); const gatewayKey=Deno.env.get('LOVABLE_API_KEY');
  if(!cfg?.pixel_id || !connectionKey || !gatewayKey) return {state:'configuration_required'};
  const {data:o}=await db.from('orders').select('*').eq('id',orderId).maybeSingle();
- if(!o || (eventName==='Purchase' && !o.paid_at)) return {state:'blocked'};
+ if(!o || o.is_test || (eventName==='Purchase' && !o.paid_at)) return {state:'blocked'};
  const {data:c}=await db.from('checkout_consents').select('advertising').eq('id',o.consent_id).maybeSingle();
  if(!o.advertising_at_order || !c?.advertising) {await db.from('meta_events').update({state:'blocked'}).eq('order_id',orderId).eq('event_name',eventName).neq('state','sent');return {state:'blocked'};}
  const {data:e}=await db.from('meta_events').update({state:'sending',attempted_at:new Date().toISOString()}).eq('order_id',orderId).eq('event_name',eventName).in('state',['pending','failed']).select().maybeSingle();

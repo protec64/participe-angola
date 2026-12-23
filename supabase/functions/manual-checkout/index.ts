@@ -3,7 +3,7 @@ import { adminClient, corsHeaders, response, hash, provinces, receipt, sendMeta 
 const short=z.string().trim().max(100);
 const base=z.object({capability:z.string().uuid()});
 const consent=base.extend({action:z.literal('consent'),advertising:z.boolean(),analytics:z.boolean(),gpc:z.boolean().default(false)});
-const visit=base.extend({action:z.literal('visit'),visitor_id:z.string().uuid(),event_id:z.string().uuid(),kind:z.enum(['PageView','InitiateCheckout'])});
+const visit=base.extend({action:z.literal('visit'),visitor_id:z.string().uuid(),event_id:z.string().uuid(),kind:z.enum(['PageView','InitiateCheckout']),product_id:z.string().uuid()});
 const order=base.extend({action:z.literal('create'),data:z.object({customer_name:short.min(2),phone:z.string().regex(/^2588[2-7][0-9]{7}$/),email:z.union([z.string().email().max(255),z.literal('')]),province:z.enum(provinces),city:short.min(2),neighbourhood:short.min(2),street:z.string().trim().max(150),house_number:z.string().trim().max(30),reference_point:z.string().trim().min(3).max(300),notes:z.string().trim().max(1000),product_id:z.string().uuid(),shipping_id:z.string().uuid(),quantity:z.number().int().min(1).max(10),expected_unit:z.number().int().min(0),expected_shipping:z.number().int().min(0),utm:z.record(z.string().max(300)).refine(v=>Object.keys(v).length<=15),fbclid:z.string().max(300).optional(),fbp:z.string().max(300).optional(),fbc:z.string().max(300).optional(),source_url:z.string().url().max(500),privacy:z.literal(true),website:z.string().max(0)})});
 const schema=z.discriminatedUnion('action',[consent,visit,order,base.extend({action:z.literal('receipt')}),base.extend({action:z.literal('contact'),event_id:z.string().uuid()})]);
 Deno.serve(async req=>{
@@ -21,7 +21,7 @@ Deno.serve(async req=>{
   }
   const {data:c}=await db.from('checkout_consents').select('*').eq('capability_hash',capabilityHash).maybeSingle();
   if(!c)return response({error:'Defina as suas preferências de privacidade'},400);
-  if(body.action==='visit'){if(c.analytics){const {error}=await db.from('checkout_visits').upsert({visitor_id:body.visitor_id,event_id:body.event_id,kind:body.kind,consent_id:c.id},{onConflict:'event_id',ignoreDuplicates:true});if(error)throw error;}return response({ok:true});}
+  if(body.action==='visit'){const {data:product}=await db.from('checkout_products').select('is_test').eq('id',body.product_id).maybeSingle();if(!product)return response({error:'Produto inválido'},400);if(c.analytics){const {error}=await db.from('checkout_visits').upsert({visitor_id:body.visitor_id,event_id:body.event_id,kind:body.kind,consent_id:c.id,is_test:product.is_test},{onConflict:'event_id',ignoreDuplicates:true});if(error)throw error;}return response({ok:true});}
   if(body.action==='create'){
    const origin=req.headers.get('origin');const source=new URL(body.data.source_url);if(origin && source.origin!==origin)return response({error:'Origem inválida'},400);
    // Strip all URL identifiers before forwarding the page URL to Meta.
@@ -34,8 +34,8 @@ Deno.serve(async req=>{
   if(!o)return response({order:null});
   const {data:cfg}=await db.from('checkout_settings').select('whatsapp,whatsapp_message').eq('id',1).maybeSingle();
   if(body.action==='contact')await sendMeta(o.id,'Contact');
-  const money=(o.total_cents/100).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' MT';
-  const text=(cfg?.whatsapp_message??'Encomenda #{pedido}: {produto}, quantidade {quantidade}, total {total}.').replaceAll('{pedido}',o.order_number).replaceAll('{produto}',o.product_name).replaceAll('{quantidade}',String(o.quantity)).replaceAll('{total}',money);
+  const [whole,fraction]=(o.total_cents/100).toFixed(2).split('.');const money=whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+fraction+' MT';
+  const text=(cfg?.whatsapp_message??'Encomenda #{pedido}: {produto}, quantidade {quantidade}, total {total}.').replaceAll('{pedido}',o.order_number).replaceAll('{produto}',o.product_name).replaceAll('{entrega}',o.shipping_name).replaceAll('{quantidade}',String(o.quantity)).replaceAll('{total}',money);
   return response({order:receipt(o),whatsapp_url:cfg?.whatsapp?`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`:null,event_id:`${o.id}:Contact`});
  }catch{return response({error:'Não foi possível concluir. Tente novamente; a encomenda não será duplicada.'},500);}
 });

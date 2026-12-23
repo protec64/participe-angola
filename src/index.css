@@ -1,8 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 
 @layer base {
   :root {
@@ -101,16 +102,24 @@
 
 @layer base {
   .checkout-theme {
-    --background: 150 20% 98%; --foreground: 160 20% 13%;
-    --card: 0 0% 100%; --card-foreground: 160 20% 13%;
-    --primary: 151 65% 32%; --primary-foreground: 0 0% 100%;
-    --accent: 150 25% 94%; --accent-foreground: 160 20% 13%;
-    --popover: 0 0% 100%; --popover-foreground: 160 20% 13%;
-    --muted: 150 14% 96%; --muted-foreground: 155 7% 43%;
-    --border: 150 13% 88%; --input: 150 13% 84%; --ring: 151 65% 32%;
+    --background: 220.000 17.647% 96.667%; --foreground: 0.000 0.000% 9.020%;
+    --card: 0 0% 100%; --card-foreground: 0 0% 9%;
+    --primary: 142.128 76.216% 36.275%; --primary-foreground: 0 0% 100%;
+    --accent: 138 76% 97%; --accent-foreground: 0 0% 9%;
+    --popover: 0 0% 100%; --popover-foreground: 0 0% 9%;
+    --muted: 220 18% 97%; --muted-foreground: 215.385 16.318% 46.863%;
+    --border: 214.286 31.818% 91.373%; --input: 214.286 31.818% 91.373%; --ring: 142.128 76.216% 36.275%;
   }
   .checkout-emerald { --primary: 158 65% 30%; --ring: 158 65% 30%; }
   .checkout-teal { --primary: 175 65% 30%; --ring: 175 65% 30%; }
 }
 
 @layer components { .google-sign-in { background: #FFFFFF; border-color: #747775; color: #1F1F1F; font-weight: 500; } }
+
+@layer components {
+ .checkout-theme button.bg-primary:hover, .checkout-theme button.bg-primary:active { background: #15803D; }
+ .checkout-theme input:focus-visible { border-color: hsl(var(--primary)); box-shadow: 0 0 0 1px hsl(var(--primary)); outline: none; }
+ .checkout-step { animation: checkout-enter 160ms ease-out; }
+}
+@keyframes checkout-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .checkout-step { animation: none; } }
