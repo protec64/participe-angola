@@ -14,7 +14,7 @@ const TestimonialCard = ({ image, name, location, comment, date }: TestimonialCa
       <div className="flex items-start gap-3 mb-3">
         <img 
           src={image} 
-          alt={name} 
+          alt={`Retrato ilustrativo de ${name}`}
           className="w-12 h-12 rounded-full object-cover border-2 border-orange"
         />
         <div className="flex-1 min-w-0">
@@ -35,7 +35,7 @@ const TestimonialCard = ({ image, name, location, comment, date }: TestimonialCa
       
       <div className="flex items-center justify-between">
         <span className="text-xs text-slate-500">{date}</span>
-        <span className="text-xs text-green-400 font-medium">✓ Vencedor Verificado</span>
+        <span className="text-xs text-green-400 font-medium">Retrato ilustrativo</span>
       </div>
     </div>
   );

@@ -1,26 +1,26 @@
 import { MessageCircle } from "lucide-react";
 import TestimonialCard from "./TestimonialCard";
-import testimonial1 from "@/assets/testimonial-1.png";
-import testimonial2 from "@/assets/testimonial-2.png";
-import testimonial3 from "@/assets/testimonial-3.png";
+import testimonial1 from "@/assets/retrato-ilustrativo-6.webp.asset.json";
+import testimonial2 from "@/assets/retrato-ilustrativo-7.webp.asset.json";
+import testimonial3 from "@/assets/retrato-ilustrativo-8.webp.asset.json";
 
 const testimonials = [
   {
-    image: testimonial1,
+    image: testimonial1.url,
     name: "Graça Mondlane",
     location: "Matola, Maputo",
     comment: "Não acreditei quando chegou! Telemóvel novo, na caixa selada. Só paguei o envio mesmo, incrível!",
     date: "há 2 dias"
   },
   {
-    image: testimonial2,
+    image: testimonial2.url,
     name: "Celso Nhantumbo",
     location: "Beira, Sofala",
     comment: "Achei que era uma burla, mas arrisquei. Chegou em 5 dias! Melhor decisão que tomei, telemóvel de excelente qualidade.",
     date: "há 4 dias"
   },
   {
-    image: testimonial3,
+    image: testimonial3.url,
     name: "Alzira Chissano",
     location: "Xai-Xai, Gaza",
     comment: "Ganhei o meu e já indiquei a toda a família. Produto original com factura. Recomendo vivamente!",
@@ -38,9 +38,11 @@ const TestimonialsSection = ({ show }: TestimonialsSectionProps) => {
       {/* Section Header */}
       <div className="flex items-center justify-center gap-2 mb-5">
         <MessageCircle className="w-5 h-5 text-orange" />
-        <h3 className="text-white font-semibold text-lg">O que dizem os nossos vencedores</h3>
+        <h3 className="text-white font-semibold text-lg">Exemplos de testemunhos</h3>
       </div>
       
+      <p className="text-muted-foreground text-xs text-center mb-4">Nomes, retratos e testemunhos fictícios para fins ilustrativos. Não representam clientes reais nem comprovam compras ou prémios.</p>
+
       {/* Testimonials Carousel */}
       <div className="relative">
         {/* Gradient fade left */}

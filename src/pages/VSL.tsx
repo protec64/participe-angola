@@ -1,3 +1,8 @@
+import retrato1 from "@/assets/retrato-ilustrativo-1.webp.asset.json";
+import retrato2 from "@/assets/retrato-ilustrativo-2.webp.asset.json";
+import retrato3 from "@/assets/retrato-ilustrativo-3.webp.asset.json";
+import retrato4 from "@/assets/retrato-ilustrativo-4.webp.asset.json";
+import retrato5 from "@/assets/retrato-ilustrativo-5.webp.asset.json";
 import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 
 import { useEffect, useState } from "react";
@@ -10,7 +15,7 @@ const reviews = [
     location: "Maputo, Cidade de Maputo",
     time: "há 2 horas",
     text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
-    avatar: "https://randomuser.me/api/portraits/women/32.jpg",
+    avatar: retrato1.url,
     likes: 47,
   },
   {
@@ -19,7 +24,7 @@ const reviews = [
     location: "Beira, Sofala",
     time: "há 5 horas",
     text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
-    avatar: "https://randomuser.me/api/portraits/men/45.jpg",
+    avatar: retrato2.url,
     likes: 83,
   },
   {
@@ -28,7 +33,7 @@ const reviews = [
     location: "Nampula, Nampula",
     time: "há 8 horas",
     text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
-    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+    avatar: retrato3.url,
     likes: 62,
   },
   {
@@ -37,7 +42,7 @@ const reviews = [
     location: "Chimoio, Manica",
     time: "há 12 horas",
     text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
-    avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+    avatar: retrato4.url,
     likes: 38,
   },
   {
@@ -46,7 +51,7 @@ const reviews = [
     location: "Quelimane, Zambézia",
     time: "há 1 dia",
     text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
-    avatar: "https://randomuser.me/api/portraits/women/28.jpg",
+    avatar: retrato5.url,
     likes: 91,
   },
 ];
@@ -245,10 +250,10 @@ const VSL = () => {
           <div className="text-center mb-4 sm:mb-8">
             <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
               <MessageCircle className="w-4 h-4 text-orange-400" />
-              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Testemunhos Verificados</span>
+              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Exemplos de testemunhos</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
-              Quem participou, <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">aprovou</span>
+              Testemunhos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">ilustrativos</span>
             </h2>
             <div className="flex items-center justify-center gap-2 mt-3">
               <div className="flex gap-0.5">
@@ -261,6 +266,8 @@ const VSL = () => {
             </div>
           </div>
 
+          <p className="text-muted-foreground text-xs text-center mb-4">Nomes, retratos e testemunhos fictícios para fins ilustrativos. Não representam clientes reais nem comprovam compras ou prémios.</p>
+
           {/* Review Cards */}
           <div className="space-y-3 sm:space-y-4">
             {reviews.map((review) => (
@@ -272,13 +279,13 @@ const VSL = () => {
                 <div className="flex items-center gap-3 mb-3">
                   <img
                     src={review.avatar}
-                    alt={review.name}
+                    alt={`Retrato ilustrativo de ${review.name}`}
                     className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-orange-500/30"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white text-sm sm:text-base truncate">{review.name}</span>
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-slate-500">
                       <span>{review.location}</span>
@@ -304,7 +311,7 @@ const VSL = () => {
                   </button>
                   <span className="text-xs text-emerald-500/70 flex items-center gap-1">
                     <CheckCircle className="w-3 h-3" />
-                    Compra verificada
+                    Retrato ilustrativo
                   </span>
                 </div>
               </div>

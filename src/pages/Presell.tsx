@@ -1,3 +1,8 @@
+import retrato1 from "@/assets/retrato-ilustrativo-1.webp.asset.json";
+import retrato2 from "@/assets/retrato-ilustrativo-2.webp.asset.json";
+import retrato3 from "@/assets/retrato-ilustrativo-3.webp.asset.json";
+import retrato4 from "@/assets/retrato-ilustrativo-4.webp.asset.json";
+import retrato5 from "@/assets/retrato-ilustrativo-5.webp.asset.json";
 import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 import { useEffect, useState, useRef } from "react";
 import { Shield, Lock, ArrowRight, Star, ChevronDown, CheckCircle, Gift, Clock, Users, Sparkles, Award, Zap, Trophy, Crown, Eye, TrendingUp, BadgeCheck } from "lucide-react";
@@ -10,7 +15,7 @@ const reviews = [{
   date: "há 2 horas",
   rating: 5,
   text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio de R$47,90. Melhor sorte da minha vida!",
-  image: "https://randomuser.me/api/portraits/women/32.jpg",
+  image: retrato1.url,
   verified: true
 }, {
   id: 2,
@@ -19,7 +24,7 @@ const reviews = [{
   date: "há 5 horas",
   rating: 5,
   text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exactamente no telemóvel! Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
-  image: "https://randomuser.me/api/portraits/men/45.jpg",
+  image: retrato2.url,
   verified: true
 }, {
   id: 3,
@@ -28,7 +33,7 @@ const reviews = [{
   date: "há 8 horas",
   rating: 5,
   text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
-  image: "https://randomuser.me/api/portraits/women/44.jpg",
+  image: retrato3.url,
   verified: true
 }, {
   id: 4,
@@ -37,7 +42,7 @@ const reviews = [{
   date: "há 12 horas",
   rating: 5,
   text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano. Ainda não acredito que só paguei o envio!",
-  image: "https://randomuser.me/api/portraits/men/22.jpg",
+  image: retrato4.url,
   verified: true
 }, {
   id: 5,
@@ -46,7 +51,7 @@ const reviews = [{
   date: "há 1 dia",
   rating: 5,
   text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
-  image: "https://randomuser.me/api/portraits/women/28.jpg",
+  image: retrato5.url,
   verified: true
 }];
 
@@ -228,13 +233,13 @@ const Presell = () => {
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 text-orange-400 text-sm font-medium mb-4 tracking-wider uppercase">
                 <Sparkles className="w-4 h-4" />
-                Testemunhos Reais
+                Testemunhos Ilustrativos
                 <Sparkles className="w-4 h-4" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-                O que os nossos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">vencedores</span> dizem
+                Exemplos de <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">testemunhos</span>
               </h2>
-              <p className="text-slate-400 font-light">Leia os testemunhos de quem já ganhou na roleta</p>
+              <p className="text-slate-400 font-light">Retratos e histórias fictícios para fins ilustrativos</p>
             </div>
 
             {/* Rating Card */}
@@ -250,7 +255,7 @@ const Presell = () => {
                     <div className="flex mt-2 justify-center gap-1">
                       {[1, 2, 3, 4, 5].map(star => <Star key={star} className={`w-7 h-7 ${star <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"} drop-shadow-lg`} />)}
                     </div>
-                    <p className="text-sm text-slate-400 mt-2 font-light">7.632 avaliações verificadas</p>
+                    <p className="text-sm text-slate-400 mt-2 font-light">Exemplos de avaliações ilustrativas</p>
                   </div>
                 </div>
 
@@ -268,6 +273,8 @@ const Presell = () => {
               </div>
             </div>
 
+          <p className="text-muted-foreground text-xs text-center mb-4">Nomes, retratos e testemunhos fictícios para fins ilustrativos. Não representam clientes reais nem comprovam compras ou prémios.</p>
+
             {/* Reviews List */}
             <div className="space-y-5">
               {reviews.map((review, index) => (
@@ -277,14 +284,14 @@ const Presell = () => {
                   <div className="relative flex items-start gap-4 mb-4">
                     <div className="relative">
                       <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full opacity-50 blur" />
-                      <img src={review.image} alt={review.name} className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" />
+                      <img src={review.image} alt={`Retrato ilustrativo de ${review.name}`} className="relative w-14 h-14 rounded-full object-cover ring-2 ring-white/20" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 flex-wrap">
                         <span className="font-bold text-white text-lg">{review.name}</span>
                         {review.verified && <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full font-medium border border-emerald-500/20">
                           <CheckCircle className="w-3.5 h-3.5" />
-                          Verificado
+                          Retrato ilustrativo
                         </span>}
                       </div>
                       <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
