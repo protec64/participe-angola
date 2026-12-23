@@ -1,6 +1,7 @@
 import { describe,it,expect } from 'vitest';
 import { customerSchema,addressSchema,formSchema,shippingAvailable } from './validation';
 import { money,totalCents,validPrice } from './types';
+import { storePriceCents } from '@/lib/store-currency';
 describe('checkout moçambicano',()=>{
  it('aceita telefone local válido, não CPF nem número brasileiro',()=>{const c={customer_name:'Cliente Teste',phone:'841234567',email:''};expect(customerSchema.safeParse(c).success).toBe(true);expect(customerSchema.safeParse({...c,phone:'5582981803668'}).success).toBe(false);});
  it('permite morada sem rua e número, mas exige referência e província válida',()=>{const a={province:'Sofala',city:'Beira',neighbourhood:'Macuti',street:'',house_number:'',reference_point:'Junto ao mercado',notes:''};expect(addressSchema.safeParse(a).success).toBe(true);expect(addressSchema.safeParse({...a,reference_point:''}).success).toBe(false);expect(addressSchema.safeParse({...a,province:'São Paulo'}).success).toBe(false);});
@@ -9,6 +10,12 @@ describe('checkout moçambicano',()=>{
  it('formata valor real em meticais',()=>{expect(money(150000)).toBe('1.500,00 MT');});
 });
 describe('valores e novas encomendas',()=>{
+ it('soma os portes em MZN ao produto convertido, sem reconverter a entrega',()=>{
+  const unit=storePriceCents(97.90);
+  expect(money(unit)).toBe('1.093,86 MT');
+  expect(money(totalCents(unit,1,39439))).toBe('1.488,25 MT');
+  expect(money(totalCents(unit,1,56391))).toBe('1.657,77 MT');
+ });
  it('zero e preço positivo são válidos; nulo, negativo e inválido não são',()=>{expect(validPrice(0)).toBe(true);expect(validPrice(150000)).toBe(true);expect(validPrice(null)).toBe(false);expect(validPrice(-1)).toBe(false);expect(validPrice(NaN)).toBe(false);});
  it('aceita preço zero e calcula apenas entrega normal ou expressa',()=>{expect(money(0)).toBe('0,00 MT');expect(money(totalCents(0,1,39439))).toBe('394,39 MT');expect(money(totalCents(0,1,56391))).toBe('563,91 MT');expect(money(totalCents(150000,2,39439))).toBe('3.394,39 MT');});
 });
