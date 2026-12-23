@@ -1,6 +1,7 @@
 # Tarefas
 
-- [x] Enviar e-mail ao proprietário por nova encomenda, com dados guardados e protecção contra duplicação; envio real confirmado.
+- [x] Retirar o envio ao proprietário: o destinatário pretendido é outro endereço.
+- [ ] Enviar novas encomendas para jwelington614@gmail.com, com dados guardados e protecção contra duplicação: aguarda configuração e verificação de domínio próprio de envio.
 
 - [x] Reformular checkout compacto, produto no início e três etapas.
 - [x] Configurar Redmi 15C de teste a 0,00 MT e entregas a 394,39 / 563,91 MT.
