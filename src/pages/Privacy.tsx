@@ -38,9 +38,13 @@ const Privacy = () => {
               </h2>
               <p>
                 Não vendemos ou partilhamos as suas informações pessoais com terceiros,
-                excepto quando necessário para cumprir obrigações legais.
+                excepto quando necessário para cumprir obrigações legais ou tratar a encomenda conforme descrito abaixo.
               </p>
               
+              <h2 className="text-lg font-semibold text-card-foreground mt-6">Encomendas e WhatsApp</h2>
+              <p>Guardamos nome, telemóvel, e-mail opcional, morada, produtos, valores e histórico para tratar a sua encomenda. Apenas a equipa autorizada pode consultar estes dados. O pedido fica guardado mesmo que feche a página. O WhatsApp só abre por sua escolha; o clique é registado e não comprova pagamento nem envio da mensagem.</p>
+              <h2 className="text-lg font-semibold text-card-foreground mt-6">Estatísticas e publicidade</h2>
+              <p>Com autorização independente, registamos visitas e início de checkout. A integração Meta está desactivada nesta versão. Quando for activada e autorizada, poderá enviar eventos de encomenda, contacto e pagamento confirmado, valores, identificadores de atribuição e dados de contacto para correspondência à Meta. A transmissão pelo servidor não contorna uma recusa. Pode retirar a autorização em Definições de cookies; a recusa não impede a encomenda.</p>
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
                 Os Seus Direitos
               </h2>

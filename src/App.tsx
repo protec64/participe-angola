@@ -14,6 +14,12 @@ import Loja from "./pages/Loja";
 import ProductDetails from "./pages/ProductDetails";
 import Presell from "./pages/Presell";
 import NotFound from "./pages/NotFound";
+import Checkout from "./pages/Checkout";
+import OrderReceipt from "./pages/OrderReceipt";
+import Admin from "./pages/Admin";
+import { CheckoutBoundary } from "./features/checkout/ErrorBoundary";
+import { LegacyTracking } from "./features/checkout/LegacyTracking";
+import { ConsentPanel } from "./features/checkout/ConsentPanel";
 
 const queryClient = new QueryClient();
 
@@ -33,9 +39,15 @@ const App = () => (
           <Route path="/termos" element={<Terms />} />
           <Route path="/loja" element={<Loja />} />
           <Route path="/produto/:id" element={<ProductDetails />} />
+          <Route path="/checkout/:id" element={<CheckoutBoundary><Checkout /></CheckoutBoundary>} />
+          <Route path="/encomenda/:id" element={<CheckoutBoundary><OrderReceipt /></CheckoutBoundary>} />
+          <Route path="/admin" element={<CheckoutBoundary><Admin /></CheckoutBoundary>} />
+          <Route path="/auth/callback" element={<CheckoutBoundary><Admin /></CheckoutBoundary>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <ConsentPanel />
+        <LegacyTracking />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

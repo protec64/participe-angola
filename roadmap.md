@@ -1,8 +1,7 @@
 # Tarefas
 
-- [x] Adaptar nomes, localidades e referências regionais de todas as páginas para Moçambique.
-- [x] Verificar a página inicial, presell, roleta, questionário, loja e páginas legais.
-- [x] Manter os preços actuais em reais, conforme confirmado pelo utilizador.
-
-- [x] Criar e identificar retratos ilustrativos nas avaliações de todas as páginas.
-- [x] Verificar as imagens na página inicial, presell e questionário.
+- [ ] Criar pedidos persistentes e idempotentes, permissões e histórico de pagamento manual.
+- [ ] Criar checkout móvel, finalização WhatsApp e painel protegido com configurações e métricas reais.
+- [ ] Preparar Meta Pixel/CAPI com consentimento e deduplicação; verificar fluxo e limites de acesso.
+- [ ] Activar vendas após preços MZN, portes, WhatsApp e administrador autorizados.
+- [ ] Verificar recepção dos eventos Meta após ligação do Pixel e credencial.

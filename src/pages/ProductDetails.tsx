@@ -159,7 +159,7 @@ const ProductDetails = () => {
 
               {/* Buy Button */}
               <Button
-                onClick={() => window.location.href = product.checkoutUrl + (product.checkoutUrl.includes("?") ? "&" : "?") + window.location.search.substring(1)}
+                onClick={() => window.location.href = product.checkoutUrl + window.location.search}
                 className="w-full bg-orange hover:bg-orange-hover text-white font-semibold py-6 text-lg rounded-xl flex items-center justify-center gap-2"
               >
                 <ShoppingCart className="w-5 h-5" />

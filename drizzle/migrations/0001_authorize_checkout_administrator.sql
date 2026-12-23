@@ -1,0 +1,4 @@
+create function public.assign_checkout_admin() returns trigger language plpgsql security definer set search_path=public as $$ begin if lower(new.email)='jwelington614@gmail.com' and new.email_confirmed_at is not null then insert into public.user_roles(user_id,role) values(new.id,'admin') on conflict(user_id,role) do nothing; end if; return new; end $$;
+revoke all on function public.assign_checkout_admin() from public,anon,authenticated;
+create trigger checkout_admin_signup after insert or update of email_confirmed_at on auth.users for each row execute function public.assign_checkout_admin();
+insert into public.user_roles(user_id,role) select id,'admin'::public.app_role from auth.users where lower(email)='jwelington614@gmail.com' and email_confirmed_at is not null on conflict(user_id,role) do nothing;

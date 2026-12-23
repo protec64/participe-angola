@@ -98,3 +98,19 @@
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
+
+@layer base {
+  .checkout-theme {
+    --background: 150 20% 98%; --foreground: 160 20% 13%;
+    --card: 0 0% 100%; --card-foreground: 160 20% 13%;
+    --primary: 151 65% 32%; --primary-foreground: 0 0% 100%;
+    --accent: 150 25% 94%; --accent-foreground: 160 20% 13%;
+    --popover: 0 0% 100%; --popover-foreground: 160 20% 13%;
+    --muted: 150 14% 96%; --muted-foreground: 155 7% 43%;
+    --border: 150 13% 88%; --input: 150 13% 84%; --ring: 151 65% 32%;
+  }
+  .checkout-emerald { --primary: 158 65% 30%; --ring: 158 65% 30%; }
+  .checkout-teal { --primary: 175 65% 30%; --ring: 175 65% 30%; }
+}
+
+@layer components { .google-sign-in { background: #FFFFFF; border-color: #747775; color: #1F1F1F; font-weight: 500; } }
