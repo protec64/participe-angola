@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import confetti from "canvas-confetti";
-import { Users, Clock, Flame, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
+import { Clock, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
 
 const SPIN_DURATION = 3500;
 
@@ -11,8 +11,6 @@ const Roleta = () => {
   const [showWinModal, setShowWinModal] = useState(false);
   const [showRetryModal, setShowRetryModal] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  const [onlineUsers, setOnlineUsers] = useState(1247);
-  const [countdown, setCountdown] = useState({ min: 9, sec: 47 });
   const wheelRef = useRef<HTMLDivElement | null>(null);
   const animationRef = useRef<number | null>(null);
   const lastSegmentRef = useRef<number>(0);
@@ -30,24 +28,6 @@ const Roleta = () => {
     loseAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
     loseAudioRef.current.volume = 0.4;
     loseAudioRef.current.load();
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setOnlineUsers(prev => Math.max(800, prev + Math.floor(Math.random() * 5) - 2));
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCountdown(prev => {
-        if (prev.sec > 0) return { ...prev, sec: prev.sec - 1 };
-        if (prev.min > 0) return { min: prev.min - 1, sec: 59 };
-        return { min: 9, sec: 59 };
-      });
-    }, 1000);
-    return () => clearInterval(interval);
   }, []);
 
 
@@ -186,40 +166,6 @@ const Roleta = () => {
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0f1a3d_0%,_#060a14_70%)]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_rgba(255,140,0,0.08)_0%,_transparent_60%)]" />
-      </div>
-
-      {/* Urgency Bar */}
-      <div className="relative bg-gradient-to-r from-red-600 via-orange-500 to-red-600 py-2 px-3 shadow-lg shadow-red-500/20 overflow-hidden z-10">
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] animate-[shimmer_2s_infinite]" />
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm relative">
-          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
-          <span className="font-bold text-white">TEMPO ILUSTRATIVO</span>
-          <span className="text-white/90">Contagem:</span>
-          <span className="bg-white/95 text-red-600 font-black px-2 py-0.5 rounded text-xs tabular-nums shadow-sm">
-            {String(countdown.min).padStart(2, '0')}:{String(countdown.sec).padStart(2, '0')}
-          </span>
-          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
-        </div>
-      </div>
-
-      {/* Live Counter */}
-      <div className="relative bg-black/60 py-2 px-3 border-b border-white/[0.04] z-10">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm">
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-ping absolute" />
-              <div className="w-2 h-2 bg-emerald-400 rounded-full relative" />
-            </div>
-            <Users className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="font-bold text-white tabular-nums">{onlineUsers.toLocaleString()}</span>
-            <span className="text-white/40">participantes (exemplo)</span>
-          </div>
-          <div className="h-3 w-px bg-white/10" />
-          <div className="flex items-center gap-1.5 text-amber-400">
-            <Trophy className="w-3.5 h-3.5" />
-            <span className="font-semibold">7.632 vencedores (exemplo)</span>
-          </div>
-        </div>
       </div>
 
       {/* Main Content */}
@@ -587,27 +533,6 @@ const Roleta = () => {
         {/* Trust */}
         <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-white/25">
           <div className="flex items-center gap-1"><Shield className="w-3 h-3" /><span>3 tentativas</span></div>
-          <div className="h-3 w-px bg-white/10" />
-          <div className="flex items-center gap-1"><CheckCircle className="w-3 h-3" /><span>Dados ilustrativos</span></div>
-        </div>
-
-        {/* Recent winners */}
-        <div className="mt-4 w-full max-w-sm">
-          <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 space-y-2 backdrop-blur-sm">
-            {[
-              { name: "Amélia M.", city: "Maputo", time: "agora" },
-              { name: "Celso N.", city: "Beira", time: "2 min" },
-              { name: "Fátima M.", city: "Nampula", time: "5 min" },
-            ].map((w, i) => (
-              <div key={i} className="flex items-center gap-2 text-xs">
-                <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                <span className="text-white/30">
-                  <span className="text-white/60 font-medium">{w.name}</span> de {w.city} {w.time === 'agora' ? 'acabou de ganhar' : 'ganhou há'}{w.time !== 'agora' && <> <span className="text-amber-400/80">{w.time}</span></>}
-                </span>
-              </div>
-            ))}
-            <p className="text-xs text-white/60">Nomes e resultados fictícios para fins ilustrativos. Não representam vencedores reais.</p>
-          </div>
         </div>
       </div>
 
