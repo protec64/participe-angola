@@ -211,7 +211,7 @@ const QuizResultView = () => {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-800">Pague Apenas o Envio</p>
-                      <p className="text-xs text-slate-500">Entrega em Moçambique</p>
+                      <p className="text-xs text-slate-500">Entrega em Angola</p>
                     </div>
                   </div>
                 </div>

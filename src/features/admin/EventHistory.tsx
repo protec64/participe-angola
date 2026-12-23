@@ -11,7 +11,7 @@ import { Choice } from './Controls';
 type EventLog = Database['public']['Views']['meta_event_logs']['Row'];
 const EVENTS = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Contact', 'Purchase'];
 const PAGE = 30;
-const when = (value: string | null) => (value ? new Date(value).toLocaleString('pt-PT', { timeZone: 'Africa/Maputo' }) : '—');
+const when = (value: string | null) => (value ? new Date(value).toLocaleString('pt-PT', { timeZone: 'Africa/Luanda' }) : '—');
 
 export function statusOf(state: string | null): { icon: string; label: string } {
   if (state === 'sent') return { icon: '🟢', label: 'Aceite pela API' };
@@ -73,7 +73,7 @@ export function EventHistory({ from, to }: { from: string; to: string }) {
                   <div className="flex-1 space-y-1 min-w-0">
                     <p className="font-semibold">{s.icon} {e.event_name} <span className="font-normal text-muted-foreground">· {s.label}{e.environment === 'test' ? ' · TESTE' : ''}</span></p>
                     <p className="text-xs text-muted-foreground break-all">ID: {e.event_id}{e.order_number ? ` · Encomenda #${e.order_number}` : ''}{e.pixel_id ? ` · Pixel ${e.pixel_id}` : ''}</p>
-                    <p className="text-xs text-muted-foreground">Evento: {when(e.event_time)} · Canal: servidor{typeof e.value_cents === 'number' ? ` · ${money(e.value_cents)} MZN` : ''}</p>
+                    <p className="text-xs text-muted-foreground">Evento: {when(e.event_time)} · Canal: servidor{typeof e.value_cents === 'number' ? ` · ${money(e.value_cents)}` : ''}</p>
                     <p className="text-xs text-muted-foreground">Tentativas: {e.attempts ?? 0} · Última: {when(e.attempted_at)}{e.response_code ? ` · Resposta ${e.response_code}` : ''}{typeof e.events_received === 'number' ? ` · events_received ${e.events_received}` : ''}{e.fbtrace_id ? ` · fbtrace ${e.fbtrace_id}` : ''}</p>
                     {e.last_error && <p className="text-xs text-destructive">{e.last_error}</p>}
                     {e.state === 'failed' && <p className="text-xs text-muted-foreground">{e.next_attempt_at ? `Nova tentativa automática: ${when(e.next_attempt_at)}` : 'Sem nova tentativa automática: requer intervenção.'}</p>}

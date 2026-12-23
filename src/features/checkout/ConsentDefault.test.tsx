@@ -11,8 +11,8 @@ beforeEach(() => {
   Object.assign(window, { consentAskEverywhere: false });
   // jsdom has no AbortSignal.timeout, which the region lookup uses.
   if (!AbortSignal.timeout) Object.assign(AbortSignal, { timeout: () => new AbortController().signal });
-  // A visitor in Mozambique: outside the regions that require prior consent.
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(`h=${location.hostname}\nloc=MZ\n`, { status: 200 })));
+  // A visitor in Angola: outside the regions that require prior consent.
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(`h=${location.hostname}\nloc=AO\n`, { status: 200 })));
 });
 
 describe('medição por omissão fora das regiões de consentimento prévio', () => {

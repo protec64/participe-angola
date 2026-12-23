@@ -11,8 +11,8 @@ import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, L
 const reviews = [
   {
     id: 1,
-    name: "Amélia Mucavele",
-    location: "Maputo, Cidade de Maputo",
+    name: "Esperança Domingos",
+    location: "Luanda, Luanda",
     time: "há 2 horas",
     text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
     avatar: retrato1.url,
@@ -20,8 +20,8 @@ const reviews = [
   },
   {
     id: 2,
-    name: "Celso Nhantumbo",
-    location: "Beira, Sofala",
+    name: "Adilson Kiala",
+    location: "Benguela, Benguela",
     time: "há 5 horas",
     text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
     avatar: retrato2.url,
@@ -29,8 +29,8 @@ const reviews = [
   },
   {
     id: 3,
-    name: "Fátima Macuácua",
-    location: "Nampula, Nampula",
+    name: "Weza Sebastião",
+    location: "Huambo, Huambo",
     time: "há 8 horas",
     text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
     avatar: retrato3.url,
@@ -38,8 +38,8 @@ const reviews = [
   },
   {
     id: 4,
-    name: "Ernesto Muchanga",
-    location: "Chimoio, Manica",
+    name: "Mateus Ngola",
+    location: "Lubango, Huíla",
     time: "há 12 horas",
     text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
     avatar: retrato4.url,
@@ -47,8 +47,8 @@ const reviews = [
   },
   {
     id: 5,
-    name: "Lúcia Cossa",
-    location: "Quelimane, Zambézia",
+    name: "Luzia Kassoma",
+    location: "Malanje, Malanje",
     time: "há 1 dia",
     text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
     avatar: retrato5.url,
@@ -58,13 +58,13 @@ const reviews = [
 
 const tickerItems = [
   "🔥 +7.632 vencedores",
-  "🎉 Amélia de Maputo ganhou",
-  "🏆 Celso da Beira recebeu o prémio",
-  "👩 Fátima de Nampula recebeu!",
+  "🎉 Esperança de Luanda ganhou",
+  "🏆 Adilson de Benguela recebeu o prémio",
+  "👩 Weza do Huambo recebeu!",
   "🔥 +7.632 vencedores",
-  "🎉 Amélia de Maputo ganhou",
-  "🏆 Celso da Beira recebeu o prémio",
-  "👩 Fátima de Nampula recebeu!",
+  "🎉 Esperança de Luanda ganhou",
+  "🏆 Adilson de Benguela recebeu o prémio",
+  "👩 Weza do Huambo recebeu!",
 ];
 
 const VSL = () => {

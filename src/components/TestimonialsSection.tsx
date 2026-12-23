@@ -7,22 +7,22 @@ import testimonial3 from "@/assets/retrato-ilustrativo-8.webp.asset.json";
 const testimonials = [
   {
     image: testimonial1.url,
-    name: "Graça Mondlane",
-    location: "Matola, Maputo",
+    name: "Teresa Mbala",
+    location: "Viana, Luanda",
     comment: "Não acreditei quando chegou! Telemóvel novo, na caixa selada. Só paguei o envio mesmo, incrível!",
     date: "há 2 dias"
   },
   {
     image: testimonial2.url,
-    name: "Celso Nhantumbo",
-    location: "Beira, Sofala",
+    name: "Adilson Kiala",
+    location: "Benguela, Benguela",
     comment: "Achei que era uma burla, mas arrisquei. Chegou em 5 dias! Melhor decisão que tomei, telemóvel de excelente qualidade.",
     date: "há 4 dias"
   },
   {
     image: testimonial3.url,
-    name: "Alzira Chissano",
-    location: "Xai-Xai, Gaza",
+    name: "Nzinga Kapita",
+    location: "Cabinda, Cabinda",
     comment: "Ganhei o meu e já indiquei a toda a família. Produto original com factura. Recomendo vivamente!",
     date: "há 1 semana"
   }

@@ -10,17 +10,17 @@ import { Button } from "@/components/ui/button";
 
 const reviews = [{
   id: 1,
-  name: "Amélia Mucavele",
-  location: "Maputo, Cidade de Maputo",
+  name: "Esperança Domingos",
+  location: "Luanda, Luanda",
   date: "há 2 horas",
   rating: 5,
-  text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio de R$47,90. Melhor sorte da minha vida!",
+  text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio. Melhor sorte da minha vida!",
   image: retrato1.url,
   verified: true
 }, {
   id: 2,
-  name: "Celso Nhantumbo",
-  location: "Beira, Sofala",
+  name: "Adilson Kiala",
+  location: "Benguela, Benguela",
   date: "há 5 horas",
   rating: 5,
   text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exactamente no telemóvel! Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
@@ -28,8 +28,8 @@ const reviews = [{
   verified: true
 }, {
   id: 3,
-  name: "Fátima Macuácua",
-  location: "Nampula, Nampula",
+  name: "Weza Sebastião",
+  location: "Huambo, Huambo",
   date: "há 8 horas",
   rating: 5,
   text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
@@ -37,8 +37,8 @@ const reviews = [{
   verified: true
 }, {
   id: 4,
-  name: "Ernesto Muchanga",
-  location: "Chimoio, Manica",
+  name: "Mateus Ngola",
+  location: "Lubango, Huíla",
   date: "há 12 horas",
   rating: 5,
   text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano. Ainda não acredito que só paguei o envio!",
@@ -46,8 +46,8 @@ const reviews = [{
   verified: true
 }, {
   id: 5,
-  name: "Lúcia Cossa",
-  location: "Quelimane, Zambézia",
+  name: "Luzia Kassoma",
+  location: "Malanje, Malanje",
   date: "há 1 dia",
   rating: 5,
   text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
@@ -174,7 +174,7 @@ const Presell = () => {
               <div className="relative inline-flex items-center gap-3 bg-slate-900/90 backdrop-blur-sm text-white px-6 py-3 rounded-full text-sm font-medium border border-orange-500/30">
                 <Gift className="w-5 h-5 text-orange-400" />
                 <span className="bg-gradient-to-r from-orange-300 via-amber-200 to-orange-300 bg-clip-text text-transparent font-semibold">
-                  Promoção Xiaomi em Moçambique
+                  Promoção Xiaomi em Angola
                 </span>
                 <Award className="w-5 h-5 text-amber-400" />
               </div>

@@ -29,3 +29,11 @@
 - [ ] Simular indisponibilidade real da Meta: não é possível provocá-la; regras de reenvio cobertas por testes automáticos e a fila enviou um Purchase pendente.
 - [ ] Publicar o site para o Pixel e os novos eventos ficarem activos para os visitantes.
 - [ ] Remover a encomenda antiga «Verificação Técnica CAPI» no painel.
+
+## Angola (remix de 23/12/2026)
+- [x] Checkout nativo de Angola: telefone +244, 21 províncias, moeda Kz (AOA), textos, nomes e formas de pagamento locais.
+- [x] Converter os valores de MT para Kz à cotação de hoje (1 MT = 14,545628 Kz) em produtos, portes e loja.
+- [x] Repor produtos, portes e definições do checkout na base de dados do remix; encomenda de verificação AO10001 criada e removida.
+- [ ] Escolher o Pixel da Meta para Angola: aguarda o utilizador (medição desligada até lá).
+- [ ] Acesso ao painel: aguarda o primeiro início de sessão de jwelington614@gmail.com em /admin.
+- [ ] Confirmar número de WhatsApp de atendimento e formas de pagamento de Angola: aguarda o utilizador.

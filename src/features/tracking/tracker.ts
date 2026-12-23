@@ -120,7 +120,7 @@ function contentParams(page: { category: string }, product: TrackedProduct | nul
   const params: Record<string, unknown> = { content_name: product.name, content_category: page.category, content_ids: [product.id], content_type: 'product' };
   if (typeof product.price_cents === 'number') {
     params.value = product.price_cents / 100;
-    params.currency = 'MZN';
+    params.currency = 'AOA';
   }
   return params;
 }
@@ -208,7 +208,7 @@ export async function trackOrderEvent(name: OrderEvent, eventId: string | undefi
   const [config, permission] = await Promise.all([loadConfig(), currentPermission()]);
   if (!config || !runsHere(config) || !permission.advertising || !config.pixelEnabled || config.events[name] === false) return;
   localStorage.setItem(key, '1');
-  pixelTrack(config.pixelId, name, eventId, { value: order.total_cents / 100, currency: 'MZN', content_ids: [order.product_id], content_type: 'product', content_name: order.product_name, num_items: order.quantity, order_id: order.order_number });
+  pixelTrack(config.pixelId, name, eventId, { value: order.total_cents / 100, currency: 'AOA', content_ids: [order.product_id], content_type: 'product', content_name: order.product_name, num_items: order.quantity, order_id: order.order_number });
 }
 
 /** Applies a changed cookie choice at once, in the browser and on the server. */

@@ -78,7 +78,7 @@ const Footer = ({
               <div className="space-y-2 text-center md:text-right">
                 <p className="text-xs text-white/70">Formas de pagamento</p>
                 <ul aria-label="Formas de pagamento" className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
-                  {["M-Pesa", "e-Mola", "mKesh", "Transferência bancária"].map((method) => (
+                  {["Multicaixa Express", "Unitel Money", "Afrimoney", "Transferência bancária"].map((method) => (
                     <li key={method} className="rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white/90">
                       {method}
                     </li>

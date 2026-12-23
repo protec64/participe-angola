@@ -52,7 +52,7 @@ export function siteEventAllowed(e: MetaSitePermission, advertising: boolean): b
 // ---------- payload ----------
 export function metaCustomData(totalCents: number, productId: string, quantity: number, extra: { name?: string; orderNumber?: string; unitCents?: number } = {}) {
   if (!Number.isSafeInteger(totalCents) || totalCents < 0 || !Number.isInteger(quantity) || quantity < 1) throw new Error('Valores de encomenda inválidos');
-  const data: Record<string, unknown> = { currency: 'MZN', value: totalCents / 100, content_ids: [productId], content_type: 'product', num_items: quantity };
+  const data: Record<string, unknown> = { currency: 'AOA', value: totalCents / 100, content_ids: [productId], content_type: 'product', num_items: quantity };
   if (extra.name) data.content_name = extra.name;
   if (extra.orderNumber) data.order_id = extra.orderNumber;
   if (typeof extra.unitCents === 'number') data.contents = [{ id: productId, quantity, item_price: extra.unitCents / 100 }];
@@ -67,13 +67,13 @@ export function normaliseMatching(o: { customer_name?: string | null; phone?: st
   const phone = (o.phone ?? '').replace(/\D/g, ''); const email = (o.email ?? '').trim().toLowerCase();
   const city = lettersOnly(o.city ?? ''); const province = lettersOnly(o.province ?? '');
   if (email) out.em = email;
-  // Mozambican numbers are stored with the 258 international prefix.
-  if (phone) out.ph = phone.startsWith('258') ? phone : '258' + phone;
+  // Angolan numbers are stored with the 244 international prefix.
+  if (phone) out.ph = phone.startsWith('244') ? phone : '244' + phone;
   if (first) out.fn = first;
   if (last) out.ln = last;
   if (city) out.ct = city;
   if (province) out.st = province;
-  out.country = 'mz';
+  out.country = 'ao';
   return out;
 }
 async function hashedMatching(o: Row): Promise<Record<string, string[]>> {
@@ -183,7 +183,7 @@ function siteCustomData(e: Row): Record<string, unknown> {
   if (e.product_id) {
     data.content_ids = [e.product_id]; data.content_type = 'product';
     // The known product value only: no delivery is chosen yet at this point.
-    if (typeof e.value_cents === 'number') { data.value = e.value_cents / 100; data.currency = 'MZN'; }
+    if (typeof e.value_cents === 'number') { data.value = e.value_cents / 100; data.currency = 'AOA'; }
     if (e.event_name === 'InitiateCheckout') { data.num_items = 1; data.contents = [{ id: e.product_id, quantity: 1, ...(typeof e.value_cents === 'number' ? { item_price: e.value_cents / 100 } : {}) }]; }
   }
   return data;

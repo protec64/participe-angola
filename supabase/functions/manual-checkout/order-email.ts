@@ -24,7 +24,7 @@ export interface OrderEmailData {
 
 function money(cents: number): string {
   const [whole, fraction] = (cents / 100).toFixed(2).split('.');
-  return `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${fraction} MT`;
+  return `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${fraction} Kz`;
 }
 
 export function orderNotificationKey(orderId: string): string {
@@ -32,15 +32,15 @@ export function orderNotificationKey(orderId: string): string {
 }
 
 export function buildOrderEmail(order: OrderEmailData) {
-  const created = new Intl.DateTimeFormat('pt-MZ', {
-    timeZone: 'Africa/Maputo', dateStyle: 'short', timeStyle: 'short',
+  const created = new Intl.DateTimeFormat('pt-AO', {
+    timeZone: 'Africa/Luanda', dateStyle: 'short', timeStyle: 'short',
   }).format(new Date(order.created_at));
   return {
     subject: 'Nova encomenda registada — Xiaomi',
     ...(order.email ? { replyTo: order.email } : {}),
     text: [
       `Encomenda: ${order.order_number}`,
-      `Data: ${created} (hora de Moçambique)`,
+      `Data: ${created} (hora de Angola)`,
       'Estado: Aguardando pagamento',
       ...(order.is_test ? ['ENCOMENDA DE TESTE — não contabilizada como venda real.'] : []),
       '', 'CLIENTE',
