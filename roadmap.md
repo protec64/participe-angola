@@ -12,5 +12,8 @@
 - [x] Alinhar preços dos cinco produtos do checkout com os valores convertidos da loja, sem alterar portes nem encomendas anteriores.
 - [x] Activar os cinco produtos para venda, sem modo de teste nas novas encomendas e preservando as anteriores.
 - [ ] Confirmar prazos de entrega de exemplo: aguarda confirmação do utilizador.
-- [ ] Configurar Pixel e API de Conversões Meta: aguarda ligação da conta no navegador onde o Facebook está ligado, selecção do Pixel e verificação dos eventos.
+- [x] Ligar a Meta e seleccionar o Pixel MOÇAMBIQUE na conta REAL 1.
+- [x] Activar API de Conversões no Pixel MOÇAMBIQUE; Meta confirmou um evento fictício com TEST39538. Testes de autorização, pagamento e valores passaram; checkout sem autorização bloqueia Lead e Contact.
+- [ ] Activar e verificar Pixel no navegador: não incluído no pedido de API de Conversões.
+- [ ] Verificar Purchase real após confirmação manual: aguarda administrador e pagamento real; nenhum pagamento fictício foi confirmado.
 - [x] Aplicar portes por produto no checkout e na validação do servidor: normal grátis / expressa 80,90 MT nos produtos 3–5.

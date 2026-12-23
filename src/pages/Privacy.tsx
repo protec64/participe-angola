@@ -38,13 +38,13 @@ const Privacy = () => {
               </h2>
               <p>
                 Não vendemos ou partilhamos as suas informações pessoais com terceiros,
-                excepto quando necessário para cumprir obrigações legais ou tratar a encomenda conforme descrito abaixo.
+                excepto quando necessário para cumprir obrigações legais, tratar a encomenda ou medir publicidade com a sua autorização, conforme descrito abaixo.
               </p>
               
               <h2 className="text-lg font-semibold text-card-foreground mt-6">Encomendas e WhatsApp</h2>
               <p>Guardamos nome, telemóvel, e-mail opcional, morada, produtos, valores e histórico para tratar a sua encomenda. Apenas a equipa autorizada pode consultar estes dados. O pedido fica guardado mesmo que feche a página. O WhatsApp só abre por sua escolha; o clique é registado e não comprova pagamento nem envio da mensagem.</p>
               <h2 className="text-lg font-semibold text-card-foreground mt-6">Estatísticas e publicidade</h2>
-              <p>Com autorização independente, registamos visitas e início de checkout. A integração Meta está desactivada nesta versão. Quando for activada e autorizada, poderá enviar eventos de encomenda, contacto e pagamento confirmado, valores, identificadores de atribuição e dados de contacto para correspondência à Meta. A transmissão pelo servidor não contorna uma recusa. Pode retirar a autorização em Definições de cookies; a recusa não impede a encomenda.</p>
+              <p>Com autorização independente, registamos visitas e início de checkout. Com autorização explícita de publicidade, a API de Conversões envia à Meta eventos de encomenda registada, clique no WhatsApp e pagamento confirmado manualmente, valores em MZN, produto e quantidade. Também envia o endereço da página sem parâmetros, navegador, endereço IP e identificadores de atribuição disponíveis; telemóvel, e-mail opcional e identificador de encomenda são transformados por SHA-256 para correspondência. Estes dados servem para medir e optimizar anúncios. Guardamos a referência e a data da autorização. A transmissão pelo servidor não contorna uma recusa. Pode retirar a autorização em Definições de cookies; a recusa não impede a encomenda.</p>
               <h2 className="text-lg font-semibold text-card-foreground mt-6">
                 Os Seus Direitos
               </h2>
