@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import confetti from "canvas-confetti";
-import { Clock, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
+import { Users, Clock, Flame, Shield, CheckCircle, Gift, Trophy, Zap, Star } from "lucide-react";
 
 const SPIN_DURATION = 3500;
 
@@ -11,6 +11,8 @@ const Roleta = () => {
   const [showWinModal, setShowWinModal] = useState(false);
   const [showRetryModal, setShowRetryModal] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState(1247);
+  const [countdown, setCountdown] = useState({ min: 9, sec: 47 });
   const wheelRef = useRef<HTMLDivElement | null>(null);
   const animationRef = useRef<number | null>(null);
   const lastSegmentRef = useRef<number>(0);
@@ -28,6 +30,24 @@ const Roleta = () => {
     loseAudioRef.current = new Audio('https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3');
     loseAudioRef.current.volume = 0.4;
     loseAudioRef.current.load();
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setOnlineUsers(prev => Math.max(800, prev + Math.floor(Math.random() * 5) - 2));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCountdown(prev => {
+        if (prev.sec > 0) return { ...prev, sec: prev.sec - 1 };
+        if (prev.min > 0) return { min: prev.min - 1, sec: 59 };
+        return { min: 9, sec: 59 };
+      });
+    }, 1000);
+    return () => clearInterval(interval);
   }, []);
 
 
@@ -168,13 +188,47 @@ const Roleta = () => {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_rgba(255,140,0,0.08)_0%,_transparent_60%)]" />
       </div>
 
+      {/* Urgency Bar */}
+      <div className="relative bg-gradient-to-r from-red-600 via-orange-500 to-red-600 py-2 px-3 shadow-lg shadow-red-500/20 overflow-hidden z-10">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] animate-[shimmer_2s_infinite]" />
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2 text-xs sm:text-sm relative">
+          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
+          <span className="font-bold text-white">ÚLTIMA OPORTUNIDADE!</span>
+          <span className="text-white/90">Expira em</span>
+          <span className="bg-white/95 text-red-600 font-black px-2 py-0.5 rounded text-xs tabular-nums shadow-sm">
+            {String(countdown.min).padStart(2, '0')}:{String(countdown.sec).padStart(2, '0')}
+          </span>
+          <Flame className="w-4 h-4 text-yellow-200 animate-pulse" />
+        </div>
+      </div>
+
+      {/* Live Counter */}
+      <div className="relative bg-black/60 py-2 px-3 border-b border-white/[0.04] z-10">
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm">
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-ping absolute" />
+              <div className="w-2 h-2 bg-emerald-400 rounded-full relative" />
+            </div>
+            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="font-bold text-white tabular-nums">{onlineUsers.toLocaleString()}</span>
+            <span className="text-white/40 hidden sm:inline">a jogar</span>
+          </div>
+          <div className="h-3 w-px bg-white/10" />
+          <div className="flex items-center gap-1.5 text-amber-400">
+            <Trophy className="w-3.5 h-3.5" />
+            <span className="font-semibold">7.632 vencedores</span>
+          </div>
+        </div>
+      </div>
+
       {/* Main Content */}
       <div className="flex-1 flex flex-col items-center justify-center px-4 py-3 sm:py-6 relative z-10">
         {/* Title */}
         <div className="text-center mb-3 sm:mb-5">
           <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-amber-500/20 rounded-full px-4 py-1.5 mb-2 backdrop-blur-sm">
             <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-amber-300/90 text-[11px] font-semibold uppercase tracking-wider">Roleta Xiaomi</span>
+            <span className="text-amber-300/90 text-[11px] font-semibold uppercase tracking-wider">Promoção Oficial Xiaomi</span>
           </div>
           <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-white leading-tight mb-1">
             Gire a Roleta e{" "}
@@ -455,7 +509,7 @@ const Roleta = () => {
                     }}
                   />
                   <span className="relative text-white font-black text-sm sm:text-base tracking-[0.2em] drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                    {isSpinning ? "..." : "GIRAR"}
+                    {isSpinning ? "..." : "GIRE"}
                   </span>
                 </div>
               </div>
@@ -521,7 +575,7 @@ const Roleta = () => {
           ) : spinCount >= 3 ? (
             <span className="flex items-center justify-center gap-2"><Gift className="w-5 h-5" /> GANHOU!</span>
           ) : spinCount >= 1 ? (
-            <span className="flex items-center justify-center gap-2">🍀 TENTAR NOVAMENTE ({3 - spinCount} {3 - spinCount === 1 ? 'tentativa restante' : 'tentativas restantes'})</span>
+            <span className="flex items-center justify-center gap-2">🍀 TENTAR NOVAMENTE ({3 - spinCount}ª tentativa)</span>
           ) : (
             <span className="flex items-center justify-center gap-2"><Zap className="w-5 h-5" /> GIRAR AGORA</span>
           )}
@@ -532,7 +586,27 @@ const Roleta = () => {
 
         {/* Trust */}
         <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-white/25">
-          <div className="flex items-center gap-1"><Shield className="w-3 h-3" /><span>3 tentativas</span></div>
+          <div className="flex items-center gap-1"><Shield className="w-3 h-3" /><span>100% Seguro</span></div>
+          <div className="h-3 w-px bg-white/10" />
+          <div className="flex items-center gap-1"><CheckCircle className="w-3 h-3" /><span>Promoção Oficial</span></div>
+        </div>
+
+        {/* Recent winners */}
+        <div className="mt-4 w-full max-w-sm">
+          <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 space-y-2 backdrop-blur-sm">
+            {[
+              { name: "Amélia M.", city: "Maputo", time: "agora" },
+              { name: "Celso N.", city: "Beira", time: "2 min" },
+              { name: "Fátima M.", city: "Nampula", time: "5 min" },
+            ].map((w, i) => (
+              <div key={i} className="flex items-center gap-2 text-xs">
+                <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                <span className="text-white/30">
+                  <span className="text-white/60 font-medium">{w.name}</span> de {w.city} ganhou há <span className="text-amber-400/80">{w.time}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -548,7 +622,7 @@ const Roleta = () => {
                 <span className="text-4xl">😢</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white mb-1">QUE PENA!</h2>
-              <p className="text-orange-400 text-sm font-semibold mb-4">A roleta parou em «Tente de novo».</p>
+              <p className="text-orange-400 text-sm font-semibold mb-4">Caiu em "Tente Novamente"</p>
               <div className="bg-white/[0.03] rounded-xl p-4 mb-5 border border-white/[0.04]">
                 <p className="text-white/60 text-sm">
                   Ainda tem <span className="text-amber-400 font-bold">{3 - spinCount} {3 - spinCount === 1 ? 'oportunidade' : 'oportunidades'}</span> de ganhar!
@@ -558,7 +632,7 @@ const Roleta = () => {
                 🍀 GIRAR NOVAMENTE
               </button>
               <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
-                <Clock className="w-3 h-3" />Ainda pode tentar novamente
+                <Clock className="w-3 h-3" />As suas oportunidades expiram em breve
               </p>
             </div>
           </div>
@@ -590,7 +664,7 @@ const Roleta = () => {
                 <Gift className="w-5 h-5" /> RECEBER O MEU PRÉMIO
               </button>
               <p className="mt-3 text-white/20 text-xs flex items-center justify-center gap-1">
-                <Clock className="w-3 h-3" />Consulte as condições na loja
+                <Clock className="w-3 h-3" />Oferta expira em 10 minutos
               </p>
             </div>
           </div>
