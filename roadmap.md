@@ -1,5 +1,7 @@
 # Tarefas
 
+- [x] Enviar e-mail ao proprietário por nova encomenda, com dados guardados e protecção contra duplicação; envio real confirmado.
+
 - [x] Reformular checkout compacto, produto no início e três etapas.
 - [x] Configurar Redmi 15C de teste a 0,00 MT e entregas a 394,39 / 563,91 MT.
 - [x] Identificar encomendas de teste, excluir de vendas reais e bloquear conversões Meta.

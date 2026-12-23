@@ -1,4 +1,6 @@
 import { z } from 'npm:zod@3';
+import { notifyOwner } from 'npm:@lovable.dev/email-js@0.12.0';
+import { buildOrderEmail, orderNotificationKey } from './order-email.ts';
 import { adminClient, corsHeaders, response, hash, provinces, receipt, sendMeta } from '../_shared/manual.ts';
 const short=z.string().trim().max(100);
 const base=z.object({capability:z.string().uuid()});
@@ -28,6 +30,15 @@ Deno.serve(async req=>{
    source.search='';source.hash='';
    const {data:o,error}=await db.rpc('create_manual_order',{p_hash:capabilityHash,p_data:{...body.data,source_url:source.href,client_user_agent:(req.headers.get('user-agent')??'').slice(0,500),client_ip:req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()??null}});
    if(error)return response({error:error.message},400);
+   // The saved order ID also identifies retries/concurrent submissions to the email service.
+   // Email failure must never turn a successfully saved order into a checkout error.
+   try {
+    const result=await notifyOwner(buildOrderEmail(o),{
+     apiKey:Deno.env.get('LOVABLE_API_KEY'),idempotencyKey:orderNotificationKey(o.id),
+    });
+    // This project has no email-log reader: record only the delivery result, never order data.
+    console.log('owner notification',JSON.stringify(result));
+   } catch { console.error('owner notification: falha inesperada; encomenda guardada'); }
    await sendMeta(o.id,'Lead');return response({order:receipt(o),event_id:`${o.id}:Lead`});
   }
   let o; if(body.action==='contact'){const result=await db.rpc('record_order_contact',{p_hash:capabilityHash,p_event:body.event_id});if(result.error)throw result.error;o=result.data;}else{const result=await db.from('orders').select('*').eq('capability_hash',capabilityHash).maybeSingle();if(result.error)throw result.error;o=result.data;}
