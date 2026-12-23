@@ -65,6 +65,7 @@ export type Database = {
           description: string
           id: string
           image_url: string
+          is_test: boolean
           legacy_id: number
           name: string
           price_cents: number | null
@@ -78,6 +79,7 @@ export type Database = {
           description?: string
           id?: string
           image_url?: string
+          is_test?: boolean
           legacy_id: number
           name: string
           price_cents?: number | null
@@ -90,6 +92,7 @@ export type Database = {
           description?: string
           id?: string
           image_url?: string
+          is_test?: boolean
           legacy_id?: number
           name?: string
           price_cents?: number | null
@@ -147,6 +150,7 @@ export type Database = {
           deleted_at: string | null
           event_id: string
           id: string
+          is_test: boolean
           kind: string
           updated_at: string
           visitor_id: string
@@ -158,6 +162,7 @@ export type Database = {
           deleted_at?: string | null
           event_id: string
           id?: string
+          is_test?: boolean
           kind: string
           updated_at?: string
           visitor_id: string
@@ -168,6 +173,7 @@ export type Database = {
           deleted_at?: string | null
           event_id?: string
           id?: string
+          is_test?: boolean
           kind?: string
           updated_at?: string
           visitor_id?: string
@@ -335,6 +341,7 @@ export type Database = {
           fbp: string | null
           house_number: string
           id: string
+          is_test: boolean
           neighbourhood: string
           notes: string
           order_number: string
@@ -377,6 +384,7 @@ export type Database = {
           fbp?: string | null
           house_number?: string
           id?: string
+          is_test?: boolean
           neighbourhood: string
           notes?: string
           order_number?: string
@@ -418,6 +426,7 @@ export type Database = {
           fbp?: string | null
           house_number?: string
           id?: string
+          is_test?: boolean
           neighbourhood?: string
           notes?: string
           order_number?: string
@@ -549,6 +558,7 @@ export type Database = {
           fbp: string | null
           house_number: string
           id: string
+          is_test: boolean
           neighbourhood: string
           notes: string
           order_number: string
@@ -603,6 +613,7 @@ export type Database = {
           fbp: string | null
           house_number: string
           id: string
+          is_test: boolean
           neighbourhood: string
           notes: string
           order_number: string
@@ -660,6 +671,7 @@ export type Database = {
           fbp: string | null
           house_number: string
           id: string
+          is_test: boolean
           neighbourhood: string
           notes: string
           order_number: string
