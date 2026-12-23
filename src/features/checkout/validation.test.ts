@@ -10,6 +10,21 @@ describe('checkout moçambicano',()=>{
  it('formata valor real em meticais',()=>{expect(money(150000)).toBe('1.500,00 MT');});
 });
 describe('valores e novas encomendas',()=>{
+ it('produtos 3–5 têm normal grátis e expressa de 80,90 MT, sem mudar os portes dos produtos 1–2',()=>{
+  const base={active:true,nationwide:true,provinces:[]};
+  const original={...base,product_legacy_ids:[1,2]};
+  const promotional={...base,product_legacy_ids:[3,4,5]};
+  for(const id of [3,4,5]){
+   expect(shippingAvailable(promotional,'Sofala',id)).toBe(true);
+   expect(shippingAvailable(original,'Sofala',id)).toBe(false);
+  }
+  for(const id of [1,2]){
+   expect(shippingAvailable(original,'Sofala',id)).toBe(true);
+   expect(shippingAvailable(promotional,'Sofala',id)).toBe(false);
+  }
+  expect(money(totalCents(109386,1,0))).toBe('1.093,86 MT');
+  expect(money(totalCents(109386,1,8090))).toBe('1.174,76 MT');
+ });
  it('soma os portes em MZN ao produto convertido, sem reconverter a entrega',()=>{
   const unit=storePriceCents(97.90);
   expect(money(unit)).toBe('1.093,86 MT');

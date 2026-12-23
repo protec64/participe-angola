@@ -485,6 +485,7 @@ export type Database = {
           name: string
           nationwide: boolean
           price_cents: number
+          product_legacy_ids: number[] | null
           provinces: string[]
           updated_at: string
         }
@@ -498,6 +499,7 @@ export type Database = {
           name: string
           nationwide?: boolean
           price_cents: number
+          product_legacy_ids?: number[] | null
           provinces?: string[]
           updated_at?: string
         }
@@ -510,6 +512,7 @@ export type Database = {
           name?: string
           nationwide?: boolean
           price_cents?: number
+          product_legacy_ids?: number[] | null
           provinces?: string[]
           updated_at?: string
         }

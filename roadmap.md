@@ -10,3 +10,4 @@
 - [x] Activar os cinco produtos para venda, sem modo de teste nas novas encomendas e preservando as anteriores.
 - [ ] Confirmar prazos de entrega de exemplo: aguarda confirmação do utilizador.
 - [ ] Meta permanece desactivada por escolha do utilizador; activação e recepção aguardam pedido futuro.
+- [x] Aplicar portes por produto no checkout e na validação do servidor: normal grátis / expressa 80,90 MT nos produtos 3–5.
