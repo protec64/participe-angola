@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 const reviews = [{
   id: 1,
-  name: "Nzinga Mbandi",
-  location: "São Paulo, SP",
+  name: "Amélia Mucavele",
+  location: "Maputo, Cidade de Maputo",
   date: "há 2 horas",
   rating: 5,
   text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio de R$47,90. Melhor sorte da minha vida!",
@@ -13,8 +13,8 @@ const reviews = [{
   verified: true
 }, {
   id: 2,
-  name: "Kiala Ngola",
-  location: "Rio de Janeiro, RJ",
+  name: "Celso Nhantumbo",
+  location: "Beira, Sofala",
   date: "há 5 horas",
   rating: 5,
   text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 A roleta parou exactamente no telemóvel! Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
@@ -22,8 +22,8 @@ const reviews = [{
   verified: true
 }, {
   id: 3,
-  name: "Mavungo Kiala",
-  location: "Belo Horizonte, MG",
+  name: "Fátima Macuácua",
+  location: "Nampula, Nampula",
   date: "há 8 horas",
   rating: 5,
   text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje, bateria dura 2 dias! Obrigada Xiaomi!",
@@ -31,8 +31,8 @@ const reviews = [{
   verified: true
 }, {
   id: 4,
-  name: "Ndala Kassoma",
-  location: "Curitiba, PR",
+  name: "Ernesto Muchanga",
+  location: "Chimoio, Manica",
   date: "há 12 horas",
   rating: 5,
   text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano. Ainda não acredito que só paguei o envio!",
@@ -40,8 +40,8 @@ const reviews = [{
   verified: true
 }, {
   id: 5,
-  name: "Kukua Bunga",
-  location: "Salvador, BA",
+  name: "Lúcia Cossa",
+  location: "Quelimane, Zambézia",
   date: "há 1 dia",
   rating: 5,
   text: "Eu girava e pensava 'não vai dar em nada'... A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
@@ -168,7 +168,7 @@ const Presell = () => {
               <div className="relative inline-flex items-center gap-3 bg-slate-900/90 backdrop-blur-sm text-white px-6 py-3 rounded-full text-sm font-medium border border-orange-500/30">
                 <Gift className="w-5 h-5 text-orange-400" />
                 <span className="bg-gradient-to-r from-orange-300 via-amber-200 to-orange-300 bg-clip-text text-transparent font-semibold">
-                  Promoção Oficial Xiaomi Brasil
+                  Promoção Xiaomi em Moçambique
                 </span>
                 <Award className="w-5 h-5 text-amber-400" />
               </div>
@@ -350,15 +350,14 @@ const Presell = () => {
                 </div>
                 <div className="flex items-center gap-2 bg-white/5 px-5 py-3 rounded-xl backdrop-blur-sm border border-white/10">
                   <Star className="w-5 h-5 text-emerald-400 fill-emerald-400" />
-                  <span className="text-sm text-slate-300 font-medium">Reclame Aqui</span>
+                  <span className="text-sm text-slate-300 font-medium">Apoio ao cliente</span>
                 </div>
               </div>
             </div>
 
             <div className="text-center text-sm text-slate-600 border-t border-white/5 pt-8">
               <p>
-                © 2010 - 2024 Xiaomi Communications Co., Ltd. | CNPJ: 35.527.587/0001-12 | 
-                Sede localizada na Avenida Brigadeiro Faria Lima, 3477 - São Paulo, SP
+                © 2026 Xiaomi Communications Co., Ltd. — Todos os direitos reservados.
               </p>
             </div>
           </div>

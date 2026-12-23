@@ -171,7 +171,7 @@ const ProductDetails = () => {
                   <Truck className="w-5 h-5 text-orange flex-shrink-0" />
                   <div>
                     <p className="text-card-foreground text-sm font-medium">Entrega Gratuita</p>
-                    <p className="text-muted-foreground text-xs">Para todo o Brasil</p>
+                    <p className="text-muted-foreground text-xs">Para Moçambique</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-xl">

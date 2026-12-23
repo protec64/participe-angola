@@ -7,22 +7,22 @@ import testimonial3 from "@/assets/testimonial-3.png";
 const testimonials = [
   {
     image: testimonial1,
-    name: "Nzola Mbandi",
-    location: "São Paulo, SP",
+    name: "Graça Mondlane",
+    location: "Matola, Maputo",
     comment: "Não acreditei quando chegou! Telemóvel novo, na caixa selada. Só paguei o envio mesmo, incrível!",
     date: "há 2 dias"
   },
   {
     image: testimonial2,
-    name: "Kiala Ngola",
-    location: "Rio de Janeiro, RJ",
+    name: "Celso Nhantumbo",
+    location: "Beira, Sofala",
     comment: "Achei que era uma burla, mas arrisquei. Chegou em 5 dias! Melhor decisão que tomei, telemóvel de excelente qualidade.",
     date: "há 4 dias"
   },
   {
     image: testimonial3,
-    name: "Luzia Kassoma",
-    location: "Belo Horizonte, MG",
+    name: "Alzira Chissano",
+    location: "Xai-Xai, Gaza",
     comment: "Ganhei o meu e já indiquei a toda a família. Produto original com factura. Recomendo vivamente!",
     date: "há 1 semana"
   }

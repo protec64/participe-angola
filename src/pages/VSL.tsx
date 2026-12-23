@@ -5,8 +5,8 @@ import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, L
 const reviews = [
   {
     id: 1,
-    name: "Nzinga Mbandi",
-    location: "Luanda, Luanda",
+    name: "Amélia Mucavele",
+    location: "Maputo, Cidade de Maputo",
     time: "há 2 horas",
     text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
     avatar: "https://randomuser.me/api/portraits/women/32.jpg",
@@ -14,8 +14,8 @@ const reviews = [
   },
   {
     id: 2,
-    name: "Kiala Ngola",
-    location: "Benguela, Benguela",
+    name: "Celso Nhantumbo",
+    location: "Beira, Sofala",
     time: "há 5 horas",
     text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
     avatar: "https://randomuser.me/api/portraits/men/45.jpg",
@@ -23,8 +23,8 @@ const reviews = [
   },
   {
     id: 3,
-    name: "Mavungo Kiala",
-    location: "Huambo, Huambo",
+    name: "Fátima Macuácua",
+    location: "Nampula, Nampula",
     time: "há 8 horas",
     text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
     avatar: "https://randomuser.me/api/portraits/women/44.jpg",
@@ -32,8 +32,8 @@ const reviews = [
   },
   {
     id: 4,
-    name: "Ndala Kassoma",
-    location: "Lubango, Huíla",
+    name: "Ernesto Muchanga",
+    location: "Chimoio, Manica",
     time: "há 12 horas",
     text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
     avatar: "https://randomuser.me/api/portraits/men/22.jpg",
@@ -41,8 +41,8 @@ const reviews = [
   },
   {
     id: 5,
-    name: "Kukua Bunga",
-    location: "Malanje, Malanje",
+    name: "Lúcia Cossa",
+    location: "Quelimane, Zambézia",
     time: "há 1 dia",
     text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
     avatar: "https://randomuser.me/api/portraits/women/28.jpg",
@@ -52,13 +52,13 @@ const reviews = [
 
 const tickerItems = [
   "🔥 +7.632 vencedores",
-  "🎉 Nzinga de Luanda ganhou",
-  "🏆 Kiala de Benguela recebeu o prémio",
-  "👩 Mavungo do Huambo recebeu!",
+  "🎉 Amélia de Maputo ganhou",
+  "🏆 Celso da Beira recebeu o prémio",
+  "👩 Fátima de Nampula recebeu!",
   "🔥 +7.632 vencedores",
-  "🎉 Nzinga de Luanda ganhou",
-  "🏆 Kiala de Benguela recebeu o prémio",
-  "👩 Mavungo do Huambo recebeu!",
+  "🎉 Amélia de Maputo ganhou",
+  "🏆 Celso da Beira recebeu o prémio",
+  "👩 Fátima de Nampula recebeu!",
 ];
 
 const VSL = () => {

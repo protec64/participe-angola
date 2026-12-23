@@ -74,7 +74,7 @@ const Footer = ({
         <div className="border-t border-white/10">
           <div className="container mx-auto px-4 py-4">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <p className="text-white/50 text-sm">© 2026 Xiaomi Brasil — Todos os direitos reservados.</p>
+              <p className="text-white/50 text-sm">© 2026 Xiaomi — Todos os direitos reservados.</p>
               <div className="flex items-center gap-4">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" className="h-6 opacity-70" />
                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard" className="h-6 opacity-70" />

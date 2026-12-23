@@ -595,9 +595,9 @@ const Roleta = () => {
         <div className="mt-4 w-full max-w-sm">
           <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 space-y-2 backdrop-blur-sm">
             {[
-              { name: "Nzinga M.", city: "Luanda", time: "agora" },
-              { name: "Kiala N.", city: "Benguela", time: "2 min" },
-              { name: "Mavungo K.", city: "Huambo", time: "5 min" },
+              { name: "Amélia M.", city: "Maputo", time: "agora" },
+              { name: "Celso N.", city: "Beira", time: "2 min" },
+              { name: "Fátima M.", city: "Nampula", time: "5 min" },
             ].map((w, i) => (
               <div key={i} className="flex items-center gap-2 text-xs">
                 <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
