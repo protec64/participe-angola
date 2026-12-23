@@ -5,6 +5,7 @@ import { Search, ShoppingCart, Star, ArrowRight, Clock, Sparkles, Gift, X, Party
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import { products, Product } from "@/data/products";
+import { formatStorePrice, storeExchange } from "@/lib/store-currency";
 import confetti from "canvas-confetti";
 const Loja = () => {
   const [cartCount] = useState(0);
@@ -108,7 +109,10 @@ const Loja = () => {
       {/* Products Section */}
       <section id="products" className="py-12 bg-gradient-to-b from-white to-muted/30">
         <div className="container mx-auto px-4">
-
+          <p className="text-muted-foreground text-xs mb-5">
+            Preços em meticais · Cotação de {storeExchange.date}: 1 BRL ≈ 11,173272 MT.{' '}
+            <a className="underline" href={storeExchange.source} target="_blank" rel="noopener noreferrer">Fonte</a>
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((product, index) => <ProductCard key={product.id} product={product} onClick={() => window.location.href = `/produto/${product.id}` + window.location.search} index={index} />)}
           </div>
@@ -129,12 +133,6 @@ const ProductCard = ({
   index: number;
 }) => {
   const [isHovered, setIsHovered] = useState(false);
-  const formatPrice = (value: number) => {
-    return value.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
-  };
   return <div onClick={onClick} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="bg-white rounded-2xl border border-border/50 overflow-hidden hover:shadow-xl hover:shadow-orange/10 transition-all duration-300 group cursor-pointer hover:-translate-y-1 animate-fade-in" style={{
     animationDelay: `${index * 0.1}s`
   }}>
@@ -174,10 +172,10 @@ const ProductCard = ({
         {/* Prices */}
         <div className="mb-3">
           <p className="text-muted-foreground text-xs line-through">
-            {formatPrice(product.originalPrice)}
+            {formatStorePrice(product.originalPrice)}
           </p>
           <p className="text-orange font-bold text-2xl">
-            {formatPrice(product.price)}
+            {formatStorePrice(product.price)}
           </p>
         </div>
 
