@@ -1,48 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1797997150955,
-      "tag": "0000_manual_whatsapp_checkout",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797997354440,
-      "tag": "0001_authorize_checkout_administrator",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797998481266,
-      "tag": "0002_identify_test_orders",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1798001100267,
-      "tag": "0003_scope_shipping_to_products",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1798003702251,
-      "tag": "0004_record_meta_visit_events",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1798004650713,
-      "tag": "0005_meta_pixel_capi_full_tracking",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }

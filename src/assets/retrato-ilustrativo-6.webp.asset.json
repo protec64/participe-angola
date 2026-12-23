@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b3548f26-7235-4572-9be3-6ad7b1e567fc",
-  "project_id": "fe8341a5-4f40-463d-829c-24bb9ef1990f",
-  "url": "/__l5e/assets-v1/b3548f26-7235-4572-9be3-6ad7b1e567fc/retrato-ilustrativo-6.webp",
-  "r2_key": "a/v1/fe8341a5-4f40-463d-829c-24bb9ef1990f/b3548f26-7235-4572-9be3-6ad7b1e567fc/retrato-ilustrativo-6.webp",
-  "original_filename": "retrato-ilustrativo-6.webp",
-  "size": 12474,
   "content_type": "image/webp",
-  "created_at": "2026-12-23T03:03:12Z"
+  "created_at": "2026-12-23T03:03:12Z",
+  "original_filename": "retrato-ilustrativo-6.webp",
+  "project_id": "85000173-d4a1-4053-90eb-cbf52fc5c9e5",
+  "r2_key": "a/v1/85000173-d4a1-4053-90eb-cbf52fc5c9e5/b3548f26-7235-4572-9be3-6ad7b1e567fc/retrato-ilustrativo-6.webp",
+  "size": 12474,
+  "url": "/__l5e/assets-v1/b3548f26-7235-4572-9be3-6ad7b1e567fc/retrato-ilustrativo-6.webp",
+  "version": 1
 }
