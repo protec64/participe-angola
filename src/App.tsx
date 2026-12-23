@@ -18,7 +18,6 @@ import Checkout from "./pages/Checkout";
 import OrderReceipt from "./pages/OrderReceipt";
 import Admin from "./pages/Admin";
 import { CheckoutBoundary } from "./features/checkout/ErrorBoundary";
-import { ConsentPanel } from "./features/checkout/ConsentPanel";
 import { MetaTracker } from "./features/tracking/MetaTracker";
 
 const queryClient = new QueryClient();
@@ -47,7 +46,6 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         <MetaTracker />
-        <ConsentPanel />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
