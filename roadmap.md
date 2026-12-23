@@ -12,5 +12,5 @@
 - [x] Alinhar preços dos cinco produtos do checkout com os valores convertidos da loja, sem alterar portes nem encomendas anteriores.
 - [x] Activar os cinco produtos para venda, sem modo de teste nas novas encomendas e preservando as anteriores.
 - [ ] Confirmar prazos de entrega de exemplo: aguarda confirmação do utilizador.
-- [ ] Meta permanece desactivada por escolha do utilizador; activação e recepção aguardam pedido futuro.
+- [ ] Configurar Pixel e API de Conversões Meta: aguarda ligação da conta no navegador onde o Facebook está ligado, selecção do Pixel e verificação dos eventos.
 - [x] Aplicar portes por produto no checkout e na validação do servidor: normal grátis / expressa 80,90 MT nos produtos 3–5.
