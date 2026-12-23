@@ -75,10 +75,15 @@ const Footer = ({
           <div className="container mx-auto px-4 py-4">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <p className="text-white/50 text-sm">© 2026 Xiaomi — Todos os direitos reservados.</p>
-              <div className="flex items-center gap-4">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" className="h-6 opacity-70" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard" className="h-6 opacity-70" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/200px-PayPal.svg.png" alt="PayPal" className="h-5 opacity-70" />
+              <div className="space-y-2 text-center md:text-right">
+                <p className="text-xs text-white/70">Formas de pagamento</p>
+                <ul aria-label="Formas de pagamento" className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
+                  {["M-Pesa", "e-Mola", "mKesh", "Transferência bancária"].map((method) => (
+                    <li key={method} className="rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white/90">
+                      {method}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
