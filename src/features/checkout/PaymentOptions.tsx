@@ -3,6 +3,7 @@ import { Copy, Check, Smartphone, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { money } from './types';
+import multicaixaLogo from '@/assets/multicaixa-express-logo.jpg.asset.json';
 
 export interface PaymentOptionsProps { totalCents: number }
 function CopyButton({ label, value }: { label: string; value: string }) {
@@ -25,7 +26,7 @@ export function PaymentOptions({ totalCents }: PaymentOptionsProps) {
   return <div className="space-y-3">
     <p className="text-[11px] text-muted-foreground">Escolha a forma de pagamento para concluir o seu pedido.</p>
     <div role="group" aria-label="Formas de pagamento" className="grid grid-cols-2 gap-2">
-      {options.map((item, index) => <button key={item.title} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)} className={cn('border rounded-lg min-h-20 px-2 py-3 flex flex-col items-center justify-center gap-2 focus-visible:outline focus-visible:outline-primary transition-colors',selected===index ? 'border-primary bg-accent' : 'bg-card')}><item.Icon className="w-7 h-7 text-primary" aria-hidden="true"/><span className="text-[11px] font-semibold">{item.title}</span></button>)}
+      {options.map((item, index) => <button key={item.title} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)} className={cn('border rounded-lg min-h-20 px-2 py-3 flex flex-col items-center justify-center gap-2 focus-visible:outline focus-visible:outline-primary transition-colors',selected===index ? 'border-primary bg-accent' : 'bg-card')}>{index === 0 ? <img src={multicaixaLogo.url} alt="" width={40} height={40} className="w-10 h-10 rounded-lg object-contain"/> : <item.Icon className="w-7 h-7 text-primary" aria-hidden="true"/>}<span className="text-[11px] font-semibold">{item.title}</span></button>)}
     </div>
     <section aria-label={option.title} className="border rounded-lg divide-y px-3">
       <div className="flex justify-between gap-2 items-center py-3"><div className="min-w-0"><p className="text-[10px] text-muted-foreground mb-1">{option.label}</p><p className={cn('font-bold select-all break-words',selected===0 ? 'text-xl tracking-wide' : 'text-sm')}>{option.value}</p></div><CopyButton key={option.button} label={option.button} value={option.copy}/></div>
