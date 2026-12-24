@@ -39,6 +39,8 @@
 - [ ] Confirmar número de WhatsApp de atendimento e formas de pagamento de Angola: aguarda o utilizador.
 
 ## Pagamentos de Angola (24/12/2026)
-- [ ] Apresentar MULTICAIXA Express e IBAN com dados fornecidos e botões de cópia.
-- [ ] Guardar comprovativos privados por encomenda e disponibilizar ao administrador.
-- [ ] Verificar envio, persistência, acesso privado e pagamento pendente sem Purchase.
+- [x] Apresentar MULTICAIXA Express e IBAN com dados fornecidos e botões de cópia.
+- [x] Guardar comprovativos privados por encomenda e disponibilizar ao administrador.
+- [x] Verificar envio JPG/PNG/PDF, persistência e pagamento pendente sem Purchase; acesso público bloqueado.
+- [x] Adaptar o recibo ao modelo enviado: opções lado a lado, dados compactos e fotografia/galeria/PDF.
+- [ ] Consultar comprovativos no painel com uma sessão de administrador: aguarda uma sessão autorizada; não foi possível iniciar sessão nesta verificação.
