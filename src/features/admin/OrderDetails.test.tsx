@@ -4,6 +4,7 @@ import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
 import { OrderDetails } from './OrderDetails';
 import type { Order } from '@/features/checkout/types';
 const invoke=vi.hoisted(()=>vi.fn(async()=>({meta:null})));
+vi.mock('./PaymentProofs',()=>({PaymentProofs:()=>null}));
 vi.mock('@/features/checkout/api',()=>({invoke}));
 vi.mock('@/integrations/supabase/client',()=>({supabase:{from:()=>({select:()=>({eq:()=>({order:async()=>({data:[],error:null}),then:(resolve:(v:unknown)=>void)=>resolve({data:[],error:null})})})})}}));
 describe('confirmação manual explícita',()=>{

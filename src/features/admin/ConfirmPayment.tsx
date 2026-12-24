@@ -8,7 +8,7 @@ import { invoke } from '@/features/checkout/api';
 import { money, type Order } from '@/features/checkout/types';
 import { Choice } from './Controls';
 
-export const PAYMENT_METHODS = ['Multicaixa Express', 'Unitel Money', 'Afrimoney', 'Transferência bancária', 'Outro'] as const;
+export const PAYMENT_METHODS = ['Multicaixa Express', 'Transferência bancária'] as const;
 const UNSET = 'unset';
 
 interface ConfirmResult {

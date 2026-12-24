@@ -1,0 +1,13 @@
+CREATE TABLE public.order_payment_proofs (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE, storage_path text NOT NULL UNIQUE, file_name text NOT NULL CHECK (length(file_name) BETWEEN 1 AND 150), mime_type text NOT NULL CHECK (mime_type IN ('image/jpeg','image/png','application/pdf')), size_bytes integer NOT NULL CHECK(size_bytes BETWEEN 1 AND 5242880), sha256 text NOT NULL CHECK(sha256 ~ '^[a-f0-9]{64}$'), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), deleted_at timestamptz, UNIQUE(order_id,sha256));
+GRANT SELECT ON public.order_payment_proofs TO authenticated;
+GRANT ALL ON public.order_payment_proofs TO service_role;
+REVOKE ALL ON public.order_payment_proofs FROM anon;
+ALTER TABLE public.order_payment_proofs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY admin_read_payment_proofs ON public.order_payment_proofs FOR SELECT TO authenticated USING ((select public.has_role((select auth.uid()),'admin')));
+CREATE INDEX order_payment_proofs_order_created_idx ON public.order_payment_proofs(order_id,created_at DESC);
+CREATE FUNCTION public.guard_payment_proof() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE o public.orders; BEGIN SELECT * INTO o FROM public.orders WHERE id=NEW.order_id FOR UPDATE; IF NOT FOUND OR o.deleted_at IS NOT NULL OR o.currency<>'AOA' THEN RAISE EXCEPTION 'Encomenda indisponível'; END IF; IF o.paid_at IS NOT NULL OR o.status NOT IN ('awaiting_payment','in_service') THEN RAISE EXCEPTION 'Esta encomenda já não aceita comprovativos'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER guard_payment_proof BEFORE INSERT ON public.order_payment_proofs FOR EACH ROW EXECUTE FUNCTION public.guard_payment_proof();
+CREATE FUNCTION public.record_payment_proof_history() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.order_history(order_id,old_status,new_status,note) SELECT NEW.order_id,status,status,'Comprovativo recebido; pagamento em verificação. Recebimento ainda não confirmado.' FROM public.orders WHERE id=NEW.order_id; RETURN NEW; END $$;
+CREATE TRIGGER record_payment_proof_history AFTER INSERT ON public.order_payment_proofs FOR EACH ROW EXECUTE FUNCTION public.record_payment_proof_history();
+REVOKE ALL ON FUNCTION public.guard_payment_proof() FROM public,anon,authenticated;
+REVOKE ALL ON FUNCTION public.record_payment_proof_history() FROM public,anon,authenticated;

@@ -7,7 +7,10 @@ import { isPreviewHost } from './environment';
 import { pixelTrack, revokePixel } from './pixel';
 
 export type SiteEvent = 'PageView' | 'ViewContent' | 'InitiateCheckout';
-export type OrderEvent = 'Lead' | 'Contact';
+export type OrderEvent = 'Lead' | 'Contact' | 'Purchase';
+export function confirmedPurchase(order: { paid_at?: string | null; status?: string; is_test: boolean }): boolean {
+  return !!order.paid_at && !order.is_test && ['paid', 'preparing', 'shipped', 'delivered'].includes(order.status ?? '');
+}
 
 interface TrackingConfig {
   pixelId: string;
@@ -197,8 +200,8 @@ export function trackCheckoutStart(legacyId: number, attemptKey: string) {
 }
 
 /** Browser half of an order event; the server already sent the same event name and ID. */
-export async function trackOrderEvent(name: OrderEvent, eventId: string | undefined, order: { product_id: string; product_name: string; quantity: number; total_cents: number; order_number: string; is_test: boolean }) {
-  if (!eventId || order.is_test) return;
+export async function trackOrderEvent(name: OrderEvent, eventId: string | undefined, order: { product_id: string; product_name: string; quantity: number; total_cents: number; order_number: string; is_test: boolean; paid_at?: string | null; status?: string }) {
+  if (!eventId || order.is_test || (name === 'Purchase' && !confirmedPurchase(order))) return;
   const key = `mz-pixel-sent:${eventId}`;
   try {
     if (localStorage.getItem(key)) return;

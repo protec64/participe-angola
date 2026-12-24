@@ -37,3 +37,8 @@
 - [ ] Escolher o Pixel da Meta para Angola: aguarda o utilizador (medição desligada até lá).
 - [ ] Acesso ao painel: aguarda o primeiro início de sessão de jwelington614@gmail.com em /admin.
 - [ ] Confirmar número de WhatsApp de atendimento e formas de pagamento de Angola: aguarda o utilizador.
+
+## Pagamentos de Angola (24/12/2026)
+- [ ] Apresentar MULTICAIXA Express e IBAN com dados fornecidos e botões de cópia.
+- [ ] Guardar comprovativos privados por encomenda e disponibilizar ao administrador.
+- [ ] Verificar envio, persistência, acesso privado e pagamento pendente sem Purchase.

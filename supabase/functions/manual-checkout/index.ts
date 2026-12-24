@@ -107,6 +107,8 @@ Deno.serve(async req => {
     const ids = await orderEventIds(db, o.id);
     const [whole, fraction] = (o.total_cents / 100).toFixed(2).split('.'); const money = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + fraction + ' Kz';
     const text = (cfg?.whatsapp_message ?? 'Encomenda #{pedido}: {produto}, quantidade {quantidade}, total {total}.').replaceAll('{pedido}', o.order_number).replaceAll('{produto}', o.product_name).replaceAll('{entrega}', o.shipping_name).replaceAll('{quantidade}', String(o.quantity)).replaceAll('{total}', money);
-    return response({ order: receipt(o), whatsapp_url: cfg?.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : null, event_id: ids.Contact, events: ids });
+    const proof = await db.from('order_payment_proofs').select('id', { count: 'exact', head: true }).eq('order_id', o.id).is('deleted_at', null);
+    if (proof.error) throw proof.error;
+    return response({ proof_received: (proof.count ?? 0) > 0, order: receipt(o), whatsapp_url: cfg?.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : null, event_id: ids.Contact, events: ids });
   } catch { return response({ error: 'Não foi possível concluir. Tente novamente; a encomenda não será duplicada.' }, 500); }
 });

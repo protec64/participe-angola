@@ -1,0 +1,1 @@
+CREATE POLICY admin_read_angola_payment_proofs ON storage.objects FOR SELECT TO authenticated USING (bucket_id='angola-payment-proofs' AND (select public.has_role((select auth.uid()),'admin')));

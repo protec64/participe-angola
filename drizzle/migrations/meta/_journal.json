@@ -8,6 +8,20 @@
       "when": 1798052692368,
       "tag": "0000_angola_native_checkout",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798140316528,
+      "tag": "0001_angola_payment_proofs",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798140393397,
+      "tag": "0002_private_admin_payment_proof_access",
+      "breakpoints": true
     }
   ]
 }

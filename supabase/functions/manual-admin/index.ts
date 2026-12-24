@@ -10,6 +10,7 @@ const schema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('confirm_payment'), order_id: z.string().uuid(), expected_total: z.number().int().min(0), method: z.enum(methods).optional(), reference: z.string().trim().max(100).optional() }),
   z.object({ action: z.literal('retry'), order_id: z.string().uuid(), event_name: z.enum(ORDER_EVENTS) }),
   z.object({ action: z.literal('retry_site'), event_row_id: z.string().uuid() }),
+  z.object({ action: z.literal('proof_url'), proof_id: z.string().uuid() }),
   z.object({ action: z.literal('test_connection') }),
   z.object({ action: z.literal('process_queue') }),
 ]);
@@ -40,6 +41,14 @@ Deno.serve(async req => {
       const { data: row } = await adminClient().from('meta_site_events').select('id,state').eq('id', b.event_row_id).maybeSingle();
       if (!row || !['pending', 'failed'].includes(row.state)) return response({ error: 'Este evento não pode ser reenviado' }, 400);
       return response({ ok: true, meta: await sendSiteEvents([row.id]) });
+    }
+    if (b.action === 'proof_url') {
+      const db = adminClient();
+      const { data: proof, error } = await db.from('order_payment_proofs').select('storage_path').eq('id', b.proof_id).is('deleted_at', null).maybeSingle();
+      if (error || !proof) return response({ error: 'Comprovativo não encontrado' }, 404);
+      const signed = await db.storage.from('angola-payment-proofs').createSignedUrl(proof.storage_path, 60);
+      if (signed.error) throw signed.error;
+      return response({ url: signed.data.signedUrl });
     }
     if (b.action === 'test_connection') return response({ ok: true, connection: await testMetaConnection() });
     return response({ ok: true, queue: await processDueMetaEvents(25) });
