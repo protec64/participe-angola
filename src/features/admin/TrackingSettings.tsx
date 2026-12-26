@@ -1,3 +1,4 @@
+import { adminWhen } from './time';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -84,7 +85,7 @@ function Form({ value }: { value: Settings }) {
         <Button disabled={save.isPending}>Guardar configurações</Button>
         <Button type="button" variant="outline" disabled={test.isPending} onClick={() => test.mutate()}>{test.isPending ? 'A testar…' : 'Testar conexão'}</Button>
       </div>
-      {connection && <p role="status" className="text-sm">{connection.ok ? `🟢 Ligação à Meta confirmada: Pixel «${connection.pixel_name}»${connection.last_fired_time ? ` · último evento recebido em ${new Date(connection.last_fired_time).toLocaleString('pt-PT', { timeZone: 'Africa/Luanda' })}` : ''}. O teste usa as configurações guardadas.` : `🔴 ${connection.error}`}</p>}
+      {connection && <p role="status" className="text-sm">{connection.ok ? `🟢 Ligação à Meta confirmada: Pixel «${connection.pixel_name}»${connection.last_fired_time ? ` · último evento recebido em ${adminWhen(connection.last_fired_time)}` : ''}. O teste usa as configurações guardadas.` : `🔴 ${connection.error}`}</p>}
       <p className="text-xs text-muted-foreground">O Pixel não é carregado no painel nem na página de início de sessão. Na pré-visualização só há envios com o modo de teste activo. A medição respeita as escolhas de privacidade guardadas e o sinal de privacidade do navegador de cada visitante.</p>
     </form>
   );

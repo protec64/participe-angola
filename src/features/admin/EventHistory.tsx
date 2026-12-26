@@ -1,3 +1,4 @@
+import { adminWhen } from './time';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,7 +12,7 @@ import { Choice } from './Controls';
 type EventLog = Database['public']['Views']['meta_event_logs']['Row'];
 const EVENTS = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Contact', 'Purchase'];
 const PAGE = 30;
-const when = (value: string | null) => (value ? new Date(value).toLocaleString('pt-PT', { timeZone: 'Africa/Luanda' }) : '—');
+const when = adminWhen;
 
 export function statusOf(state: string | null): { icon: string; label: string } {
   if (state === 'sent') return { icon: '🟢', label: 'Aceite pela API' };
