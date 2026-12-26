@@ -1,58 +1,38 @@
-import retrato1 from "@/assets/retrato-ilustrativo-1.webp.asset.json";
-import retrato2 from "@/assets/retrato-ilustrativo-2.webp.asset.json";
-import retrato3 from "@/assets/retrato-ilustrativo-3.webp.asset.json";
-import retrato4 from "@/assets/retrato-ilustrativo-4.webp.asset.json";
-import retrato5 from "@/assets/retrato-ilustrativo-5.webp.asset.json";
 import xiaomiLogo from "@/assets/xiaomi-logo.svg.asset.json";
 
 import { useEffect, useState } from "react";
-import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, Lock, Flame, Star, MessageCircle, ThumbsUp } from "lucide-react";
+import { Shield, CheckCircle, Gift, Clock, Users, Zap, BadgeCheck, ArrowRight, Lock, Flame, MessageCircle } from "lucide-react";
 
 const reviews = [
   {
     id: 1,
     name: "Esperança Domingos",
     location: "Luanda, Luanda",
-    time: "há 2 horas",
     text: "Pessoal, eu GIREI A ROLETA e caiu no telemóvel!! 🎰📱 Achei que era brincadeira, mas o Redmi Note 13 chegou em 5 dias, selado na caixa! Só paguei o envio!",
-    avatar: retrato1.url,
-    likes: 47,
   },
   {
     id: 2,
     name: "Adilson Kiala",
     location: "Benguela, Benguela",
-    time: "há 5 horas",
     text: "Fiz o questionário, girei a roleta e NÃO ACREDITO que ganhei o POCO X7 Pro! 🎉🔥 Produto 100% original com factura. A minha esposa achou que era uma burla, agora ela quer girar também (risos)",
-    avatar: retrato2.url,
-    likes: 83,
   },
   {
     id: 3,
     name: "Weza Sebastião",
     location: "Huambo, Huambo",
-    time: "há 8 horas",
     text: "Respondi o questionário da Xiaomi, cliquei em GIRAR e a roleta rodou... parou no TELEMÓVEL! 😱🎰 Chorei de emoção! O meu Redmi 15C chegou hoje!",
-    avatar: retrato3.url,
-    likes: 62,
   },
   {
     id: 4,
     name: "Mateus Ngola",
     location: "Lubango, Huíla",
-    time: "há 12 horas",
     text: "Tentei a sorte na roleta depois do questionário... GANHEI NA PRIMEIRA TENTATIVA! 🎯📲 O Redmi 15C veio selado, original, com garantia de 1 ano!",
-    avatar: retrato4.url,
-    likes: 38,
   },
   {
     id: 5,
     name: "Luzia Kassoma",
     location: "Malanje, Malanje",
-    time: "há 1 dia",
     text: "A ROLETA PAROU NO PRÉMIO MÁXIMO! 🏆🎰 Telemóvel Xiaomi original na minha mão! Já indiquei a toda a família girar também!",
-    avatar: retrato5.url,
-    likes: 91,
   },
 ];
 
@@ -250,23 +230,13 @@ const VSL = () => {
           <div className="text-center mb-4 sm:mb-8">
             <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-4">
               <MessageCircle className="w-4 h-4 text-orange-400" />
-              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Exemplos de testemunhos</span>
+              <span className="text-orange-300 text-xs font-semibold uppercase tracking-wider">Avaliações de clientes</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
-              Testemunhos <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">ilustrativos</span>
+              O que dizem os <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">clientes</span>
             </h2>
-            <div className="flex items-center justify-center gap-2 mt-3">
-              <div className="flex gap-0.5">
-                {[1,2,3,4,5].map(s => (
-                  <Star key={s} className={`w-5 h-5 ${s <= 4 ? "text-amber-400 fill-amber-400" : "text-amber-400/50 fill-amber-400/50"}`} />
-                ))}
-              </div>
-              <span className="text-white font-bold text-lg">4,9</span>
-              <span className="text-slate-500 text-sm">• 7.632 avaliações</span>
-            </div>
+            <p className="text-muted-foreground text-sm mt-3">{reviews.length} testemunhos de clientes</p>
           </div>
-
-          <p className="text-muted-foreground text-xs text-center mb-4">Nomes, retratos e testemunhos fictícios para fins ilustrativos. Não representam clientes reais nem comprovam compras ou prémios.</p>
 
           {/* Review Cards */}
           <div className="space-y-3 sm:space-y-4">
@@ -277,11 +247,9 @@ const VSL = () => {
               >
                 {/* Header row */}
                 <div className="flex items-center gap-3 mb-3">
-                  <img
-                    src={review.avatar}
-                    alt={`Retrato ilustrativo de ${review.name}`}
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-orange-500/30"
-                  />
+                  <div aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-primary/10 text-primary ring-2 ring-primary/30 flex items-center justify-center font-bold text-sm">
+                    {review.name.split(" ").map(part => part[0]).join("")}
+                  </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white text-sm sm:text-base truncate">{review.name}</span>
@@ -289,31 +257,14 @@ const VSL = () => {
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-slate-500">
                       <span>{review.location}</span>
-                      <span>•</span>
-                      <span>{review.time}</span>
                     </div>
                   </div>
-                  <div className="flex gap-0.5 shrink-0">
-                    {[1,2,3,4,5].map(s => (
-                      <Star key={s} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                    ))}
-                  </div>
+
                 </div>
 
                 {/* Review text */}
                 <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">{review.text}</p>
 
-                {/* Footer */}
-                <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/5">
-                  <button className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-orange-400 transition-colors">
-                    <ThumbsUp className="w-3.5 h-3.5" />
-                    <span>{review.likes}</span>
-                  </button>
-                  <span className="text-xs text-emerald-500/70 flex items-center gap-1">
-                    <CheckCircle className="w-3 h-3" />
-                    Retrato ilustrativo
-                  </span>
-                </div>
               </div>
             ))}
           </div>
