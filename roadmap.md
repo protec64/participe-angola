@@ -44,3 +44,10 @@
 - [x] Verificar envio JPG/PNG/PDF, persistência e pagamento pendente sem Purchase; acesso público bloqueado.
 - [x] Adaptar o recibo ao modelo enviado: opções lado a lado, dados compactos e fotografia/galeria/PDF.
 - [ ] Consultar comprovativos no painel com uma sessão de administrador: aguarda uma sessão autorizada; não foi possível iniciar sessão nesta verificação.
+
+## Painel como aplicativo com notificações (26/12/2026)
+- [x] Painel instalável: manifesto, ícones, tela cheia e botão «Instalar aplicativo».
+- [x] Aviso push aos administradores a cada comprovante guardado, sem duplicados, com ligação directa à encomenda.
+- [x] Botões «Ativar notificações», «Testar notificação» e «Desativar»; sair do painel desliga os avisos no dispositivo.
+- [x] Verificado no servidor: envio assinado e cifrado executado, um único aviso para envios repetidos, pagamento e Purchase inalterados.
+- [ ] Instalar e receber um aviso real num Android: aguarda publicação e um telemóvel com sessão de administrador.

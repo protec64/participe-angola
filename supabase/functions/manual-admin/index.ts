@@ -1,6 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3';
 import { adminClient, corsHeaders, response } from '../_shared/manual.ts';
+import { sendToAdmins, vapidPublicKey } from '../_shared/push.ts';
+import { allowedPushEndpoint, testNotification } from '../_shared/push-content.ts';
 import { ORDER_EVENTS, sendMeta, sendSiteEvents, processDueMetaEvents, testMetaConnection } from '../_shared/meta.ts';
 
 const statuses = ['awaiting_payment', 'in_service', 'paid', 'preparing', 'shipped', 'delivered', 'cancelled'] as const;
@@ -11,6 +13,10 @@ const schema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('retry'), order_id: z.string().uuid(), event_name: z.enum(ORDER_EVENTS) }),
   z.object({ action: z.literal('retry_site'), event_row_id: z.string().uuid() }),
   z.object({ action: z.literal('proof_url'), proof_id: z.string().uuid() }),
+  z.object({ action: z.literal('push_key') }),
+  z.object({ action: z.literal('push_subscribe'), endpoint: z.string().url().max(2000).refine(allowedPushEndpoint), p256dh: z.string().regex(/^[A-Za-z0-9_-]{40,200}$/), auth: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/), user_agent: z.string().max(500).default('') }),
+  z.object({ action: z.literal('push_unsubscribe'), endpoint: z.string().url().max(2000) }),
+  z.object({ action: z.literal('push_test'), endpoint: z.string().url().max(2000) }),
   z.object({ action: z.literal('test_connection') }),
   z.object({ action: z.literal('process_queue') }),
 ]);
@@ -49,6 +55,23 @@ Deno.serve(async req => {
       const signed = await db.storage.from('angola-payment-proofs').createSignedUrl(proof.storage_path, 60);
       if (signed.error) throw signed.error;
       return response({ url: signed.data.signedUrl });
+    }
+    if (b.action === 'push_key') return response({ key: vapidPublicKey() });
+    if (b.action === 'push_subscribe') {
+      // A device belongs to the administrator who last enabled it there.
+      const { error } = await adminClient().from('admin_push_subscriptions').upsert({ user_id: user.id, endpoint: b.endpoint, p256dh: b.p256dh, auth: b.auth, user_agent: b.user_agent, failure_count: 0, updated_at: new Date().toISOString() }, { onConflict: 'endpoint' });
+      if (error) throw error;
+      return response({ ok: true });
+    }
+    if (b.action === 'push_unsubscribe') {
+      const { error } = await adminClient().from('admin_push_subscriptions').delete().eq('endpoint', b.endpoint).eq('user_id', user.id);
+      if (error) throw error;
+      return response({ ok: true });
+    }
+    if (b.action === 'push_test') {
+      const result = await sendToAdmins(testNotification(), { endpoint: b.endpoint, userId: user.id });
+      if (!result.sent) return response({ error: result.removed ? 'Este dispositivo deixou de aceitar notificações. Ative-as novamente.' : 'Não foi possível enviar a notificação de teste.' }, 400);
+      return response({ ok: true });
     }
     if (b.action === 'test_connection') return response({ ok: true, connection: await testMetaConnection() });
     return response({ ok: true, queue: await processDueMetaEvents(25) });

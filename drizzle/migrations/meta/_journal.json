@@ -22,6 +22,13 @@
       "when": 1798140393397,
       "tag": "0002_private_admin_payment_proof_access",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798257826011,
+      "tag": "0003_admin_push_notifications",
+      "breakpoints": true
     }
   ]
 }

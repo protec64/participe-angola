@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          failure_count: number
+          id: string
+          last_success_at: string | null
+          p256dh: string
+          updated_at: string
+          user_agent: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          failure_count?: number
+          id?: string
+          last_success_at?: string | null
+          p256dh: string
+          updated_at?: string
+          user_agent?: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          failure_count?: number
+          id?: string
+          last_success_at?: string | null
+          p256dh?: string
+          updated_at?: string
+          user_agent?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       checkout_consents: {
         Row: {
           accepted_at: string | null
@@ -566,6 +606,7 @@ export type Database = {
           id: string
           mime_type: string
           order_id: string
+          push_notified_at: string | null
           sha256: string
           size_bytes: number
           storage_path: string
@@ -579,6 +620,7 @@ export type Database = {
           id?: string
           mime_type: string
           order_id: string
+          push_notified_at?: string | null
           sha256: string
           size_bytes: number
           storage_path: string
@@ -591,6 +633,7 @@ export type Database = {
           id?: string
           mime_type?: string
           order_id?: string
+          push_notified_at?: string | null
           sha256?: string
           size_bytes?: number
           storage_path?: string

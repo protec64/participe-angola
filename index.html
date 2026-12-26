@@ -54,6 +54,17 @@ gtag("consent", "default", {
 
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The installable app is the administration panel only; store pages stay ordinary web pages. -->
+    <script>
+(function () {
+  if (!/^\/(admin|auth\/callback)(\/|$)/.test(location.pathname)) return;
+  function add(tag, attrs) { var el = document.createElement(tag); for (var k in attrs) el.setAttribute(k, attrs[k]); document.head.appendChild(el); }
+  add("link", { rel: "manifest", href: "/admin.webmanifest" });
+  add("link", { rel: "apple-touch-icon", href: "/admin-icon-192.png" });
+  add("meta", { name: "theme-color", content: "#16A34A" });
+  add("meta", { name: "mobile-web-app-capable", content: "yes" });
+})();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- TODO: Set the document title to the name of your application -->
     <!-- Vturb: faster start for the main page video. The preloads apply only where the video is shown. -->

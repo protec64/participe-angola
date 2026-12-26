@@ -1,5 +1,6 @@
 import { z } from 'npm:zod@3';
 import { adminClient, corsHeaders, response, hash } from '../_shared/manual.ts';
+import { notifyProof } from '../_shared/push.ts';
 import { MAX_PROOF_BYTES, proofType, acceptsProof } from './validation.ts';
 const BUCKET = 'angola-payment-proofs';
 const capabilitySchema = z.string().uuid();
@@ -40,13 +41,17 @@ Deno.serve(async req => {
     const path = `${order.id}/${crypto.randomUUID()}.${type.extension}`;
     const uploaded = await db.storage.from(BUCKET).upload(path, bytes, { contentType: type.mime, upsert: false });
     if (uploaded.error) throw uploaded.error;
-    const saved = await db.from('order_payment_proofs').insert({ order_id: order.id, storage_path: path, file_name: file.name.replace(/[\x00-\x1f]/g, '').slice(0, 150) || `comprovativo.${type.extension}`, mime_type: type.mime, size_bytes: file.size, sha256: digest });
+    const saved = await db.from('order_payment_proofs').insert({ order_id: order.id, storage_path: path, file_name: file.name.replace(/[\x00-\x1f]/g, '').slice(0, 150) || `comprovativo.${type.extension}`, mime_type: type.mime, size_bytes: file.size, sha256: digest }).select('id').single();
     if (saved.error) {
       await db.storage.from(BUCKET).remove([path]);
       if (saved.error.code === '23505') return response({ ok: true });
       return response({ error: 'Não foi possível associar o comprovativo. Actualize a encomenda e tente novamente.' }, 400);
     }
     // Insertion records a history entry only; it never changes status, paid_at or Meta events.
+    // Administrators are told at once; a notification problem must never fail the customer's upload.
+    const notice = notifyProof(saved.data.id).catch(e => { console.error('proof push failed', (e as Error)?.message); });
+    const runtime = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+    if (runtime) runtime.waitUntil(notice); else await notice;
     return response({ ok: true });
   } catch { return response({ error: 'Não foi possível enviar o comprovativo. Verifique o ficheiro (até 5 MB) e tente novamente.' }, 400); }
 });
